@@ -1,0 +1,495 @@
+/**
+ * Synapse Default Theme — App Layout CSS (Backend/Admin)
+ *
+ * Contains: sidebar and header shell, page wrapper and backend page
+ * components. Synapse look: white sidebar against the #f5f8fd page,
+ * solid-navy active rows
+ * with gradient-clipped icons, soft-shadow header.
+ * Loaded ONLY on backend/admin pages via resources/css/app.css.
+ */
+
+/* ========================================
+   SIDEBAR STYLING
+   ======================================== */
+/* The partial carries `bg-white dark:bg-black` utilities; theme CSS is
+   unlayered, so these declarations outrank them at equal specificity. */
+.sidebar {
+    @apply fixed top-0 z-50 flex h-screen w-80 translate-x-0 flex-col border-r border-slate-300 bg-white lg:sticky dark:border-r-neutral-700 dark:bg-neutral-800;
+    /* transition: width 0.3s ease, background-color 0.3s ease; */
+    @apply max-lg:-translate-x-full max-lg:transition-transform max-lg:duration-300 max-lg:ease-in-out;
+
+    &:not(.open) {
+        @apply max-lg:translate-x-0 lg:w-18;
+    }
+}
+
+/* .dark .sidebar {
+    background-color: var(--color-neutral-800);
+    border-right-color: var(--color-neutral-700);
+} */
+
+.sidebar-header {
+    @apply flex h-18 min-w-18 items-center gap-4 p-2;
+    @apply border-b border-slate-300 dark:border-neutral-700;
+    /* height: var(--spacing-header-height); */
+}
+
+.sidebar-header .logo img {
+    @apply h-10 w-auto max-w-full;
+}
+
+.sidebar-header .logo-icon {
+    @apply size-10;
+}
+
+/* Menu Container */
+.menu-container {
+    @apply flex-1 overflow-y-auto;
+    @apply py-4;
+}
+
+.menu-container::-webkit-scrollbar {
+    @apply w-1.5;
+}
+
+.menu-container::-webkit-scrollbar-track {
+    @apply bg-transparent;
+}
+
+.menu-container::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-gray-300;
+    @apply hover:bg-gray-400;
+    @apply dark:bg-gray-700 dark:hover:bg-gray-600;
+}
+
+/* Menu Heading */
+.menu-heading {
+    @apply mb-2 px-6 py-2;
+}
+
+.menu-group-title {
+    @apply text-xs font-semibold tracking-wider text-gray-400 uppercase dark:text-gray-500;
+}
+
+.menu-group-icon {
+    @apply text-gray-400 dark:text-gray-500;
+}
+
+/* Menu List */
+.menu {
+    @apply flex flex-col gap-1 px-2;
+
+    & > li {
+        @apply overflow-hidden rounded-xl lg:rounded-2xl;
+
+        &:has(.menu-item-open) {
+            @apply bg-brand-50 dark:bg-brand-500/20;
+        }
+
+        &:hover {
+            @apply bg-brand-50 dark:bg-brand-500/20;
+        }
+    }
+}
+
+/* Menu Items - targeting the nav-item component output */
+.menu-item {
+    /* Expandable parents are <a> without href, so they get no pointer by default */
+    @apply flex h-10 w-full min-w-10 cursor-pointer items-center gap-2 rounded-xl p-2 text-left lg:h-14 lg:min-w-14 lg:gap-4 lg:rounded-2xl lg:p-4;
+    /* @apply hover:bg-brand-100 hover:text-brand-600 dark:hover:bg-white/[0.04] dark:hover:text-white; */
+}
+
+/* Expanded parent — grey surface continuing into its submenu, as one block.
+   Doubled class beats .menu-item:hover; an active parent keeps its navy. */
+.menu-item.menu-item-open:not(.menu-item-active) {
+    @apply bg-brand-100 text-brand-500 dark:bg-brand-500/30 dark:text-white;
+
+    .menu-item-icon-open {
+        @apply dark:text-brand-500;
+    }
+    /* border-radius: var(--radius-default) var(--radius-default) 0 0; */
+}
+
+/* In collapsed sidebar, open menu-item retains all-round border radius */
+.sidebar:not(.open) .menu-item.menu-item-open:not(.menu-item-active) {
+    @apply rounded-xl lg:rounded-2xl;
+}
+
+/* Active row — solid navy, white label, gradient-clipped icon */
+.menu-item-active {
+    @apply bg-brand-500 text-brand-50;
+    @apply hover:bg-brand-600 dark:bg-brand-700;
+}
+
+.menu-item-active .menu-item-text,
+.menu-item-active .menu-item-arrow {
+    @apply text-white;
+}
+
+.menu-item-inactive {
+    @apply hover:text-brand-500 dark:hover:text-white;
+}
+
+/* Menu item text */
+.menu-item-text {
+    @apply transition-opacity duration-300 ease-in-out;
+}
+
+/* Menu icons */
+.menu-item-icon-active {
+    @apply inline-flex h-6 w-6 shrink-0 items-center justify-center text-gradient text-2xl;
+}
+
+.menu-item-icon-inactive {
+    @apply inline-flex h-6 w-6 shrink-0 items-center justify-center group-hover:text-brand-500;
+}
+
+/* Expanded (but not active) parent — gradient icon, as in synapse. The class
+   is bound by the nav component's Alpine open state; the descendant selector
+   keeps it above the :hover rule at equal specificity. */
+/* .menu-item .menu-item-icon-open {
+    @apply text-gradient;
+} */
+
+/* Arrow/chevron for expandable menu items — pushed to right end of flex row */
+.menu-item-arrow {
+    @apply ml-auto inline-flex size-5 shrink-0 items-center justify-center transition-transform duration-300 ease-in-out;
+}
+
+.menu-item-arrow-active {
+    @apply rotate-180;
+}
+
+.menu-item-arrow-inactive {
+    @apply rotate-0;
+}
+
+/* Dropdown submenu — rendered by <x-synapse::nav.submenu>.
+   synapse groups an open parent's children into one tinted panel with a
+   rule down the left; the ul carries a pl-9 utility that this overrides. */
+.menu-dropdown {
+    @apply bg-gray-100 pt-1 pr-2 pb-2 dark:bg-white/[0.04];
+    /* The markup carries mt-2 and pl-9; both would break the shared block */
+    margin-top: 0;
+    padding-left: 1rem;
+    border-radius: 0 0 var(--radius-default) var(--radius-default);
+}
+
+.menu-dropdown-item {
+    @apply cursor-pointer;
+    @apply flex w-full items-center gap-2.5 px-4 py-2;
+    @apply text-sm font-medium text-gray-600 dark:text-gray-300;
+    @apply hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-white/[0.04] dark:hover:text-white;
+    @apply transition-colors duration-300 ease-in-out;
+    border-radius: var(--radius-default);
+}
+
+.menu-dropdown-item-active {
+    @apply bg-brand-50 font-semibold text-brand-600;
+    @apply dark:bg-brand-500/20 dark:text-white;
+}
+
+.menu-dropdown-item-inactive {
+    @apply text-gray-500 dark:text-neutral-500;
+}
+
+/* Children keep their own icon; only the ones without one fall back to the
+   synapse dash, so the labels still line up. Modules ship icons from either
+   Phosphor (.ph) or Font Awesome (.fa-solid etc.), hence both in the test. */
+.menu-dropdown-item:not(:has(> .ph, > [class*="fa-"]))::before {
+    content: "\2013";
+    @apply shrink-0 text-gray-400 dark:text-gray-500;
+}
+
+.menu-dropdown-item-active:not(:has(> .ph, > [class*="fa-"]))::before {
+    @apply text-brand-500 dark:text-white;
+}
+
+/* ======================================================================
+   Submenu Slider
+   Horizontal sliding drill-down submenu with smooth height transitions
+   ====================================================================== */
+
+/* .sc-submenu-slider-wrapper {
+    @apply bg-gray-100 dark:bg-white/[0.04];
+    border-radius: 0 0 var(--radius-default) var(--radius-default);
+    margin-top: 0;
+} */
+
+/* When desktop sidebar class .open is removed (collapsed state), take submenu wrapper out of document flow */
+@media (min-width: 1024px) {
+    .sidebar:not(.open) .sc-submenu-slider-wrapper {
+        position: absolute !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+}
+
+.sc-submenu-slider {
+    @apply flex w-full items-start;
+    will-change: transform;
+}
+
+.sc-menu-level {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    box-sizing: border-box;
+}
+
+.sc-box-submenu {
+    @apply flex flex-col gap-1 p-1;
+}
+
+.sc-submenu {
+    @apply m-0 flex list-none flex-col gap-1 p-0;
+}
+
+.sc-menu-link {
+    @apply flex w-full cursor-pointer items-center gap-2 rounded-lg p-2 hover:bg-brand-100 lg:rounded-xl lg:p-4 dark:hover:bg-brand-500/30;
+    /* @apply transition-colors duration-300 ease-in-out; */
+}
+
+.sc-menu-link-active {
+    @apply bg-brand-100 text-brand-500 hover:bg-brand-200 dark:bg-brand-500/30 dark:text-neutral-200 hover:dark:bg-brand-500/50;
+}
+
+/* .sc-menu-link-inactive {
+    @apply text-gray-500 dark:text-neutral-500;
+} */
+
+.sc-menu-label {
+    @apply flex-1 truncate text-left;
+}
+
+.sc-menu-icon--dash {
+    @apply inline-flex shrink-0 items-center justify-center text-gray-400 group-hover:text-brand-500 dark:text-gray-500 dark:group-hover:text-white;
+    /* @apply transition-colors duration-300 ease-in-out; */
+    width: 1rem;
+    height: 1rem;
+}
+
+.sc-menu-link-active .sc-menu-icon--dash {
+    @apply text-brand-500 dark:text-white;
+}
+
+.sc-menu-custom-icon {
+    @apply shrink-0 group-hover:text-brand-500;
+    /* @apply transition-colors duration-300 ease-in-out; */
+    /* font-size: 1rem; */
+}
+
+.sc-menu-link-active .sc-menu-custom-icon {
+    @apply text-brand-500;
+}
+
+.sc-menu-chevron-right {
+    @apply ml-auto inline-flex shrink-0 items-center text-xl! group-hover:text-brand-500 dark:group-hover:text-white;
+    @apply transition-colors duration-300 ease-in-out;
+}
+
+.sc-menu-link-active .sc-menu-chevron-right {
+    @apply text-brand-500 dark:text-white;
+}
+
+/* Back button in Level 1 */
+.sc-back-btn {
+    @apply cursor-pointer;
+    @apply flex w-full items-center gap-2 p-2 lg:p-4;
+    @apply border-b border-brand-100 dark:border-brand-500/20;
+    .sc-back-arrow {
+        @apply inline-flex shrink-0 items-center text-brand-500;
+    }
+
+    .sc-back-title {
+        @apply text-xxs uppercase lg:text-xs lg:dark:text-white/50;
+    }
+
+    &:hover {
+        .sc-back-title {
+            @apply lg:text-brand-500 lg:dark:text-white;
+        }
+    }
+}
+
+/* ========================================
+   HEADER STYLING
+   ======================================== */
+.header {
+    @apply sticky top-0 z-30 h-18 border-b border-slate-300 bg-white p-2 dark:border-neutral-700 dark:bg-neutral-800;
+    /* @apply shadow-sm transition-all duration-300 ease-in-out; */
+}
+
+.header-box {
+    @apply relative flex h-full items-center justify-between gap-4;
+}
+
+.inner-header {
+    @apply flex h-full items-center gap-4;
+}
+
+/* Hamburger Button */
+.hamburger-btn {
+    @apply flex items-center justify-center;
+    @apply h-11 w-11 rounded-full;
+    @apply border border-gray-200 bg-white dark:border-gray-600 dark:bg-gray-700;
+    @apply text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-gray-200;
+    @apply transition-colors duration-300 ease-in-out;
+    @apply focus:ring-2 focus:ring-brand-200 focus:outline-none;
+}
+
+/* Menu Button (mobile) */
+.menu-btn {
+    @apply flex items-center justify-center lg:hidden;
+    @apply h-11 w-11 rounded-full;
+    @apply border border-gray-200 bg-white dark:border-gray-600 dark:bg-gray-700;
+    @apply text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-gray-200;
+    @apply transition-colors duration-300 ease-in-out;
+}
+
+/* Search input in header */
+.header input[type="text"] {
+    @apply focus:border-brand-300 focus:ring-brand-500/10;
+}
+
+/* Header notification & user dropdowns */
+/* .header button[class*="hover:text"] {
+    @apply transition-transform duration-300 ease-in-out hover:scale-105;
+} */
+
+/* ========================================
+   PAGE WRAPPER & MAIN CONTAINER
+   ======================================== */
+.page-wrapper {
+    @apply flex min-h-screen;
+}
+
+.main-container {
+    @apply flex min-w-0 flex-1 flex-col;
+    @apply bg-gray-50 dark:bg-neutral-900;
+}
+
+/* Main content area */
+main {
+    @apply flex-1;
+}
+
+/* Breadcrumbs styling */
+.breadcrumb {
+    @apply flex items-center gap-2 text-sm;
+    @apply mb-6 text-gray-500 dark:text-neutral-500;
+}
+
+.breadcrumb a {
+    @apply transition-colors duration-300 ease-in-out hover:text-brand-600 dark:hover:text-brand-400;
+}
+
+.breadcrumb svg {
+    @apply h-4 w-4 text-gray-500 dark:text-neutral-500;
+}
+
+/* ========================================
+   PAGE-SPECIFIC COMPONENTS
+   ======================================== */
+
+/* Project detail cards */
+.project-stats-grid {
+    @apply mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4;
+}
+
+.project-stat-card {
+    @apply border-0 bg-white p-6 shadow-md dark:bg-gray-800;
+    @apply transition-shadow duration-300 ease-in-out hover:shadow-lg;
+    border-radius: var(--radius-default);
+}
+
+.project-stat-label {
+    @apply mb-2 text-sm font-medium text-gray-500 dark:text-neutral-500;
+}
+
+.project-stat-value {
+    @apply text-2xl font-bold text-brand-600 dark:text-white;
+}
+
+/* Tabs navigation */
+.tabs-nav {
+    @apply mb-6 flex items-center gap-6 border-b border-slate-300 dark:border-neutral-700;
+    @apply overflow-x-auto;
+}
+
+.tab-item {
+    @apply flex items-center gap-2 px-4 py-3;
+    @apply text-sm font-medium text-gray-500 dark:text-neutral-500;
+    @apply border-b-2 border-transparent;
+    @apply hover:border-brand-200 hover:text-brand-600 dark:hover:border-brand-700 dark:hover:text-brand-400;
+    @apply transition-colors duration-300 ease-in-out;
+    @apply cursor-pointer whitespace-nowrap;
+}
+
+.tab-item.active {
+    @apply border-brand-500 text-brand-600 dark:border-brand-200 dark:text-brand-200;
+}
+
+.tab-item svg {
+    @apply h-5 w-5;
+}
+
+/* Document sections */
+.document-section {
+    @apply border-0 bg-white p-6 shadow-md dark:bg-gray-800;
+    @apply mb-4;
+    border-radius: var(--radius-default);
+}
+
+.document-header {
+    @apply flex items-center justify-between;
+    @apply border-b border-slate-300 pb-4 dark:border-neutral-700;
+    @apply cursor-pointer;
+}
+
+.document-title {
+    @apply text-lg font-semibold text-gray-900 dark:text-gray-100;
+}
+
+.document-body {
+    @apply pt-4;
+}
+
+.document-item {
+    @apply flex items-center justify-between;
+    @apply rounded-lg p-4;
+    @apply hover:bg-gray-50 dark:hover:bg-gray-700/50;
+    @apply transition-colors duration-300 ease-in-out;
+}
+
+.document-info {
+    @apply flex items-center gap-4;
+}
+
+.document-icon {
+    @apply flex h-12 w-12 items-center justify-center;
+    @apply rounded-lg bg-red-50 dark:bg-red-900/20;
+}
+
+.document-meta {
+    @apply flex items-center gap-3 text-sm text-gray-500 dark:text-neutral-500;
+}
+
+.document-actions {
+    @apply flex items-center gap-2;
+}
+
+/* Empty state */
+.empty-state {
+    @apply flex flex-col items-center justify-center;
+    @apply py-12 text-center;
+}
+
+.empty-state-icon {
+    @apply mb-4 h-24 w-24 text-gray-300 dark:text-gray-600;
+}
+
+.empty-state-text {
+    @apply mb-4;
+}

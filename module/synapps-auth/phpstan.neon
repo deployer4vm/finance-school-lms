@@ -1,0 +1,25 @@
+includes:
+    - ../../vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 7
+    paths:
+        - src
+    tmpDir: build/phpstan
+    # Optional vm-engine/synapps-tenancy trait (used behind trait_exists()).
+    scanFiles:
+        - phpstan-stubs/TenantAware.php
+
+    ignoreErrors:
+        # Optional app-level view overrides: Larastan resolves view()->exists()
+        # against this install, where the overrides are intentionally absent.
+        -
+            identifier: method.impossibleType
+            message: '#::exists\(\) with .synapps::#'
+            paths:
+                - src/Livewire/*.php
+
+        # Library traits used only by consuming packages
+        -
+            identifier: trait.unused
+            path: src/Traits/*.php

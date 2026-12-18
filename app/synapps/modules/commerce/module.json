@@ -1,0 +1,41 @@
+{
+    "contract": 2,
+    "id": "commerce",
+    "id_case": {
+        "snake": "commerce",
+        "pascal": "Commerce",
+        "slug": "commerce",
+        "studly": "commerce"
+    },
+    "name": "Commerce",
+    "description": "Offers, subscription plans, orders and access fulfillment",
+    "version": "0.1.0",
+    "author": "",
+    "email": "",
+    "git_repo": "",
+    "url_prefix": "commerce",
+    "load_priority": 99,
+    "acl": {
+        "catalog": {"label": "Offers and Subscription Plans", "create": 0, "read": 1, "update": 1, "delete": 0},
+        "orders": {"label": "Orders and Payments", "create": 0, "read": 1, "update": 1, "delete": 0}
+    },
+    "nav": {
+        "backend": {
+            "name": "Orders",
+            "position": 4,
+            "route": "commerce.orders.index",
+            "icon": "ph ph-receipt",
+            "acl": "commerce.orders.read"
+        }
+    },
+    "dependencies": {
+        "npm": {
+            "main": {},
+            "dev": {}
+        },
+        "composer": {
+            "main": {},
+            "dev": {}
+        }
+    }
+}

@@ -1,0 +1,80 @@
+{
+    "name": "vm-engine/synapps-auth",
+    "description": "Advanced authentication package for Laravel 12/13 applications built on the Synapse modular architecture. Provides comprehensive authentication, authorization, 2FA, ACL, and role-based permission management.",
+    "type": "synapse-module",
+    "keywords": [
+        "laravel",
+        "authentication",
+        "authorization",
+        "2fa",
+        "acl",
+        "rbac",
+        "permissions",
+        "roles",
+        "synapse",
+        "livewire"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Achmad Ardiansyah",
+            "email": "theadods@gmail.com"
+        }
+    ],
+    "require": {
+        "laravel/sanctum": "^4.0",
+        "maxmind-db/reader": "^1.12",
+        "vm-engine/synapse": "^3.10 || ^4.0",
+        "web-auth/webauthn-lib": "^5.3"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.8",
+        "laravel/pint": "^1.0",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "VmEngine\\SynAuth\\": "src/",
+            "VmEngine\\SynAuth\\Database\\Factories\\": "database/factories/",
+            "VmEngine\\SynAuth\\Database\\Seeders\\": "database/seeders/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "VmEngine\\SynAuth\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "3.6.x-dev"
+        },
+        "laravel": {
+            "providers": [
+                "VmEngine\\SynAuth\\SynAuthServiceProvider"
+            ],
+            "aliases": {
+                "SynAuth": "VmEngine\\SynAuth\\Facades\\SynAuth"
+            }
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "repositories": {
+        "vm-engine/synapse": {
+            "type": "vcs",
+            "url": "https://repo.4visionmedia.com:4000/vm-engine/synapse"
+        }
+    }
+}

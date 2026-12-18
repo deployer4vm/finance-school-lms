@@ -1,0 +1,39 @@
+@reference '../../synapps/resources/css/tailwind-ref.css';
+@import '../../synapps/resources/css/synapps-guest.css';
+
+.fs-guest, .fs-guest.dark {
+    background: var(--fs-canvas, #f2f6f3);
+    color: var(--fs-ink);
+    font-family: var(--fs-sans);
+}
+
+.fs-guest-layout {
+    display: grid;
+    min-height: 100svh;
+    place-items: center;
+    padding: 20px 16px;
+}
+
+.fs-guest .fs-guest-card {
+    width: min(100%, 408px);
+    padding: clamp(18px, 4vw, 28px);
+    border: 1px solid var(--fs-line);
+    border-radius: 14px;
+    background: var(--fs-surface);
+    box-shadow: none;
+}
+
+.fs-guest-brand {
+    display: flex;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--fs-line);
+    font-size: 15px;
+}
+
+.fs-guest .guest-card a { color: var(--fs-accent); }
+.fs-guest .guest-card .fs-guest-brand { color: var(--fs-ink); }
+.fs-guest .guest-card h2 { color: var(--fs-ink); font-size: 21px; font-weight: 650; line-height: 1.25; }
+.fs-guest .guest-card form > .text-center:first-child { margin-bottom: 16px; text-align: start; }
+.fs-guest .guest-card :is(p, label, a:not(.fs-guest-brand)) { font-size: 13px; }
+.fs-guest .guest-card .form-box { margin-block: 0 12px; }

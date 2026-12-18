@@ -1,0 +1,71 @@
+/**
+ * Synapse Default Theme — Guest Layout (Auth Pages)
+ *
+ * Contains: login, register, password-reset, and 2FA shell styling.
+ * Loaded ONLY on auth/guest pages via resources/css/guest.css.
+ *
+ * Uses Synapse tokens (brand-*, slate-*, neutral-*, gradient) from theme-base.css.
+ */
+
+/* Page background: gray-50 on light mode, neutral-900 on dark mode */
+.guest-wrapper {
+    @apply flex min-h-screen items-center justify-center bg-gray-50 p-4 text-slate-900 antialiased;
+}
+
+.dark .guest-wrapper,
+body.dark .guest-wrapper,
+:root:has(.dark) .guest-wrapper {
+    @apply bg-neutral-900 text-neutral-200;
+}
+
+/* Auth card: rounded surface with border and Synapse gradient hairline on top */
+.guest-card {
+    @apply relative overflow-hidden rounded-2xl border border-slate-300/80 bg-white p-4 shadow-none sm:p-6;
+    @apply dark:border-neutral-700 dark:bg-neutral-800 dark:shadow-neutral-950/60;
+}
+
+/* .guest-card::before {
+    content: "";
+    @apply absolute inset-x-0 top-0 h-1.5;
+    background: var(--color-gradient);
+} */
+
+/* Headings in Oswald display font */
+.guest-card h1,
+.guest-card h2 {
+    /* font-family: var(--font-display); */
+    @apply font-medium text-brand-600 dark:text-neutral-100;
+}
+
+/* Text and Subtitles */
+.guest-card p {
+    @apply text-slate-500 dark:text-neutral-500;
+}
+
+.guest-card label {
+    @apply font-medium text-slate-500 dark:text-neutral-500;
+}
+
+/* Links */
+.guest-card a {
+    @apply text-brand-500 transition-colors hover:text-brand-600 dark:text-brand-400 dark:hover:text-brand-300;
+}
+
+/* Divider / Separator */
+.guest-card .h-px {
+    @apply bg-slate-200 dark:bg-neutral-700;
+}
+
+/* Secondary / Passkey Action Buttons */
+.guest-card .btn.secondary,
+.guest-card button[type="button"]:not(.ph) {
+    @apply border border-slate-300 bg-white text-slate-700 transition-all hover:bg-slate-100;
+    @apply dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700;
+}
+
+/* Primary Button */
+.guest-card .btn.primary,
+.guest-card button[type="submit"] {
+    @apply rounded-xl bg-brand-500 font-medium text-white transition-all hover:bg-brand-600;
+    @apply dark:bg-brand-500 dark:hover:bg-brand-600;
+}

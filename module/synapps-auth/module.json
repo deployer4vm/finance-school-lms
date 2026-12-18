@@ -1,0 +1,198 @@
+{
+    "contract": 2,
+    "id": "auth",
+    "id_case": {
+        "snake": "auth",
+        "pascal": "Auth",
+        "slug": "auth",
+        "studly": "auth"
+    },
+    "name": "Synapse Authentication Module",
+    "description": "Advanced authentication package for Laravel 13 applications built on the Synapse modular architecture. Provides comprehensive authentication, authorization, 2FA, ACL, and role-based permission management.",
+    "version": "3.6.0",
+    "author": "Adods",
+    "email": "theadods@gmail.com",
+    "git_repo": "",
+    "url_prefix": "auth",
+    "load_priority": 0,
+    "tenancy": {
+        "seeders": [
+            "VmEngine\\SynAuth\\Database\\Seeders\\TenantRoleSeeder",
+            "VmEngine\\SynAuth\\Database\\Seeders\\RolePermissionsTableSeeder"
+        ]
+    },
+    "dependencies": {
+        "npm": {
+            "main": {},
+            "dev": {}
+        },
+        "composer": {
+            "main": {
+                "laravel/sanctum": "^4.0",
+                "pragmarx/google2fa": "^8.0",
+                "bacon/bacon-qr-code": "^3.0"
+            },
+            "dev": {}
+        }
+    },
+    "nav": {
+        "frontend": {
+            "profile": {
+                "id": "profile",
+                "name": "__auth::menu.fe.profile",
+                "route": "auth.profile",
+                "class": ""
+            }
+        },
+        "backend": {
+            "name": "__auth::menu.be.auth",
+            "position": 99,
+            "class": "",
+            "icon": "ph ph-user-gear",
+            "acl": "auth.users",
+            "sub": {
+                "users": {
+                    "id": "users",
+                    "name": "__auth::menu.be.users",
+                    "route": "auth.users.index",
+                    "class": "",
+                    "icon": "ph ph-users",
+                    "acl": "auth.users"
+                },
+                "api_users": {
+                    "id": "api_users",
+                    "name": "__auth::menu.be.api_users",
+                    "route": "auth.api_users.index",
+                    "class": "",
+                    "icon": "ph ph-robot",
+                    "acl": "auth.api_users"
+                },
+                "roles": {
+                    "id": "roles",
+                    "name": "__auth::menu.be.roles",
+                    "route": "auth.roles.index",
+                    "class": "",
+                    "icon": "ph ph-users-three",
+                    "acl": "auth.roles"
+                },
+                "activity_log": {
+                    "id": "activity_log",
+                    "name": "__auth::menu.be.activity_log",
+                    "route": "auth.activity_log.index",
+                    "class": "",
+                    "icon": "ph ph-clock-counter-clockwise",
+                    "acl": "auth.activity_log"
+                },
+                "login_attempts": {
+                    "id": "login_attempts",
+                    "name": "__auth::menu.be.login_attempts",
+                    "route": "auth.login_attempts.index",
+                    "class": "",
+                    "icon": "ph ph-warning",
+                    "acl": "auth.login_attempts"
+                },
+                "blocked_logins": {
+                    "id": "blocked_logins",
+                    "name": "__auth::menu.be.blocked_logins",
+                    "route": "auth.blocked_logins.index",
+                    "class": "",
+                    "icon": "ph ph-prohibit",
+                    "acl": "auth.blocked_logins"
+                },
+                "settings": {
+                    "id": "settings",
+                    "name": "__auth::menu.be.settings",
+                    "route": "auth.settings.index",
+                    "class": "",
+                    "icon": "ph ph-gear",
+                    "acl": "auth.settings"
+                }
+            }
+        }
+    },
+    "searchables": {
+        "create_user": {
+            "name": "__auth::search.create_user",
+            "description": "__auth::search.create_user_desc",
+            "route": "auth.users.create",
+            "icon": "ph ph-user-plus",
+            "acl": "auth.users.create",
+            "keywords": "__auth::search.create_user_keywords"
+        },
+        "create_api_user": {
+            "name": "__auth::search.create_api_user",
+            "description": "__auth::search.create_api_user_desc",
+            "route": "auth.api_users.create",
+            "icon": "ph ph-robot",
+            "acl": "auth.api_users.create",
+            "keywords": "__auth::search.create_api_user_keywords"
+        },
+        "create_role": {
+            "name": "__auth::search.create_role",
+            "description": "__auth::search.create_role_desc",
+            "route": "auth.roles.create",
+            "icon": "ph ph-users-three",
+            "acl": "auth.roles.create",
+            "keywords": "__auth::search.create_role_keywords"
+        },
+        "edit_profile": {
+            "name": "__auth::search.edit_profile",
+            "description": "__auth::search.edit_profile_desc",
+            "route": "auth.profile.edit",
+            "icon": "ph ph-user-circle",
+            "keywords": "__auth::search.edit_profile_keywords"
+        }
+    },
+    "acl_icon": "ph ph-user-check",
+    "acl": {
+        "users": {
+            "label": "__auth::acl.users",
+            "create": 1,
+            "read": 1,
+            "update": 1,
+            "delete": 1
+        },
+        "api_users": {
+            "label": "__auth::acl.api_users",
+            "create": 1,
+            "read": 1,
+            "update": 1,
+            "delete": 1
+        },
+        "roles": {
+            "label": "__auth::acl.roles",
+            "create": 1,
+            "read": 1,
+            "update": 1,
+            "delete": 1
+        },
+        "permissions": {
+            "label": "__auth::acl.permissions",
+            "read": 1,
+            "update": 1
+        },
+        "login_attempts": {
+            "label": "__auth::acl.login_attempts",
+            "read": 1
+        },
+        "activity_log": {
+            "label": "__auth::acl.activity_log",
+            "read": 1
+        },
+        "blocked_logins": {
+            "label": "__auth::acl.blocked_logins",
+            "read": 1,
+            "update": 1
+        },
+        "profile": {
+            "label": "__auth::acl.profile",
+            "read": 1,
+            "update": 1
+        },
+        "settings": {
+            "label": "__auth::acl.settings",
+            "read": 1,
+            "update": 1
+        }
+    }
+}

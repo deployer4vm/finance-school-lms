@@ -1,0 +1,30 @@
+{
+    "disk": "public",
+    "folders": [
+        {
+            "name": "Public Files",
+            "path": "fm/public",
+            "permissions": {
+                "admin": ["read", "upload", "delete", "rename", "move", "copy", "mkdir"]
+            }
+        },
+        {
+            "name": "Documents",
+            "path": "fm/docs",
+            "permissions": {
+                "admin": ["read", "upload", "delete", "rename", "move", "copy", "mkdir"]
+            }
+        }
+    ],
+    "image": {
+        "thumbnail_width": 200,
+        "thumbnail_height": 200
+    },
+    "upload": {
+        "max_size_kb": 10240,
+        "allowed_extensions": ["jpg", "jpeg", "png", "gif", "webp", "svg", "pdf", "doc", "docx", "xls", "xlsx", "zip", "txt", "mp4"]
+    },
+    "trash": {
+        "auto_purge_days": 30
+    }
+}

@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use VmEngine\Synapse\Resources\Field;
+use VmEngine\Synapse\Resources\Resource;
+
+/**
+ * List it in module.json "resources", add a matching "acl" block, and call
+ * ResourceRoutes::register('{{ module }}') from routes/web.backend.php.
+ */
+class {{ class }} extends Resource
+{
+    public static function model(): string
+    {
+        return \{{ rootNamespace }}\Models\{{ resourceModel }}::class;
+    }
+
+    public static function module(): string
+    {
+        return '{{ module }}';
+    }
+
+    public function acl(): ?string
+    {
+        return '{{ module }}.{{ aclFeature }}';
+    }
+
+    public function fields(): array
+    {
+        return [
+            Field::text('name')->required()->sortable()->searchable(),
+        ];
+    }
+}

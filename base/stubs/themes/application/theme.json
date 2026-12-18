@@ -1,0 +1,39 @@
+{
+    "id": "application",
+    "name": "Application",
+    "description": "Glassmorphism theme for web applications: dark sidebar admin (app), split-screen auth (guest) and public website (frontend) layouts with dark mode",
+    "version": "2.0.0",
+    "author": "VM Engine",
+    "layouts": [
+        "app",
+        "guest",
+        "frontend"
+    ],
+    "css": {
+        "all": [],
+        "app": [],
+        "guest": [],
+        "frontend": []
+    },
+    "js": {
+        "all": [],
+        "app": [],
+        "guest": [],
+        "frontend": []
+    },
+    "headers": {
+        "all": [
+            "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">",
+            "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
+            "<link href=\"https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">"
+        ],
+        "app": [],
+        "guest": [],
+        "frontend": []
+    },
+    "settings": {
+        "sidebar_width": "18rem",
+        "header_height": "4rem",
+        "border_radius": "0.75rem"
+    }
+}

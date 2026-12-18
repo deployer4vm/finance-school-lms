@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+@import '../../synapps/resources/css/synapps-base.css';
+@import './finance-tokens.css';
+@import '../../public/livewire-reload.css';
+
+
+
+@source '../views';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../synapps/**/*.blade.php';
+@source '../../synapps/**/*.js';
+@source '../../synapps/resources/themes/**/*.blade.php';
+@source '../../synapps/resources/themes/**/*.js';
+@source '../../vendor/vm-engine/*/**/*.blade.php';
+@source '../../vendor/vm-engine/*/**/*.js';
+@source '../../vendor/*/synmod-*/**/*.blade.php';
+@source '../../vendor/*/synmod-*/**/*.js';
+@source '../../vendor/*/synapps-*/**/*.blade.php';
+@source '../../vendor/*/synapps-*/**/*.js';
+
+
+
+@theme {
+
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+}

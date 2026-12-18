@@ -1,0 +1,12 @@
+vendor/
+# Livewire pagination view stubs live under a vendor/ directory on purpose.
+!/stubs/views/vendor/
+composer.lock
+.php-cs-fixer.cache
+.phpactor.json
+_ide_helper.php
+.phpunit.cache/
+.serena/
+stubs/synapps/modules/settings
+nul
+.claude/plans/

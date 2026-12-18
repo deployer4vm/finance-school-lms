@@ -1,0 +1,3 @@
+@reference '../../synapps/resources/css/tailwind-ref.css';
+@import '../../synapps/resources/css/synapps-app.css';
+@import './finance-admin.css';

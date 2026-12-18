@@ -1,0 +1,12 @@
+/**
+ * Minimal Tailwind v4 reference file — used by layout-specific CSS entry points
+ * (resources/css/app.css, etc.) that need @apply but aren't the main CSS entry point.
+ *
+ * Contains: @import "tailwindcss" + all custom @theme tokens (lta + theme-base).
+ * NO @source directives — avoids re-scanning all blade/js files.
+ *
+ * Usage: @reference "../../synapps/resources/css/tailwind-ref.css";
+ */
+@import "tailwindcss";
+@import './synapse-components.css';
+@import '../themes/default/css/theme-base.css';

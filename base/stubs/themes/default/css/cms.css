@@ -1,0 +1,777 @@
+/**
+ * Styles for synmod-cms frontend markup (unstyled BEM `cms-*`).
+ * Imported from theme-frontend.css. TailAdmin tokens; .dark is on <body>,
+ * so dark: variants match every descendant.
+ */
+
+/* ── Resets ─────────────────────────────── */
+/* theme-base styles every button[type="button"] (padding, shadow, inline-flex) at
+   specificity 0,2,1; widget icon buttons need the same weight to opt out. */
+.cms-banner-slider button[type="button"],
+.cms-lightbox button[type="button"],
+.cms-search__tabs button[type="button"] {
+    @apply p-0 shadow-none hover:shadow-none focus:ring-0 focus:ring-offset-0;
+}
+
+/* Keep header items on one line; the nav scrolls into the mobile panel below lg. */
+.fe-logo,
+.fe-nav .cms-menu__link {
+    @apply whitespace-nowrap;
+}
+
+.fe-logo {
+    @apply shrink-0;
+}
+
+/* ── Breadcrumb ─────────────────────────── */
+.cms-breadcrumb__list {
+    @apply mb-6 flex flex-wrap items-center gap-2 text-sm text-gray-500 dark:text-neutral-500;
+}
+
+.cms-breadcrumb__item + .cms-breadcrumb__item::before {
+    content: "/";
+    @apply mr-2 text-gray-300 dark:text-gray-600;
+}
+
+.cms-breadcrumb__link {
+    @apply hover:text-brand-500;
+}
+
+.cms-breadcrumb__item--active {
+    @apply font-medium text-gray-800 dark:text-gray-200;
+}
+
+/* ── Headings / covers shared by page, article, section, category ── */
+.cms-page__title,
+.cms-article__title,
+.cms-section__title,
+.cms-category__title,
+.cms-album__title,
+.cms-gallery-index__title,
+.cms-download-index__title,
+.cms-download-viewer__title,
+.cms-widget-page__title {
+    @apply mb-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white;
+}
+
+.cms-page__cover-image,
+.cms-article__cover-image,
+.cms-section__cover-image,
+.cms-category__cover-image,
+.cms-widget-page__cover-image {
+    @apply mb-8 aspect-[3/1] w-full rounded-2xl object-cover;
+}
+
+.cms-section__description,
+.cms-category__description,
+.cms-album__description,
+.cms-download-viewer__description,
+.cms-article__excerpt {
+    @apply mb-6 max-w-3xl text-lg text-gray-500 dark:text-neutral-500;
+}
+
+/* ── Prose (page/article body) ──────────── */
+.cms-page__body,
+.cms-article__body {
+    @apply max-w-3xl leading-relaxed text-gray-700 dark:text-gray-300;
+}
+
+.cms-page__body > * + *,
+.cms-article__body > * + * {
+    @apply mt-4;
+}
+
+.cms-page__body h2,
+.cms-article__body h2 {
+    @apply mt-8 text-2xl font-semibold text-gray-900 dark:text-white;
+}
+
+.cms-page__body h3,
+.cms-article__body h3 {
+    @apply mt-6 text-xl font-semibold text-gray-900 dark:text-white;
+}
+
+.cms-page__body a,
+.cms-article__body a {
+    @apply text-brand-500 underline underline-offset-2 hover:text-brand-600;
+}
+
+.cms-page__body ul,
+.cms-article__body ul {
+    @apply list-disc pl-6;
+}
+
+.cms-page__body ol,
+.cms-article__body ol {
+    @apply list-decimal pl-6;
+}
+
+.cms-page__body img,
+.cms-article__body img {
+    @apply rounded-xl;
+}
+
+.cms-page__body blockquote,
+.cms-article__body blockquote {
+    @apply border-l-4 border-brand-500 pl-4 text-gray-600 italic dark:text-gray-400;
+}
+
+.cms-page__body pre,
+.cms-article__body pre {
+    @apply overflow-x-auto rounded-lg bg-gray-900 p-4 text-sm text-gray-100;
+}
+
+.cms-page__body table,
+.cms-article__body table {
+    @apply w-full border-collapse text-sm;
+}
+
+.cms-page__body th,
+.cms-page__body td,
+.cms-article__body th,
+.cms-article__body td {
+    @apply border border-gray-200 px-3 py-2 dark:border-gray-700;
+}
+
+.cms-page__children {
+    @apply mt-12;
+}
+
+.cms-page__children-title {
+    @apply mb-6 text-2xl font-semibold text-gray-900 dark:text-white;
+}
+
+/* ── Page excerpt / sub-menu / one-page sections ── */
+.cms-page__excerpt {
+    @apply mb-6 text-lg text-gray-600 dark:text-gray-300;
+}
+
+.cms-page-viewer--with-submenu {
+    @apply lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10;
+}
+
+.cms-page-viewer--with-submenu > .cms-breadcrumb {
+    @apply lg:col-span-2;
+}
+
+.cms-submenu {
+    @apply mb-8 self-start rounded-lg border border-gray-200 p-4 lg:sticky lg:top-6 lg:mb-0 dark:border-gray-700;
+}
+
+.cms-submenu__list {
+    @apply mt-2 space-y-1;
+}
+
+.cms-submenu__link {
+    @apply block rounded px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800;
+}
+
+.cms-submenu__link--overview {
+    @apply font-semibold;
+}
+
+.cms-submenu__link--active {
+    @apply bg-gray-100 font-semibold text-gray-900 dark:bg-gray-800 dark:text-white;
+}
+
+.cms-page__sections {
+    @apply mt-12 space-y-12;
+}
+
+.cms-page-section {
+    @apply scroll-mt-6;
+}
+
+.cms-page-section__title {
+    @apply mb-4 text-2xl font-semibold text-gray-900 dark:text-white;
+}
+
+/* ── Article meta / tags / badge ────────── */
+.cms-article__meta {
+    @apply mb-4 flex flex-wrap gap-1 text-sm text-gray-500 dark:text-neutral-500;
+}
+
+.cms-article__tags,
+.cms-widget-tag-labels {
+    @apply mb-6 flex flex-wrap gap-2;
+}
+
+.cms-article__tag {
+    @apply rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600;
+    @apply dark:bg-gray-800 dark:text-gray-300;
+}
+
+.cms-article__badge,
+.cms-article-card__featured {
+    @apply mb-3 inline-block w-fit rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700;
+    @apply dark:bg-amber-500/15 dark:text-amber-400;
+}
+
+/* ── Cards & grids ──────────────────────── */
+.cms-article-grid,
+.cms-page__children-grid,
+.cms-download-grid {
+    @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.cms-article-card,
+.cms-page-card,
+.cms-gallery-album-card,
+.cms-download-card {
+    @apply relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-shadow hover:shadow-lg;
+    @apply dark:border-gray-800 dark:bg-gray-900;
+}
+
+.cms-article-card__image,
+.cms-page-card__image,
+.cms-gallery-album-card__image,
+.cms-download-card__image {
+    @apply aspect-video w-full overflow-hidden bg-gray-100 object-cover dark:bg-gray-800;
+}
+
+/* Some views wrap the <img> in the __image element, others put the class on the <img>. */
+.cms-article-card__image img,
+.cms-page-card__image img,
+.cms-gallery-album-card__image img,
+.cms-download-card__image img {
+    @apply h-full w-full object-cover;
+}
+
+.cms-gallery-album-card__image--empty,
+.cms-download-card__image--empty {
+    @apply flex items-center justify-center text-3xl text-gray-400;
+}
+
+.cms-article-card__body,
+.cms-page-card__body,
+.cms-gallery-album-card__body,
+.cms-download-card__body {
+    @apply flex flex-1 flex-col gap-2 p-5;
+}
+
+.cms-article-card__title,
+.cms-page-card__title,
+.cms-gallery-album-card__title,
+.cms-download-card__title {
+    @apply text-lg font-semibold text-gray-900 dark:text-white;
+}
+
+.cms-article-card__link,
+.cms-page-card__link {
+    @apply hover:text-brand-500;
+}
+
+.cms-article-card__excerpt,
+.cms-page-card__excerpt,
+.cms-gallery-album-card__desc,
+.cms-download-card__desc {
+    @apply text-sm text-gray-500 dark:text-neutral-500;
+}
+
+.cms-article-card__meta,
+.cms-gallery-album-card__count,
+.cms-download-card__count,
+.cms-download-card__meta {
+    @apply mt-auto text-xs text-gray-500 dark:text-neutral-500;
+}
+
+.cms-article-card__section-link {
+    @apply text-xs font-semibold tracking-wide text-brand-500 uppercase;
+}
+
+.cms-download-card__badge {
+    @apply absolute top-3 right-3 rounded-full bg-gray-900/80 px-2 py-0.5 text-xs font-medium text-white;
+}
+
+/* ── Section category chips ─────────────── */
+.cms-section__categories {
+    @apply mb-8 flex flex-wrap gap-2;
+}
+
+.cms-section__category-link {
+    @apply rounded-full border border-gray-200 px-4 py-1.5 text-sm text-gray-700 hover:border-brand-500 hover:text-brand-500;
+    @apply dark:border-gray-700 dark:text-gray-300;
+}
+
+/* ── Gallery / album ────────────────────── */
+.cms-gallery-grid {
+    @apply grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4;
+}
+
+.cms-gallery-item__image,
+.cms-gallery-card__image {
+    @apply aspect-square w-full rounded-xl object-cover transition-transform hover:scale-[1.02];
+}
+
+.cms-gallery-item__caption,
+.cms-gallery-card__caption {
+    @apply mt-2 text-sm text-gray-500 dark:text-neutral-500;
+}
+
+.cms-lightbox {
+    @apply fixed inset-0 z-50 flex flex-col bg-gray-950/95 text-white backdrop-blur-sm;
+}
+
+.cms-lightbox--enter,
+.cms-lightbox__image--enter {
+    @apply transition-opacity duration-200;
+}
+
+.cms-lightbox--hidden,
+.cms-lightbox__image--hidden {
+    @apply opacity-0;
+}
+
+.cms-lightbox--visible,
+.cms-lightbox__image--visible {
+    @apply opacity-100;
+}
+
+.cms-lightbox__stage {
+    @apply relative flex flex-1 items-center justify-center p-4;
+}
+
+.cms-lightbox__image {
+    @apply max-h-[80vh] max-w-full object-contain;
+}
+
+.cms-lightbox .cms-lightbox__close {
+    @apply absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20;
+}
+
+.cms-lightbox .cms-lightbox__nav {
+    @apply absolute top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 hover:bg-white/20;
+}
+
+.cms-lightbox__nav--prev {
+    @apply left-4;
+}
+
+.cms-lightbox__nav--next {
+    @apply right-4;
+}
+
+.cms-lightbox__caption-bar {
+    @apply flex items-center justify-between gap-4 p-4 text-sm;
+}
+
+/* ── Banner slider (widget) ─────────────── */
+.cms-banner-slider {
+    @apply relative mb-10 overflow-hidden rounded-2xl;
+}
+
+/* The widget passes its `height` prop as --slider-height; slides are stacked absolutely. */
+.cms-banner-slider__track {
+    @apply relative;
+    height: var(--slider-height, 360px);
+}
+
+.cms-banner-slider__slide {
+    @apply absolute inset-0;
+}
+
+.cms-banner-slider__slide--enter {
+    @apply transition-opacity duration-500;
+}
+
+.cms-banner-slider__slide--hidden {
+    @apply opacity-0;
+}
+
+.cms-banner-slider__slide--visible {
+    @apply opacity-100;
+}
+
+.cms-banner-slider__image {
+    @apply h-full w-full object-cover;
+}
+
+.cms-banner-slider__caption {
+    @apply absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-white;
+}
+
+.cms-banner-slider__caption-title {
+    @apply text-2xl font-bold;
+}
+
+.cms-banner-slider .cms-banner-slider__control {
+    @apply absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white hover:bg-white/40;
+}
+
+.cms-banner-slider__control--prev {
+    @apply left-4;
+}
+
+.cms-banner-slider__control--next {
+    @apply right-4;
+}
+
+.cms-banner-slider__indicators {
+    @apply absolute right-6 bottom-4 flex gap-2;
+}
+
+.cms-banner-slider .cms-banner-slider__dot {
+    @apply h-2.5 w-2.5 rounded-full bg-white/50;
+}
+
+.cms-banner-slider .cms-banner-slider__dot--active {
+    @apply bg-white;
+}
+
+/* ── Inline media galleries ([gallery:key] in page/article/download-file content) ── */
+.cms-media-gallery {
+    @apply my-8;
+}
+
+.cms-media-gallery img {
+    @apply m-0;
+}
+
+.cms-media-gallery--grid {
+    @apply grid grid-cols-2 gap-4 sm:grid-cols-3;
+}
+
+.cms-media-gallery__item {
+    @apply m-0;
+}
+
+.cms-media-gallery__image {
+    @apply aspect-square w-full rounded-lg object-cover;
+}
+
+.cms-media-gallery__caption {
+    @apply mt-1 text-sm text-gray-500 dark:text-neutral-500;
+}
+
+/* ── Downloads ──────────────────────────── */
+.cms-download-list {
+    @apply divide-y divide-gray-200 rounded-2xl border border-gray-200 dark:divide-gray-800 dark:border-gray-800;
+}
+
+.cms-download-item {
+    @apply flex items-center gap-4 p-4;
+}
+
+.cms-download-item__info {
+    @apply min-w-0 flex-1;
+}
+
+.cms-download-item__name {
+    @apply font-medium text-gray-900 dark:text-white;
+}
+
+.cms-download-item__meta,
+.cms-download-item__desc {
+    @apply text-sm text-gray-500 dark:text-neutral-500;
+}
+
+.cms-download-btn {
+    @apply inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600;
+}
+
+.cms-download-btn--disabled {
+    @apply cursor-not-allowed bg-gray-300 text-gray-600 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-400;
+}
+
+.cms-download-viewer__badge {
+    @apply mb-4 inline-block rounded-full bg-gray-900 px-3 py-1 text-xs font-medium text-white dark:bg-gray-700;
+}
+
+/* ── Menus ──────────────────────────────── */
+.cms-menu__list {
+    @apply flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-4 2xl:gap-6;
+}
+
+/* Compact header between lg and 2xl so longer translated labels (e.g. Indonesian) fit. */
+.fe-header .fe-nav {
+    @apply lg:gap-4 2xl:gap-6;
+}
+
+.cms-menu__item,
+.cms-menu__subitem {
+    @apply relative;
+}
+
+.cms-menu__submenu {
+    @apply flex flex-col gap-1 pl-4;
+    @apply lg:invisible lg:absolute lg:top-full lg:left-0 lg:z-50 lg:min-w-48 lg:rounded-xl lg:border lg:border-gray-200 lg:bg-white lg:p-2 lg:opacity-0 lg:shadow-lg lg:transition;
+    @apply lg:dark:border-gray-800 lg:dark:bg-gray-900;
+}
+
+.cms-menu__submenu--level-2 {
+    @apply lg:top-0 lg:left-full;
+}
+
+.cms-menu__item:hover > .cms-menu__submenu,
+.cms-menu__item:focus-within > .cms-menu__submenu,
+.cms-menu__subitem:hover > .cms-menu__submenu,
+.cms-menu__subitem:focus-within > .cms-menu__submenu {
+    @apply lg:visible lg:opacity-100;
+}
+
+.fe-nav .cms-menu__sublink {
+    @apply block rounded-lg px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800;
+}
+
+.cms-menu--footer .cms-menu__list {
+    @apply flex-row flex-wrap gap-4 text-sm;
+}
+
+.cms-menu--footer .cms-menu__link {
+    @apply text-gray-600 hover:text-brand-500 dark:text-gray-400;
+}
+
+/* ── Language switcher ──────────────────── */
+.cms-language-switcher--dropdown {
+    @apply relative;
+}
+
+.cms-language-switcher__current {
+    @apply flex cursor-pointer list-none items-center gap-1 rounded-lg px-2 py-1 text-sm font-medium text-slate-700 hover:bg-slate-100;
+    @apply dark:text-neutral-200 dark:hover:bg-neutral-800;
+}
+
+.cms-language-switcher__current::-webkit-details-marker {
+    display: none;
+}
+
+.cms-language-switcher__current::after {
+    content: "▾";
+    @apply text-xs text-gray-400 dark:text-neutral-500;
+}
+
+.cms-language-switcher--dropdown .cms-language-switcher__list {
+    @apply absolute right-0 z-50 mt-2 min-w-36 rounded-xl border border-slate-300 bg-white p-1 shadow-lg;
+    @apply dark:border-neutral-700 dark:bg-neutral-800 dark:shadow-neutral-950;
+}
+
+.fe-nav .cms-language-switcher__link {
+    @apply flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm hover:bg-slate-100 dark:hover:bg-neutral-700;
+}
+
+.cms-language-switcher__item--active .cms-language-switcher__link {
+    @apply font-semibold text-brand-500;
+}
+
+/* ── Field filters (custom field filter/sort bar on listings) ── */
+.cms-field-filters {
+    @apply mb-8 grid grid-cols-1 items-start gap-4 rounded-xl border border-gray-200 bg-gray-50 p-4 sm:grid-cols-2 lg:grid-cols-4;
+    @apply dark:border-gray-800 dark:bg-gray-900/50;
+}
+
+.cms-field-filters__field {
+    @apply flex min-w-0 flex-col gap-1.5;
+}
+
+.cms-field-filters__label {
+    @apply text-xs font-semibold tracking-wide text-gray-400 uppercase dark:text-neutral-600;
+}
+
+.cms-field-filters__range {
+    @apply flex gap-2;
+}
+
+/* Each side of a range (plain input or the datepicker's .input-group) shares the cell. */
+.cms-field-filters__range > * {
+    @apply min-w-0 flex-1;
+}
+
+.cms-field-filters input.cms-field-filters__input,
+.cms-field-filters select.cms-field-filters__select {
+    @apply h-11 px-3 text-sm;
+}
+
+/* Datepicker: synapse overlays its calendar icon inside the input (absolute, right),
+   but theme-base strips the right border/radius of any .input-group input — restore
+   them and leave room for the icon. */
+.cms-field-filters .input-group > input.cms-field-filters__input {
+    @apply rounded-lg! border-r! pr-11;
+}
+
+.cms-field-filters__choices {
+    @apply flex min-h-11 flex-wrap items-center gap-x-4 gap-y-2;
+}
+
+.cms-field-filters__choice {
+    @apply inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300;
+}
+
+.cms-field-filters__actions {
+    @apply flex h-11 items-center gap-3 self-end lg:col-start-4 lg:justify-end;
+}
+
+.cms-field-filters button.cms-field-filters__button {
+    @apply bg-brand-500 text-white hover:bg-brand-600 focus:ring-brand-500/40;
+}
+
+/* theme-base styles every button[type="button"]; the reset is a quiet text link. */
+.cms-field-filters button.cms-field-filters__reset {
+    @apply bg-transparent p-0 text-sm text-gray-500 underline-offset-2 shadow-none hover:text-brand-500 hover:underline hover:shadow-none focus:ring-0 focus:ring-offset-0;
+    @apply dark:text-gray-400;
+}
+
+/* ── Search box (header) ────────────────── */
+.cms-search-box {
+    @apply relative w-full lg:w-40 2xl:w-56;
+}
+
+.cms-search-box__input,
+.cms-search__input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-gray-400;
+    @apply focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none;
+    @apply dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:placeholder:text-neutral-500;
+}
+
+.cms-search-box__list {
+    @apply absolute right-0 left-0 z-50 mt-2 overflow-hidden rounded-xl border border-slate-300 bg-white shadow-lg;
+    @apply dark:border-neutral-700 dark:bg-neutral-800 dark:shadow-neutral-950;
+}
+
+.cms-search-box__heading {
+    @apply px-3 pt-2 text-xs font-semibold text-gray-500 dark:text-neutral-500 uppercase;
+}
+
+.cms-search-box__list {
+    @apply lg:w-80;
+}
+
+/* Each option's <a> holds thumb + type + title: thumb on the left, type above title. */
+.fe-nav .cms-search-box__option > a,
+.fe-nav .cms-search-box__see-all > a {
+    @apply grid grid-cols-[auto_1fr] items-center gap-x-3 px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-neutral-700;
+}
+
+.cms-search-box__option[aria-selected="true"] > a {
+    @apply bg-slate-100 dark:bg-neutral-700;
+}
+
+.cms-search-box__thumb {
+    @apply row-span-2 h-10 w-10 rounded object-cover;
+}
+
+.cms-search-box__title {
+    @apply col-start-2 line-clamp-2 text-slate-900 dark:text-neutral-200;
+}
+
+.cms-search-box__type {
+    @apply col-start-2 text-xs tracking-wide text-gray-500 dark:text-neutral-500 uppercase;
+}
+
+/* ── Search results page ────────────────── */
+.cms-search__form {
+    @apply mb-6 flex gap-2;
+}
+
+.cms-search__tabs {
+    @apply mb-6 flex flex-wrap gap-2 border-b border-gray-200 dark:border-gray-800;
+}
+
+.cms-search__tabs button.cms-search__tab {
+    @apply -mb-px rounded-none border-b-2 border-transparent px-3 py-2 text-sm text-gray-500 dark:text-neutral-500;
+}
+
+.cms-search mark,
+.cms-search-result mark {
+    @apply rounded bg-brand-100 px-0.5 text-inherit dark:bg-brand-500/25;
+}
+
+.cms-search__tabs button.cms-search__tab--active {
+    @apply border-brand-500 font-medium text-brand-500;
+}
+
+.cms-search__tab-count {
+    @apply ml-1 rounded-full bg-gray-100 px-2 text-xs dark:bg-gray-800;
+}
+
+.cms-search-result {
+    @apply flex gap-4 border-b border-gray-200 py-4 dark:border-gray-800;
+}
+
+.cms-search-result__image {
+    @apply h-20 w-28 shrink-0 rounded-lg object-cover;
+}
+
+.cms-search-result__title {
+    @apply font-semibold text-gray-900 hover:text-brand-500 dark:text-white;
+}
+
+.cms-search-result__type,
+.cms-search-result__date,
+.cms-search-result__parent {
+    @apply text-xs text-gray-500 dark:text-neutral-500;
+}
+
+.cms-search-result__snippet {
+    @apply mt-1 text-sm text-gray-500 dark:text-neutral-500;
+}
+
+.cms-search__chip {
+    @apply rounded-full bg-gray-100 px-3 py-1 text-sm hover:bg-brand-50 dark:bg-gray-800;
+}
+
+.cms-search__popular {
+    @apply flex flex-wrap items-center gap-2;
+}
+
+/* ── Widgets / empty / not-found / pagination ── */
+.cms-widget__heading {
+    @apply mb-4 flex items-center justify-between text-xl font-semibold text-gray-900 dark:text-white;
+}
+
+.cms-widget__heading-link {
+    @apply text-sm font-medium text-brand-500;
+}
+
+.cms-empty,
+.cms-not-found,
+.cms-search__empty,
+.cms-search__notice {
+    @apply rounded-2xl border border-dashed border-gray-300 p-10 text-center text-gray-500 dark:border-gray-700 dark:text-gray-400;
+}
+
+.cms-pagination {
+    @apply mt-8;
+}
+
+/* ── Home landing (host module) ─────────── */
+.home-hero {
+    @apply mb-10 rounded-3xl bg-gradient-to-br from-brand-500 to-brand-700 px-8 py-14 text-white;
+}
+
+.home-hero__title {
+    @apply text-4xl font-bold tracking-tight sm:text-5xl;
+}
+
+.home-hero__text {
+    @apply mt-4 max-w-2xl text-lg text-white/80;
+}
+
+.home-section__title {
+    @apply mb-6 text-2xl font-semibold text-gray-900 dark:text-white;
+}
+
+/* ── Cookie consent ─────────────────────── */
+.cms-consent {
+    @apply fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-2xl flex-wrap items-center gap-x-4 gap-y-3 rounded-xl bg-gray-900 px-5 py-4 text-gray-50 shadow-xl dark:bg-gray-800;
+}
+
+.cms-consent__message {
+    @apply m-0 min-w-64 flex-1 text-sm leading-snug;
+}
+
+.cms-consent__actions {
+    @apply flex gap-2;
+}
+
+/* Same weight as theme-base's button[type="button"] reset (0,2,1) so these win. */
+.cms-consent .cms-consent__button[type="button"] {
+    @apply cursor-pointer rounded-lg border border-gray-600 bg-transparent px-4 py-2 text-sm font-semibold text-inherit shadow-none hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 dark:hover:bg-gray-700;
+}
+
+.cms-consent .cms-consent__button--accept[type="button"] {
+    @apply border-gray-50 bg-gray-50 text-gray-900 hover:bg-white dark:hover:bg-white;
+}
+
+.fe-footer .cms-consent-link[type="button"] {
+    @apply p-0 text-sm text-gray-500 underline shadow-none hover:text-gray-700 hover:shadow-none dark:text-gray-400 dark:hover:text-gray-200;
+}

@@ -1,0 +1,123 @@
+{
+    "name": "finance-school/academy",
+    "description": "Sekolah Keuangan application host",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.5",
+        "bacon/bacon-qr-code": "^3.0",
+        "laravel/framework": "^13.17",
+        "laravel/sanctum": "^4.0",
+        "livewire/livewire": "^4.1",
+        "mews/purifier": "^3.4",
+        "pragmarx/google2fa": "^8.0",
+        "vm-engine/synapse": "^4.1",
+        "vm-engine/synapps-auth": "^3.6",
+        "vm-engine/synapps-fallback": "^2.1",
+        "vm-engine/synmod-cms": "^2.5",
+        "vm-engine/synmod-fm": "^2.2"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.24",
+        "laravel/pint": "^1.27",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.9.3",
+        "pestphp/pest": "^5.1",
+        "pestphp/pest-plugin-laravel": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "SynApps\\Modules\\Academy\\": "synapps/modules/academy/src/",
+            "SynDB\\Modules\\Academy\\Factories\\": "synapps/modules/academy/database/factories/",
+            "SynApps\\Modules\\Commerce\\": "synapps/modules/commerce/src/",
+            "SynDB\\Modules\\Commerce\\Factories\\": "synapps/modules/commerce/database/factories/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/",
+            "SynApps\\Modules\\Home\\": "synapps/modules/home/src/",
+            "SynDB\\Modules\\Home\\Seeders\\": "synapps/modules/home/database/seeders/",
+            "SynDB\\Modules\\Home\\Factories\\": "synapps/modules/home/database/factories/",
+            "SynApps\\Modules\\Settings\\": "synapps/modules/settings/src/",
+            "SynDB\\Modules\\Settings\\Seeders\\": "synapps/modules/settings/database/seeders/",
+            "SynDB\\Modules\\Settings\\Factories\\": "synapps/modules/settings/database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "test": "@php artisan test --testsuite=Foundation",
+        "lint:check": "@php vendor/bin/pint --test app/Console/Commands/CreateAcademyAdmin.php app/Console/Commands/CreateAcademyUser.php database/seeders/AcademyRolesSeeder.php database/seeders/DatabaseSeeder.php database/migrations/2026_11_26_081526_create_academy_foundation_tables.php synapps/modules/academy synapps/modules/commerce tests/Feature/FoundationSmokeTest.php tests/Feature/AcademyFoundationTest.php tests/Feature/AcademyUserCommandTest.php tests/Feature/CourseManagementTest.php tests/Feature/CourseCatalogTest.php tests/Feature/CourseEditorialTest.php tests/Feature/LearningPlayerTest.php tests/Feature/LearningPathTest.php tests/Feature/LessonUploadTest.php tests/Feature/ManualAcademyAccessTest.php tests/Feature/AssessmentCertificateTest.php database/migrations/2026_11_27_083617_create_academy_assessments_and_certificates.php app/Console/Commands/ManageAcademyAccess.php database/migrations/2026_11_27_064529_create_academy_lesson_assets_and_progress.php database/migrations/2026_11_27_065425_add_last_lesson_to_academy_enrollments.php database/migrations/2026_11_27_030052_add_course_editorial_workflow.php database/migrations/2026_12_07_023317_create_academy_learning_path_enrollments_table.php tests/TestCase.php",
+        "ci:check": [
+            "@lint:check",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../base",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "vm-engine/synapse": "4.1.0"
+                }
+            }
+        },
+        {
+            "type": "path",
+            "url": "../module/synapps-auth",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "vm-engine/synapps-auth": "3.6.0"
+                }
+            }
+        },
+        {
+            "type": "path",
+            "url": "../module/synapps-fallback",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "vm-engine/synapps-fallback": "2.1.0"
+                }
+            }
+        },
+        {
+            "type": "path",
+            "url": "../module/synmod-cms",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "vm-engine/synmod-cms": "2.5.0"
+                }
+            }
+        },
+        {
+            "type": "path",
+            "url": "../module/synmod-fm",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "vm-engine/synmod-fm": "2.2.0"
+                }
+            }
+        }
+    ]
+}

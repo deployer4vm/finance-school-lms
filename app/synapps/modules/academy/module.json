@@ -1,0 +1,82 @@
+{
+    "contract": 2,
+    "id": "academy",
+    "id_case": {
+        "snake": "academy",
+        "pascal": "Academy",
+        "slug": "academy",
+        "studly": "academy"
+    },
+    "name": "Academy",
+    "description": "Course authoring, learning paths, enrollment and access",
+    "version": "0.1.0",
+    "author": "",
+    "email": "",
+    "git_repo": "",
+    "url_prefix": "academy",
+    "load_priority": 99,
+    "dependencies": {
+        "npm": {
+            "main": {},
+            "dev": {}
+        },
+        "composer": {
+            "main": {},
+            "dev": {}
+        }
+    },
+    "acl": {
+        "operations": {"label": "Academy Operations", "create": 0, "read": 1, "update": 1, "delete": 0},
+        "courses": {
+            "label": "Kelas",
+            "create": 1,
+            "read": 1,
+            "update": 1,
+            "delete": 0
+        },
+        "review": {
+            "label": "Review kelas",
+            "create": 0,
+            "read": 1,
+            "update": 1,
+            "delete": 0
+        },
+        "publish": {
+            "label": "Publikasi kelas",
+            "create": 0,
+            "read": 1,
+            "update": 1,
+            "delete": 0
+        },
+        "assignments": {
+            "label": "Penugasan pengajar dan reviewer",
+            "create": 0,
+            "read": 1,
+            "update": 1,
+            "delete": 0
+        },
+        "certificates": {
+            "label": "Kelulusan dan sertifikat",
+            "create": 1,
+            "read": 1,
+            "update": 1,
+            "delete": 0
+        }
+    },
+    "nav": {
+        "frontend": {
+            "index": {
+                "id": "index",
+                "name": "Courses",
+                "route": "academy.courses.index"
+            }
+        },
+        "backend": {
+            "name": "Courses",
+            "position": 2,
+            "route": "academy.courses.index",
+            "icon": "ph ph-book-open",
+            "acl": "academy.courses.read"
+        }
+    }
+}

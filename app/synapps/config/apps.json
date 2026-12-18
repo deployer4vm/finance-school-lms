@@ -1,0 +1,125 @@
+{
+    "app_code": "finance_school",
+    "app_name": "Sekolah Keuangan",
+    "author": "Achmad Ardiansyah",
+    "email": "theadods@gmail.com",
+    "git_repo": "",
+    "base_version": "",
+    "urls": {
+        "domain": {
+            "dev": "",
+            "prod": ""
+        },
+        "prefix": "/",
+        "api_prefix": "/api"
+    },
+    "title": "Sekolah Keuangan",
+    "description": "Platform pendidikan keuangan. Aplikasi masih dalam tahap penyiapan fondasi.",
+    "multi_language": true,
+    "enabled_languages": [
+        "en",
+        "id"
+    ],
+    "dependencies": {
+        "npm": {
+            "main": {
+                "jquery": "^3.7",
+                "@alpinejs/mask": "^3.15.0",
+                "@alpinejs/intersect": "^3.15.0",
+                "@alpinejs/resize": "^3.15.0",
+                "@alpinejs/persist": "^3.15.0",
+                "@alpinejs/focus": "^3.15.0",
+                "@alpinejs/collapse": "^3.15.0",
+                "@alpinejs/anchor": "^3.15.0",
+                "@alpinejs/morph": "^3.15.0",
+                "@alpinejs/sort": "^3.15.0",
+                "@fortawesome/fontawesome-free": "^7.1.0",
+                "@phosphor-icons/web": "^2.1.2",
+                "flatpickr": "^4.6.13",
+                "vite-plugin-static-copy": "^3.1.4",
+                "jodit": "^4.15"
+            },
+            "dev": {
+                "vite-plugin-static-copy": "^3.1.4",
+                "glob": "^13.0.0"
+            }
+        },
+        "composer": {
+            "main": {
+                "mews/purifier": "^3.4"
+            },
+            "dev": []
+        }
+    },
+    "themes": {
+        "active": "default",
+        "fallback": "default",
+        "css": {
+            "all": [],
+            "app": [],
+            "guest": [],
+            "frontend": []
+        },
+        "js": {
+            "all": [],
+            "app": [],
+            "guest": [],
+            "frontend": []
+        },
+        "headers": {
+            "all": [],
+            "app": [],
+            "guest": [],
+            "frontend": []
+        }
+    },
+    "csp": {
+        "script_src": [
+            "https://www.google.com",
+            "https://www.gstatic.com"
+        ],
+        "style_src": [
+            "https://fonts.googleapis.com"
+        ],
+        "font_src": [
+            "https://fonts.gstatic.com"
+        ],
+        "img_src": [
+            "https://ui-avatars.com",
+            "https://picsum.photos",
+            "https://fastly.picsum.photos"
+        ],
+        "connect_src": [],
+        "frame_src": [
+            "https://www.google.com",
+            "https://recaptcha.google.com"
+        ],
+        "media_src": [
+            "https://res.cloudinary.com"
+        ]
+    },
+    "logging": {
+        "sensitive_keys": [
+            "password",
+            "password_confirmation",
+            "token",
+            "access_token",
+            "refresh_token",
+            "authorization",
+            "secret",
+            "api_key",
+            "card_number",
+            "cookie",
+            "set-cookie",
+            "x-xsrf-token"
+        ],
+        "max_body_size": 65536
+    },
+    "notifications": {
+        "enabled": true,
+        "log_channel": null
+    },
+    "rte": {
+        "enabled": true
+    }
+}

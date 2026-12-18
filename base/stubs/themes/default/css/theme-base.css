@@ -1,0 +1,1928 @@
+/**
+ * Synapse Default Theme — Base CSS (Shared Across All Layouts)
+ *
+ * Contains: @theme design tokens, gradient variables, global body styles,
+ * card/button/form/table/badge components, text utilities, animations.
+ * Loaded on EVERY page via resources/css/base.css.
+ *
+ * NOTE: --color-brand-*, --color-gray-*, --font-*, --radius-* and --shadow-*
+ * ARE redeclared here on purpose. This file is imported AFTER
+ * synapps/resources/css/synapse-components.css, and Tailwind v4 merges
+ * @theme values by name with the later import winning — so these
+ * declarations re-skin every bg-brand-*, dark:bg-gray-*, rounded-* and
+ * shadow-* in every Synapse package without per-package edits. Do not
+ * "restore" the TailAdmin tokens here; select the bundled `tailadmin`
+ * theme instead if you want the old look.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    /* ========================================
+     TYPOGRAPHY FAMILIES
+     ======================================== */
+    --font-sans: "Rubik", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: "Oswald", "Rubik", ui-sans-serif, system-ui, sans-serif;
+    --text-xxs: 0.625rem;
+    --text-md: 1rem;
+
+    /* ========================================
+     BRAND — Synapse navy (#30498e)
+     Overrides the TailAdmin indigo from synapse-components.css.
+     ======================================== */
+    --color-brand-25: #f5f7fd;
+    --color-brand-50: #e8eaf6;
+    --color-brand-100: #c5cae9;
+    --color-brand-200: #9fa8da;
+    --color-brand-300: #7986cb;
+    --color-brand-400: #5c6bc0;
+    --color-brand-500: #30498e;
+    --color-brand-600: #283e80;
+    --color-brand-700: #1f3270;
+    --color-brand-800: #17275f;
+    --color-brand-900: #0f1b4d;
+    --color-brand-950: #091036;
+
+    /* ========================================
+     ACCENT — Synapse orange
+     ======================================== */
+    --color-accent-50: #fff5ed;
+    --color-accent-100: #ffe7d5;
+    --color-accent-200: #ffcca9;
+    --color-accent-300: #fea873;
+    --color-accent-400: #fd8953;
+    --color-accent-500: #fb5414;
+    --color-accent-600: #ec390a;
+    --color-accent-700: #c4270a;
+    --color-accent-800: #9b2111;
+    --color-accent-900: #7d1f11;
+    --color-accent-950: #440c06;
+
+    /* Success — #2ea95c */
+    --color-success-50: #e8f4eb;
+    --color-success-100: #c9e7d3;
+    --color-success-200: #9ed4b1;
+    --color-success-300: #6cbe8b;
+    --color-success-400: #47b172;
+    --color-success-500: #2ea95c;
+    --color-success-600: #27904e;
+    --color-success-700: #1f7340;
+    --color-success-800: #185a32;
+    --color-success-900: #114022;
+
+    /* Warning — #f8c20a */
+    --color-warning-50: #fef8e0;
+    --color-warning-100: #fdeeb3;
+    --color-warning-200: #fbe181;
+    --color-warning-300: #fad44f;
+    --color-warning-400: #f9ca29;
+    --color-warning-500: #f8c20a;
+    --color-warning-600: #dca608;
+    --color-warning-700: #b08306;
+    --color-warning-800: #846104;
+    --color-warning-900: #584002;
+
+    /* Danger — #ff434e */
+    --color-danger-50: #ffecee;
+    --color-danger-100: #ffd0d4;
+    --color-danger-200: #ffa8ae;
+    --color-danger-300: #ff7d86;
+    --color-danger-400: #ff5a66;
+    --color-danger-500: #ff434e;
+    --color-danger-600: #e52b36;
+    --color-danger-700: #bf1e28;
+    --color-danger-800: #96161e;
+    --color-danger-900: #6b0f15;
+
+    /* Info — #325fff */
+    --color-info-50: #e8ecff;
+    --color-info-100: #c7d1ff;
+    --color-info-200: #9fb0ff;
+    --color-info-300: #7490ff;
+    --color-info-400: #4f75ff;
+    --color-info-500: #325fff;
+    --color-info-600: #2a4fd8;
+    --color-info-700: #203ca6;
+    --color-info-800: #182d7c;
+    --color-info-900: #101e52;
+
+    /* ========================================
+     NEUTRALS — synapse greys (light) and
+     slate-violet surfaces (dark)
+     ======================================== */
+    --color-gray-50: #f5f8fd; /* --c-light: page background */
+    --color-gray-100: #f1f5f9; /* --c-grey_12 */
+    --color-gray-200: #e2e8f0; /* --c-grey_15: default border */
+    --color-gray-300: #cbd5e1; /* --c-grey_17 */
+    --color-gray-400: #94a3b8; /* --c-grey_19 */
+    --color-gray-500: #64748b;
+    --color-gray-600: #475569;
+    --color-gray-700: #353848; /* dark border / light-mode strong text */
+    --color-gray-800: #292b3c; /* dark card surface */
+    --color-gray-900: #222433; /* dark page background */
+    --color-gray-950: #161928; /* deepest dark surface */
+
+    /* ========================================
+     LAYOUT SPACING
+     ======================================== */
+    /* --spacing-sidebar-width: 16rem;
+    --spacing-sidebar-collapsed: 4rem;
+    --spacing-header-height: 4rem;
+    --spacing-content-padding: 2rem;
+    --spacing-card-padding: 1.5rem; */
+
+    /* ========================================
+     TYPOGRAPHY SCALE
+     ======================================== */
+    --font-size-display: 3.5rem;
+    --font-size-heading-1: 2.5rem;
+    --font-size-heading-2: 2rem;
+    --font-size-heading-3: 1.5rem;
+    --font-size-body: 1rem;
+    --font-size-small: 0.875rem;
+    --font-size-tiny: 0.75rem;
+
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* ========================================
+     BORDER & SHADOW SYSTEM
+     ======================================== */
+    /* --radius-none: 0;
+    --radius-sm: 6px;
+    --radius-default: 10px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 9999px; */
+
+    /* Soft blue-grey shadows (synapse --box-shadow family) */
+    --shadow-sm: 0 5px 15px -8px rgb(134 147 169 / 0.18);
+    --shadow-default: 0 15px 35px -10px rgb(134 147 169 / 0.15);
+    --shadow-md: 0 15px 35px -10px rgb(134 147 169 / 0.2);
+    --shadow-lg: 0 20px 45px -12px rgb(134 147 169 / 0.28);
+    --shadow-xl: 0 25px 55px -12px rgb(134 147 169 / 0.32);
+
+    /* ========================================
+     ANIMATION TIMING
+     ======================================== */
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --duration-slow: 350ms;
+    --ease-in-out: cubic-bezier(0.6, 0.2, 0, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ========================================
+   GRADIENTS (synapse signature accents)
+   ======================================== */
+:root {
+    --color-gradient: linear-gradient(
+        135deg,
+        #ffbc99 0%,
+        #fd8953 65%,
+        #ff5246 100%
+    );
+    --color-gradient-blue: linear-gradient(
+        135deg,
+        #1febeb 0%,
+        #4979fd 50%,
+        #4a2eeb 100%
+    );
+    --color-gradient-purple: linear-gradient(
+        135deg,
+        #f8a4ab 0%,
+        #ba79ce 50%,
+        #8d59e8 100%
+    );
+    --color-gradient-green: linear-gradient(
+        135deg,
+        #9ffeb0 0%,
+        #13cda3 50%,
+        #00a89d 100%
+    );
+    --color-gradient-mix: linear-gradient(
+        135deg,
+        #fd8953 0%,
+        #ba79ce 25%,
+        #4979fd 50%,
+        #13cda3 100%
+    );
+
+    /* Livewire wire:navigate progress bar fallback */
+    --livewire-progress-bar-color: #fd8953;
+
+    /* --jd-color-white: color-mix(
+        in oklab,
+        var(--color-slate-300) 20%,
+        transparent !important
+    ); */
+}
+
+/* .dark {
+    color-scheme: dark;
+    --shadow-sm: 0 5px 15px -10px rgb(27 28 43 / 0.5);
+    --shadow-default: 0 10px 15px -10px rgb(27 28 43 / 0.45);
+    --shadow-md: 0 12px 20px -12px rgb(27 28 43 / 0.5);
+    --shadow-lg: 0 18px 30px -14px rgb(27 28 43 / 0.55);
+    --shadow-xl: 0 24px 40px -16px rgb(27 28 43 / 0.6);
+} */
+
+@media screen and (min-width: 1024px) {
+    :root {
+        --unit: 14;
+        --unit-ideal: 1680;
+        --unit-min: 1024px;
+        --unit-max: 9600px;
+        --unit-width: clamp(var(--unit-min), 100vw, var(--unit-max));
+        --unit-scale: calc(
+            var(--unit-width) / (var(--unit-ideal) / var(--unit))
+        );
+    }
+}
+
+/* :root {
+    --jd-color-white: color-mix(
+        in oklab,
+        var(--color-slate-300) 20%,
+        transparent !important
+    );
+} */
+
+.dark,
+:root:has(.dark) {
+    --jd-color-white: color-mix(
+        in oklab,
+        var(--color-neutral-900) 20%,
+        transparent
+    );
+    --jd-color-gray: var(--color-neutral-800);
+    --jd-color-border: var(--color-neutral-700);
+    --jd-color-panel: var(--color-neutral-800);
+    --jd-color-text-icons: var(--color-neutral-200);
+    --jd-color-text: var(--color-neutral-200);
+    --jd-color-icon: var(--color-neutral-200);
+    --jd-color-button-background-hover: var(--color-neutral-700);
+    --jd-color-background-light-gray: var(--color-neutral-800);
+}
+
+html {
+    font-size: var(--unit-scale);
+}
+
+body {
+    @apply font-sans text-sm leading-relaxed font-normal text-slate-900 lg:text-md dark:text-neutral-200;
+
+    .ph,
+    .ph-bold,
+    .ph-duotone {
+        @apply text-lg leading-none lg:text-2xl;
+    }
+}
+
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
+/* body {
+    @apply font-sans text-[1rem] leading-relaxed font-normal text-slate-900 dark:text-neutral-200 ;
+} */
+
+/* The .dark class sits on <body> itself, and Tailwind's dark: variant only
+   matches descendants (&:is(.dark *)) — so the body's own dark surface and
+   text have to be stated directly. */
+/* body.dark {
+    background-color: var(--color-gray-900);
+    color: var(--color-gray-100);
+} */
+
+/* Oswald for display headings — condensed titles are the synapse signature.
+   Scoped to real headings and .card-title so form labels and table cells,
+   which are set in Rubik, are untouched. */
+/* h1,
+h2,
+h3,
+.card-title,
+.document-title,
+.page-title {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+} */
+
+/* ========================================
+   CARD COMPONENTS
+   ======================================== */
+.card {
+    @apply relative flex flex-col rounded-xl border-[0.0625rem] border-slate-300 bg-white lg:rounded-2xl dark:border-neutral-700 dark:bg-neutral-800;
+}
+
+.card-header {
+    @apply border-b border-slate-300 px-6 py-4 dark:border-neutral-700;
+    @apply flex items-center justify-between;
+}
+
+/* Was already referenced (unstyled) in role-edit.blade.php and
+   synapps/modules/todos/.../todo-form.blade.php — genuinely missing piece
+   of the existing .card family, not a new invention. */
+.card-title {
+    @apply text-base font-medium;
+}
+
+.card-body {
+    @apply p-4;
+}
+
+/* Card body text styling - only affects direct children */
+/* .card-body > h1,
+.card-body > h2,
+.card-body > h3 {
+    @apply font-bold text-gray-900 dark:text-gray-100;
+}
+
+.card-body > p {
+    @apply text-gray-700 dark:text-gray-300;
+} */
+
+.card-footer {
+    @apply border-t border-slate-300 px-6 py-4 dark:border-neutral-700;
+    /* @apply bg-gray-50/50 dark:bg-gray-800/50; */
+}
+
+/* Gradient card — synapse's hero/stat card treatment. The two
+   translucent circles are the signature; both are decorative, so they
+   are drawn with pseudo-elements and never affect layout. */
+.card.bg-gradient {
+    @apply relative overflow-hidden border-0 text-white;
+    background: var(--color-gradient);
+}
+
+.card.bg-gradient.gr-blue {
+    background: var(--color-gradient-blue);
+}
+
+.card.bg-gradient.gr-purple {
+    background: var(--color-gradient-purple);
+}
+
+.card.bg-gradient.gr-green {
+    background: var(--color-gradient-green);
+}
+
+.card.bg-gradient *:not(.btn) {
+    color: #fff;
+}
+
+.card.bg-gradient::before {
+    content: "";
+    @apply absolute rounded-full bg-white opacity-20;
+    width: 250px;
+    height: 250px;
+    left: -150px;
+    top: -150px;
+}
+
+.card.bg-gradient::after {
+    content: "";
+    @apply absolute rounded-full;
+    width: 350px;
+    height: 350px;
+    right: -175px;
+    bottom: -175px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.card.bg-gradient .card-body,
+.card.bg-gradient .card-footer,
+.card.bg-gradient .card-header {
+    @apply relative z-[2] border-0 bg-transparent;
+}
+
+/* ========================================
+   BUTTON COMPONENTS - Standardized Classes
+   ======================================== */
+
+/* Base button styles. :not(.btn-icon) keeps this tag-based reset off icon-only
+   buttons — .btn-icon has no CSS of its own, so <button class="btn-icon">
+   was inheriting this wide px-4 py-2 padding while <a class="btn-icon">
+   (not a <button> element, so never matched this selector) stayed bare,
+   making the two tags render at different widths for the same class. */
+.btn {
+    @apply flex h-12 cursor-pointer items-center justify-center gap-3 rounded-xl px-4 py-3 text-xs lg:h-14 lg:rounded-2xl lg:px-6 lg:py-4 lg:text-md;
+
+    .ph,
+    .ph-bold,
+    .ph-duotone {
+        @apply text-xl!;
+    }
+}
+
+/* Neutral button (no colour variant): border plus a faint fill so it stands out on panels.
+   :where() keeps the specificity at .btn, so variant and overlay rules still win. */
+.btn:where(
+    :not(
+        .primary,
+        .secondary,
+        .accent,
+        .success,
+        .danger,
+        .warning,
+        .info,
+        .input-group-item
+    )
+) {
+    @apply border border-slate-300 hover:bg-gray-50;
+    /* @apply hover:bg-gray-100 focus:ring-gray-300; */
+    @apply dark:border-neutral-700 dark:hover:bg-neutral-600;
+
+    .ph {
+        @apply text-brand-500 dark:text-neutral-200;
+    }
+}
+
+/* Primary button — solid navy with a navy glow on hover */
+.btn.primary {
+    @apply bg-brand-500 text-white;
+    @apply hover:bg-brand-600;
+    @apply focus:ring-brand-300;
+}
+
+/* .btn.primary:hover {
+    box-shadow: 0 5px 15px -5px rgb(48 73 142 / 0.6);
+} */
+
+/* Accent button — the orange gradient call to action. `.soft` is the paired outline variant. */
+.btn.accent {
+    @apply border-0 text-white;
+    background-image: var(--color-gradient);
+    @apply focus:ring-accent-300;
+}
+
+.btn.accent:hover {
+    @apply brightness-105;
+    box-shadow: 0 8px 20px -6px rgb(253 137 83 / 0.55);
+}
+
+.btn.accent.soft {
+    @apply border border-accent-300 bg-accent-50 text-accent-600;
+    background-image: none;
+    @apply dark:border-accent-500/40 dark:bg-accent-500/10 dark:text-accent-300;
+}
+
+.btn.accent.soft:hover {
+    @apply bg-accent-100 dark:bg-accent-500/20;
+    box-shadow: none;
+}
+
+/* Secondary button */
+.btn.secondary {
+    @apply bg-gray-200 dark:bg-neutral-500;
+    @apply hover:bg-gray-300 dark:hover:bg-neutral-600;
+    /* @apply focus:ring-gray-400; */
+}
+
+/* Success button */
+.btn.success {
+    @apply bg-success-500 text-white;
+    @apply hover:brightness-110;
+    @apply focus:ring-success-500;
+}
+
+/* Danger button */
+.btn.danger {
+    @apply bg-danger-500 text-white;
+    @apply hover:brightness-110;
+    @apply focus:ring-danger-500;
+}
+
+/* Warning button */
+.btn.warning {
+    @apply bg-warning-500 text-white;
+    @apply hover:brightness-110;
+    @apply focus:ring-warning-500;
+}
+
+/* Info button */
+.btn.info {
+    @apply bg-info-500 text-white;
+    @apply hover:brightness-110;
+    @apply focus:ring-info-500;
+}
+
+/* Icon-only button — bare by default, colors in on hover. Restored from
+   lta.css (dropped, not merged, in the Aug 2026 semantic-CSS migration —
+   see the "MOVED FROM lta.css" note below); token names updated to match
+   this file's danger/warning/success/info scale (lta.css used "error").
+   .secondary and .info variants are new here — lta.css never defined them,
+   even though both are used in the app (e.g. invoice-list, tenant-list). */
+.btn-icon {
+    @apply relative transition-colors duration-150;
+}
+
+.btn-icon.primary {
+    @apply hover:text-brand-500 dark:hover:text-brand-500;
+}
+
+.btn-icon.secondary {
+    @apply hover:text-gray-900 dark:hover:text-gray-200;
+}
+
+.btn-icon.success {
+    @apply hover:text-success-500 dark:hover:text-success-500;
+}
+
+.btn-icon.danger {
+    @apply hover:text-danger-500 dark:hover:text-danger-500;
+}
+
+.btn-icon.warning {
+    @apply hover:text-warning-500 dark:hover:text-warning-500;
+}
+
+.btn-icon.info {
+    @apply hover:text-info-500 dark:hover:text-info-500;
+}
+
+/* ========================================
+   FORM COMPONENTS - Standardized Classes
+   ======================================== */
+
+/* Form wrapper */
+.form-box {
+    @apply mb-4;
+}
+
+/* Form labels — synapse uses .87rem medium in the secondary text colour */
+.form-box label,
+label,
+.form-label {
+    @apply mb-2 flex text-sm font-medium text-slate-900 dark:text-neutral-200;
+}
+
+.form-box.required > label {
+    @apply after:ml-0.5 after:text-red-500 after:content-['*'];
+}
+
+/* Form inputs — Synapse theme styling (.form-input & bare inputs) */
+.form-input,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+textarea,
+select {
+    @apply block h-12! w-full rounded-md border border-slate-300 bg-gray-300/20 px-4 py-3 leading-normal font-normal! placeholder:text-ellipsis placeholder:whitespace-nowrap placeholder:text-slate-400 focus:border-brand-500 focus:outline-3 focus:outline-brand-500/20 focus-visible:border-brand-500 focus-visible:outline-3 focus-visible:outline-brand-500/20 lg:h-14! lg:rounded-lg lg:p-4 lg:text-md dark:border-neutral-700 dark:bg-neutral-900/20 dark:placeholder:text-neutral-500;
+
+    &:disabled {
+        @apply cursor-not-allowed bg-gray-100 text-gray-500 dark:bg-gray-600 dark:text-slate-400;
+    }
+
+    &.has-error {
+        @apply border-error-300 focus:border-error-300 focus:ring-error-500/10 dark:border-error-700 dark:focus:border-error-800;
+        & + .error-icon {
+            @apply absolute top-1/2 right-3.5 -translate-y-1/2 text-error-500;
+        }
+    }
+}
+
+.form-input:disabled,
+input:disabled,
+textarea:disabled,
+select:disabled {
+    @apply cursor-not-allowed bg-gray-100 text-gray-500 dark:bg-gray-600 dark:text-slate-400;
+}
+
+/* Select options dropdown popup */
+select {
+    @apply cursor-pointer;
+}
+
+.dark select {
+    color-scheme: dark;
+}
+
+select option,
+option {
+    @apply bg-white text-slate-800;
+    background-color: #ffffff;
+    color: #1e293b;
+}
+
+.dark select option,
+.dark option {
+    @apply bg-neutral-800 text-neutral-200;
+    background-color: #262626;
+    color: #e5e5e5;
+}
+
+/* Checkboxes and radios */
+.form-checkbox,
+input[type="checkbox"],
+input[type="radio"] {
+    @apply h-6 w-6 rounded-md border-[0.0625rem] text-brand-600 hover:border-brand-500;
+    @apply focus:ring-2 focus:ring-brand-500/20;
+}
+
+/* Input groups (icon + input) */
+.input-group {
+    @apply flex items-stretch;
+}
+
+/* Input inside a group: override w-full so flex can control the width.
+   Keep its full border and radius: every .input-group-item (icon, prefix, button)
+   is an absolute overlay inside the input (see synapse-components.css). */
+.input-group > .form-input,
+.input-group > input[type="text"],
+.input-group > input[type="email"],
+.input-group > input[type="password"],
+.input-group > input[type="number"],
+.input-group > input[type="url"],
+.input-group > input[type="search"],
+.input-group > textarea,
+.input-group > select {
+    width: auto !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+}
+
+/* Generic item */
+.input-group-item {
+    @apply flex flex-shrink-0 items-center justify-center;
+}
+
+/* Icon color only for non-btn items (read-only overlays) */
+.input-group-item:not(.btn) .fa-solid,
+.input-group-item:not(.btn) .fa-regular,
+.input-group-item:not(.btn) .fa-brands {
+    @apply text-base text-gray-600;
+}
+
+/* Clickable button appended to the right — only remove left radius */
+.input-group-item.right.btn {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+/* Middle button (Browse when Clear also exists) */
+.input-group-item.right.btn:not(:last-child) {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.syn-form-action-bar {
+    @apply sticky bottom-4 z-9 mt-6 flex flex-col items-center justify-between gap-2 rounded-xl border-[0.0625rem] border-slate-300 bg-white p-4 shadow-sm sm:flex-row sm:gap-4 lg:bottom-6 lg:rounded-2xl dark:border-neutral-700 dark:bg-neutral-800 dark:shadow-neutral-950;
+
+    .btn {
+        @apply rounded-md lg:rounded-lg;
+    }
+}
+
+/* ========================================
+   DATA TABLE — Synapse Theme
+   ======================================== */
+.datatable > thead > tr {
+    @apply border-0;
+
+    & > th {
+        @apply border-r border-white bg-brand-100 p-4 last:border-none lg:px-6 lg:py-4 dark:border-neutral-800 dark:bg-brand-500/30;
+
+        & div .ph {
+            @apply text-lg! leading-none;
+        }
+
+        & p {
+            @apply text-sm font-medium tracking-wide text-brand-600 lg:uppercase dark:text-neutral-200!;
+        }
+    }
+}
+
+.datatable > tbody {
+    @apply divide-y divide-slate-300 dark:divide-neutral-700;
+
+    & > tr {
+        @apply hover:bg-brand-50! dark:hover:bg-neutral-600/50!;
+
+        & > td {
+            @apply px-4 py-2 lg:px-6 lg:py-4;
+
+            & p {
+                @apply text-slate-900 lg:text-md dark:text-neutral-200;
+            }
+        }
+    }
+}
+
+.datatable > tfoot {
+    @apply border-t border-slate-300 dark:border-neutral-700;
+
+    & > tr {
+        & > td,
+        & > th {
+            @apply px-4 py-2 lg:px-6 lg:py-4;
+        }
+    }
+}
+
+/* ========================================
+   BADGE & TAG COMPONENTS
+   ======================================== */
+.badge {
+    @apply inline-flex items-center px-2.5 py-0.5 font-medium;
+    font-size: 0.8em;
+    border-radius: 4px;
+}
+
+.badge.badge-pill {
+    @apply rounded-full;
+}
+
+.badge-primary {
+    @apply bg-brand-50 text-brand-700 dark:bg-brand-500/20 dark:text-brand-100;
+}
+
+.badge-success {
+    @apply bg-success-50 text-success-700 dark:bg-success-500/20 dark:text-success-100;
+}
+
+.badge-warning {
+    @apply bg-warning-50 text-warning-800 dark:bg-warning-500/20 dark:text-warning-100;
+}
+
+.badge-danger {
+    @apply bg-danger-50 text-danger-700 dark:bg-danger-500/20 dark:text-danger-100;
+}
+
+.badge-info {
+    @apply bg-info-50 text-info-700 dark:bg-info-500/20 dark:text-info-100;
+}
+
+.badge-default {
+    @apply bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-neutral-200;
+}
+
+/* ========================================
+   UTILITY CLASSES - Text Colors
+   ======================================== */
+.text-primary {
+    @apply text-brand-600 dark:text-brand-200;
+}
+
+.text-accent {
+    @apply text-accent-500;
+}
+
+.text-secondary {
+    @apply text-gray-600;
+}
+
+.text-success {
+    @apply text-success-600;
+}
+
+.text-danger,
+.text-error {
+    @apply text-danger-600;
+}
+
+.text-warning {
+    @apply text-warning-600;
+}
+
+.text-info {
+    @apply text-info-600;
+}
+
+.text-muted {
+    @apply text-gray-500;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes slideInRight {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.theme-animate-slide-in {
+    animation: slideInRight 0.3s var(--ease-in-out);
+}
+
+.theme-animate-fade-in {
+    animation: fadeIn 0.3s var(--ease-in-out);
+}
+
+.theme-animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ========================================
+   BUTTON SIZES (synapse scale)
+   ======================================== */
+.btn.sm {
+    padding: 8px 12px;
+    font-size: 0.68rem;
+}
+
+.btn.xs {
+    padding: 5px 10px;
+    font-size: 0.68rem;
+}
+
+.btn.lg {
+    padding: 14px 22px;
+    font-size: 0.85rem;
+}
+
+.btn.xl {
+    padding: 20px 24px;
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   DARK MODE — TEXT READABILITY OVERRIDES
+   Override Tailwind gray text utilities so content authored without
+   dark: variants remains readable in dark mode.
+
+   .dark .text-gray-* has specificity 0-2-0 which beats the utility
+   class .text-gray-* at 0-1-0, so these rules always win.
+   ======================================== */
+/*
+.dark .text-gray-950,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700 {
+    color: rgb(229 231 235);
+} /* ≈ gray-200 */
+/*
+.dark .text-gray-600 {
+    color: rgb(156 163 175);
+} /* ≈ gray-400 */
+
+/* Table cells: default light text in dark mode */
+/*
+.dark table td,
+.dark table th {
+    color: rgb(209 213 219);
+} /* gray-300 */
+
+/* Headings inside content areas */
+/*
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6 {
+    color: rgb(243 244 246); /* gray-100 
+}
+*/
+/*
+/* Inline paragraph text
+.dark p {
+    color: rgb(209 213 219);
+} /* gray-300 
+*/
+
+/* ========================================
+   MOVED FROM lta.css (Aug 2026 semantic-CSS migration)
+   Not used by any packages/synapse component — general theme/reset rules.
+   .btn / .card / .tooltip duplicates from lta.css were DROPPED here, not
+   merged — theme-base.css's existing versions above are canonical.
+   ======================================== */
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+}
+
+@utility no-scrollbar {
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+@utility custom-scrollbar {
+    &::-webkit-scrollbar {
+        @apply size-1.5;
+    }
+    &::-webkit-scrollbar-track {
+        @apply rounded-full;
+    }
+    &::-webkit-scrollbar-thumb {
+        @apply rounded-full bg-gray-200;
+    }
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #344054;
+}
+
+.form-check-input:checked ~ span {
+    @apply border-[6px] border-brand-500 dark:border-brand-500;
+}
+
+.has-tooltip {
+    @apply relative inline-block;
+}
+
+.tooltip {
+    @apply pointer-events-none absolute left-1/2 -translate-x-1/2 -translate-y-full rounded-md bg-slate-900 px-2 py-1 text-center text-xs text-white opacity-0 transition-opacity dark:bg-neutral-900;
+}
+
+.has-tooltip > .tooltip {
+    @apply group-hover:opacity-100 group-focus-visible:opacity-100;
+}
+
+/* Sized here, after .has-tooltip: that rule's `inline-block` has the same
+   specificity, so an earlier `inline-flex` on .btn-icon would lose to it.
+   44x44 is the WCAG AA hit floor — the 16px glyph is not the tap area. */
+.btn-icon,
+.btn-icon.has-tooltip {
+    @apply inline-flex size-8 shrink-0 items-center justify-center sm:size-10;
+    border-radius: var(--radius-default);
+}
+
+/* Swiper carousel overrides */
+.swiper-button-prev svg,
+.swiper-button-next svg {
+    @apply h-auto! w-auto!;
+}
+.carouselTwo .swiper-button-next:after,
+.carouselTwo .swiper-button-prev:after,
+.carouselFour .swiper-button-next:after,
+.carouselFour .swiper-button-prev:after {
+    @apply hidden;
+}
+.carouselTwo .swiper-button-next.swiper-button-disabled,
+.carouselTwo .swiper-button-prev.swiper-button-disabled,
+.carouselFour .swiper-button-next.swiper-button-disabled,
+.carouselFour .swiper-button-prev.swiper-button-disabled {
+    @apply bg-white/60 opacity-100!;
+}
+.carouselTwo .swiper-button-next,
+.carouselTwo .swiper-button-prev,
+.carouselFour .swiper-button-next,
+.carouselFour .swiper-button-prev {
+    @apply h-10 w-10 rounded-full border-[0.5px] border-white/10 bg-white/90 text-gray-700! backdrop-blur-[10px];
+    box-shadow:
+        0px 1px 2px 0px rgba(16, 24, 40, 0.1),
+        0px 1px 3px 0px rgba(16, 24, 40, 0.1);
+}
+.carouselTwo .swiper-button-prev,
+.carouselFour .swiper-button-prev {
+    @apply left-3! sm:left-4!;
+}
+.carouselTwo .swiper-button-next,
+.carouselFour .swiper-button-next {
+    @apply right-3! sm:right-4!;
+}
+.carouselThree .swiper-pagination,
+.carouselFour .swiper-pagination {
+    @apply bottom-3! left-1/2! inline-flex w-auto! -translate-x-1/2 items-center gap-1.5 rounded-[40px] border-[0.5px] border-white/10 bg-white/60 px-2 py-1.5 backdrop-blur-[10px] sm:bottom-5!;
+    box-shadow:
+        0px 1px 2px 0px rgba(16, 24, 40, 0.1),
+        0px 1px 3px 0px rgba(16, 24, 40, 0.1);
+}
+.carouselThree .swiper-pagination-bullet,
+.carouselFour .swiper-pagination-bullet {
+    @apply m-0! h-2.5 w-2.5 bg-white opacity-100 duration-200 ease-in-out;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+}
+.carouselThree .swiper-pagination-bullet-active,
+.carouselFour .swiper-pagination-bullet-active {
+    @apply w-6.5 rounded-xl;
+}
+
+/* Gradient-clipped icon/text — synapse's active-state accent. Only works
+   on text and icon fonts (the nav uses Phosphor <span> icons), not on SVG. */
+@utility text-gradient {
+    background-image: var(--color-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* ========================================
+   LIVEWIRE NAVIGATE PROGRESS BAR
+   Uses Synapse signature gradient (--color-gradient)
+   ======================================== */
+#nprogress {
+    pointer-events: none;
+}
+
+#nprogress .bar {
+    background-image: var(--color-gradient) !important;
+    height: 3px !important;
+}
+
+#nprogress .peg {
+    box-shadow:
+        0 0 10px #fd8953,
+        0 0 5px #ff5246 !important;
+}
+
+#nprogress .spinner-icon {
+    border-top-color: #fd8953 !important;
+    border-left-color: #ff5246 !important;
+}
+
+/* ========================================
+   SYNAPSE COMPONENTS — Synapse Theme Overrides
+   Overrides default component stubs from synapse-components.css
+   ======================================== */
+
+/* 1. Modal & Confirm Dialogs */
+.syn-modal-panel,
+.syn-confirm-panel {
+    @apply rounded-2xl border-[0.0625rem] border-slate-300 bg-white shadow-md dark:border-neutral-700 dark:bg-neutral-800 dark:shadow-neutral-950;
+}
+
+.syn-modal-header,
+.syn-confirm-header {
+    @apply flex items-start justify-between border-b border-slate-300 bg-transparent p-4 dark:border-neutral-700;
+}
+
+.syn-modal-footer,
+.syn-confirm-footer {
+    @apply flex items-center justify-end gap-3 border-t border-slate-300 bg-transparent p-4 dark:border-neutral-700;
+}
+
+.syn-modal-backdrop,
+.syn-confirm-backdrop {
+    @apply dark:bg-neutral-950/75;
+}
+
+.syn-confirm-header-left {
+    @apply gap-4;
+}
+
+/* 2. Advanced Select (.adv-select-*) */
+/* .adv-select-container {
+    @apply relative flex h-12 w-full flex-wrap items-center rounded-md border border-slate-300 bg-white dark:border-neutral-700 dark:bg-neutral-800;
+} */
+.adv-select-input-box {
+    @apply flex h-12 w-full flex-nowrap rounded-md border border-slate-300 bg-gray-300/20 px-4 py-2 leading-normal placeholder:text-ellipsis placeholder:whitespace-nowrap placeholder:text-slate-400 focus:border-brand-500 focus:outline-3 focus:outline-brand-500/20 focus-visible:border-brand-500 focus-visible:outline-3 focus-visible:outline-brand-500/20 lg:h-14 lg:rounded-lg lg:text-md dark:border-neutral-700 dark:bg-neutral-900/20 dark:placeholder:text-neutral-500;
+}
+
+.adv-select-item-multiple {
+    @apply rounded-sm bg-brand-100 p-2 leading-none text-brand-500 dark:bg-brand-500/30 dark:text-white;
+
+    .adv-select-item-remove {
+        @apply m-0 flex items-center leading-none opacity-60 hover:opacity-100;
+
+        .ph {
+            @apply text-sm lg:text-md!;
+        }
+    }
+}
+
+.adv-select-dropdown {
+    @apply absolute z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-xl border border-slate-300 bg-white p-2 shadow-md dark:border-neutral-700 dark:bg-neutral-800 dark:shadow-neutral-950;
+}
+
+.adv-select-placeholder {
+    @apply max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-slate-400 dark:text-neutral-500;
+}
+
+.adv-select-input {
+    @apply mb-2 w-full border-b border-slate-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 placeholder:text-slate-400 focus:outline-none dark:border-neutral-700 dark:text-white/90 dark:placeholder:text-white/30;
+}
+
+.adv-select-option {
+    @apply cursor-pointer rounded-lg p-2 hover:bg-brand-100 dark:hover:bg-brand-500/30;
+}
+
+.adv-select-option.is-active {
+    @apply bg-brand-100 dark:bg-brand-500/30;
+}
+
+.adv-select-option-create {
+    @apply cursor-pointer border-t border-slate-300 p-2 hover:bg-green-100 dark:border-neutral-700 dark:hover:bg-green-900/20;
+}
+
+.adv-select-clear {
+    @apply flex leading-none text-gray-500 hover:text-red-500 dark:text-neutral-500;
+
+    .ph {
+        @apply text-sm!;
+    }
+}
+
+.adv-select-arrow {
+    @apply text-slate-900 dark:text-neutral-200;
+}
+
+/* 3. Form Input Details */
+.form-input[type="file"] {
+    @apply overflow-hidden border-slate-300 bg-transparent p-0! text-slate-400! transition-none file:mr-5 file:h-full file:border-collapse file:cursor-pointer file:rounded-none file:border-0 file:border-r file:border-solid file:border-slate-300 file:bg-gray-200 file:py-3 file:pr-3 file:pl-3.5 file:text-sm file:text-slate-900 placeholder:text-ellipsis placeholder:whitespace-nowrap placeholder:text-slate-400! hover:file:bg-gray-300 focus:border-brand-500 focus:ring-brand-500/20 focus:outline-3 focus:outline-brand-500/20 focus:file:ring-0 focus-visible:border-brand-500 focus-visible:outline-3 focus-visible:outline-brand-500/20 dark:border-neutral-700 dark:text-neutral-500! dark:file:border-neutral-700 dark:file:bg-neutral-500 dark:file:text-neutral-200 dark:placeholder:text-neutral-500! dark:hover:file:bg-neutral-600;
+}
+
+.form-input[type="color"] {
+    @apply p-2;
+}
+
+.input-group > .input-group-item {
+    @apply absolute inline-flex h-full -translate-y-1/2 items-center gap-1 border-slate-300 p-4 text-sm font-medium text-slate-900 dark:border-neutral-700 dark:text-neutral-200;
+
+    &.btn.primary {
+        @apply text-white!;
+    }
+}
+
+/* 4. Data Table Theme Overrides */
+.datatable-striped > tbody > tr:nth-child(even) {
+    @apply bg-brand-25 dark:bg-neutral-700/25;
+}
+
+.datatable-bordered,
+.datatable-bordered > thead > tr > th,
+.datatable-bordered > tbody > tr > td {
+    @apply border border-slate-300 dark:border-neutral-700;
+}
+
+.datatable > tfoot td {
+    @apply px-6 py-4;
+}
+
+.datatable:not(.datatable-scroll) {
+    @apply max-lg:block max-lg:min-w-0 max-lg:p-0;
+}
+.datatable:not(.datatable-scroll) > thead {
+    @apply max-lg:hidden;
+}
+.datatable:not(.datatable-scroll) > tbody {
+    @apply max-lg:block max-lg:space-y-4 max-lg:divide-y-0;
+}
+.datatable:not(.datatable-scroll) > tbody > tr {
+    @apply max-lg:block max-lg:rounded-xl max-lg:border max-lg:border-slate-300 max-lg:bg-transparent max-lg:p-4 max-lg:dark:border-neutral-700 max-lg:dark:bg-transparent;
+}
+.datatable:not(.datatable-scroll) > tbody > tr > td {
+    @apply max-lg:flex max-lg:flex-row max-lg:flex-wrap max-lg:justify-between max-lg:gap-x-8 max-lg:gap-y-4 max-lg:border-0 max-lg:px-0 max-lg:py-2;
+}
+.datatable:not(.datatable-scroll) > tbody > tr > td.datatable-col-checkbox {
+    @apply max-lg:order-first max-lg:flex-row max-lg:justify-end max-lg:pb-2;
+}
+
+/* The action cell wraps its 44px buttons onto separate lines otherwise, which
+   pushes table rows from 73px to 121px. :has() avoids touching 93 view files.
+   :not(.flex) leaves module-authored layouts alone — synapps-auth stacks its
+   row actions with `flex flex-col`, and this rule is unlayered, so it would
+   otherwise override that view's own Tailwind alignment utilities. */
+.datatable td > div:not(.flex):has(> .btn-icon) {
+    @apply flex items-center justify-center gap-1;
+}
+
+.datatable:not(.datatable-scroll) > tbody > tr > td.datatable-col-actions {
+    @apply max-lg:order-last max-lg:flex-row max-lg:justify-end max-lg:gap-2 max-lg:border-t max-lg:border-slate-300 max-lg:pt-2 max-lg:pb-0! max-lg:dark:border-neutral-700;
+}
+
+/* content: attr() isn't a Tailwind utility — plain CSS, same 640px cutoff
+   as the max-sm: rules above (Tailwind v4 default sm breakpoint). */
+@media (max-width: 1024px) {
+    .datatable:not(.datatable-scroll) > tbody > tr > td[data-label]::before {
+        content: attr(data-label);
+        @apply text-xs font-medium tracking-wide text-slate-400 capitalize;
+    }
+
+    .dark
+        .datatable:not(.datatable-scroll)
+        > tbody
+        > tr
+        > td[data-label]::before {
+        @apply text-neutral-500;
+    }
+
+    .datatable:not(.datatable-scroll)
+        > tbody
+        > tr
+        > td.datatable-col-checkbox::before,
+    .datatable:not(.datatable-scroll)
+        > tbody
+        > tr
+        > td.datatable-col-actions::before {
+        content: none;
+    }
+}
+
+.syn-tabs {
+    @apply flex border-b border-slate-300 dark:border-neutral-700;
+}
+.syn-tab {
+    @apply px-6 py-4 text-sm font-medium text-slate-900 transition-none hover:text-brand-500 dark:text-neutral-200 dark:hover:text-brand-500;
+}
+.syn-tab-active {
+    @apply border-b-2 border-brand-500 text-brand-500 dark:text-brand-500;
+}
+
+/* 5. Panels, Diff Table, Media Cards, & Dropdowns */
+.syn-panel {
+    @apply relative flex flex-col rounded-xl border-[0.0625rem] border-slate-300 bg-white lg:rounded-2xl dark:border-neutral-700 dark:bg-neutral-800;
+
+    .btn {
+        @apply rounded-md lg:rounded-lg!;
+    }
+
+    .card {
+        @apply rounded-md lg:rounded-lg!;
+
+        .btn {
+            @apply rounded-sm lg:rounded-md!;
+        }
+    }
+}
+
+.syn-panel-header {
+    @apply flex flex-col justify-between gap-6 border-b border-slate-300 p-4 sm:flex-row sm:items-center dark:border-neutral-700;
+}
+
+.syn-panel-title-wrap {
+    @apply flex items-center p-0;
+}
+
+.syn-panel-title {
+    @apply text-base font-medium;
+}
+
+.syn-panel-toolbar {
+    @apply flex flex-wrap items-center gap-4 p-0;
+}
+.syn-panel-body {
+    @apply border-none! p-4!;
+}
+
+.syn-panel-footer {
+    @apply border-slate-300 dark:border-neutral-700;
+}
+
+.syn-per-page-selector {
+    @apply flex items-center gap-4 border-t border-slate-300 p-4 dark:border-neutral-700;
+}
+
+.syn-diff-table th {
+    @apply border-b border-slate-300 px-3 py-2 text-left text-xs font-semibold tracking-wide text-gray-500 uppercase dark:border-neutral-700 dark:text-neutral-500;
+}
+
+.syn-media-card {
+    @apply overflow-hidden rounded-lg border border-slate-300 bg-white transition-shadow hover:shadow-lg dark:border-neutral-700 dark:bg-gray-800;
+}
+
+.syn-media-card-actions {
+    @apply mt-4 flex gap-2 border-t border-slate-300 pt-4 dark:border-neutral-700;
+}
+
+.syn-icon-dropdown {
+    @apply fixed z-[9999] w-48 rounded-lg border border-slate-300 bg-white py-1 shadow-lg dark:border-neutral-700 dark:bg-gray-800;
+}
+
+.syn-drawer-panel {
+    @apply fixed top-0 right-0 z-50 flex h-screen w-100 flex-col bg-white shadow-md transition-transform dark:bg-neutral-800 dark:shadow-neutral-950;
+}
+
+.syn-drawer-backdrop {
+    @apply fixed top-0 left-0 z-49 h-screen w-full bg-gray-900/50 dark:bg-neutral-950/75;
+}
+
+.syn-drawer-footer {
+    @apply shrink-0 border-t border-gray-200 p-4 dark:border-neutral-700;
+}
+
+/* 6. Per Page Selector, Badges, Toggler, Copy Button */
+.syn-per-page-select {
+    @apply cursor-pointer rounded-lg border border-slate-300 bg-white p-4 text-sm font-normal text-slate-700 shadow-md focus:border-brand-500 focus:outline-hidden dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200;
+}
+
+.syn-badge {
+    @apply inline-flex items-center gap-1 rounded-sm font-medium;
+}
+
+.syn-badge-gray {
+    @apply dark:bg-neutral-400 dark:text-neutral-50;
+}
+
+.syn-badge-md,
+.syn-badge-sm {
+    @apply px-2.5 py-1 text-xs;
+}
+
+.syn-badge-icon {
+    @apply text-sm;
+}
+
+.syn-toggler-track {
+    @apply relative h-7 w-13 cursor-pointer rounded-full p-0.5 transition-colors duration-200 ease-in-out;
+}
+
+.syn-toggler-thumb {
+    @apply absolute top-0.5 left-0.5 h-6 w-6 rounded-full bg-white shadow-md transition-transform duration-300 ease-in-out;
+}
+
+.syn-toggler-off {
+    @apply bg-brand-100 dark:bg-neutral-700;
+}
+
+.syn-copy-button.syn-copy-button[type="button"] {
+    @apply inline-flex size-10 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-md bg-transparent text-gray-500 shadow-none transition-colors hover:bg-gray-200 hover:text-slate-900 dark:text-neutral-500 dark:hover:bg-white/5 dark:hover:text-white;
+
+    .ph {
+        @apply text-lg!;
+    }
+}
+
+/* 7. Notification Bell & Dropdown (.synotif-*) */
+.synotif-bell-trigger {
+    @apply relative z-10 flex items-center justify-center rounded-2xl p-2 text-gray-700 lg:size-14 lg:hover:bg-brand-100 dark:text-slate-400 dark:lg:hover:bg-brand-500/20;
+
+    .fa-bell {
+        @apply text-lg;
+    }
+
+    &:hover {
+        .fa-bell {
+            @apply text-brand-500;
+        }
+    }
+}
+.synotif-dropdown {
+    @apply w-full max-w-full rounded-xl border border-slate-300 bg-white shadow-md sm:w-[22rem] sm:max-w-[90vw]! lg:rounded-2xl dark:border-neutral-700 dark:bg-neutral-800 dark:shadow-neutral-950;
+}
+
+.synotif-dropdown-header,
+.synotif-dropdown-footer {
+    @apply border-slate-300 dark:border-neutral-700;
+}
+
+.synotif-mark-all,
+.synotif-view-all {
+    @apply text-brand-500;
+}
+
+.synotif-bell {
+    @apply max-sm:static!;
+}
+
+.syn-selection-bar-card {
+    @apply m-4! flex flex-wrap items-center gap-4 rounded-lg border border-slate-300 bg-gray-50 p-4 lg:rounded-xl dark:border-neutral-700 dark:bg-neutral-900/20;
+
+    .syn-selection-bar-count {
+        @apply text-slate-900 dark:text-neutral-200;
+    }
+}
+
+.syn-row-selected {
+    @apply bg-brand-50 dark:bg-neutral-700/80;
+}
+
+/* 8. Secondary Neutral Text in Dark Mode */
+.syn-drawer-title,
+.syn-empty-state,
+.syn-diff-key,
+.form-help,
+.syn-step-trigger,
+.syn-calendar-agenda-empty,
+.syn-stat-tile-label,
+.syn-stat-tile-card-sublabel,
+.syn-select-arrow {
+    @apply dark:text-neutral-500;
+}
+
+/* 9. Search Box (.syn-search-box) */
+.syn-search-box {
+    & .syn-search-box-input {
+        @apply border-slate-300 bg-transparent! pl-12 dark:border-neutral-700;
+    }
+
+    &:has(.syn-search-box-has-trailing) {
+        & .syn-search-box-input {
+            @apply rounded-r-none;
+        }
+    }
+}
+
+.syn-search-box-icon {
+    @apply pointer-events-none absolute left-4 flex items-center leading-none text-slate-900 dark:text-neutral-200;
+}
+
+.syn-search-box-trailing {
+    @apply relative top-auto right-auto flex translate-0 items-center;
+
+    .btn {
+        @apply rounded-l-none! border-l-0!;
+    }
+}
+
+.syn-toggler-track {
+    @apply transition-none;
+}
+
+.syn-drawer-backdrop {
+    @apply fixed top-0 left-0 z-51 h-screen w-full bg-slate-950/75 dark:bg-neutral-950/75;
+}
+.syn-drawer-panel {
+    @apply fixed top-0 right-0 z-52 flex h-screen w-100 max-w-full flex-col bg-white shadow-md transition-transform dark:bg-neutral-200 dark:bg-neutral-800;
+}
+.syn-drawer-header {
+    @apply relative shrink-0 border-b border-slate-300 p-4 dark:border-neutral-700;
+
+    .syn-drawer-title {
+        @apply mb-0 inline-flex items-center text-base font-medium text-slate-900 dark:text-neutral-200;
+    }
+}
+.syn-drawer-body {
+    @apply min-h-0 flex-1 overflow-y-auto p-4;
+}
+.syn-drawer-footer {
+    @apply shrink-0 border-t border-gray-200 p-4 dark:border-gray-700;
+}
+
+.syn-drawer-close {
+    @apply absolute end-2.5 top-2.5 flex h-10 w-10 items-center justify-center rounded-lg bg-transparent text-sm text-slate-900 hover:bg-brand-50 hover:text-brand-500 dark:text-neutral-200 dark:hover:bg-neutral-600 dark:hover:text-white;
+}
+
+.syn-confirm-backdrop {
+    @apply fixed inset-0 z-50 bg-slate-950/75 dark:bg-neutral-950/75;
+}
+.syn-confirm-container {
+    @apply fixed inset-0 z-51 flex items-center justify-center overflow-y-auto p-4;
+}
+.syn-confirm-panel {
+    @apply relative w-full max-w-md rounded-lg bg-white shadow-xl dark:bg-neutral-800;
+}
+.syn-confirm-header {
+    @apply flex items-start justify-between border-b border-slate-300 p-4 dark:border-neutral-700;
+}
+.syn-confirm-header-left {
+    @apply flex items-center gap-3;
+}
+.syn-confirm-icon {
+    @apply flex h-10 w-10 items-center justify-center rounded-full;
+}
+
+.syn-confirm-title {
+    @apply text-lg font-semibold text-slate-900 dark:text-white;
+}
+.syn-confirm-close {
+    @apply flex h-10 w-10 items-center justify-center rounded-lg bg-transparent text-sm text-slate-900 hover:bg-brand-50 hover:text-brand-500 dark:text-neutral-200 dark:hover:bg-neutral-600 dark:hover:text-white;
+}
+.syn-confirm-body {
+    @apply p-4;
+}
+.syn-confirm-message {
+    @apply text-sm text-slate-900 dark:text-neutral-200;
+}
+.syn-confirm-footer {
+    @apply flex items-center justify-end gap-y-2 border-t border-slate-300 p-4 dark:border-neutral-700;
+}
+.syn-confirm-cancel {
+    @apply h-12 rounded-lg border border-slate-300 bg-transparent px-4 py-2 text-sm font-medium text-slate-900 hover:bg-gray-50 focus:ring-0 focus:ring-gray-500 focus:ring-offset-0 focus:outline-none dark:border-neutral-700 dark:bg-transparent dark:text-neutral-200 dark:hover:bg-neutral-900/50;
+}
+.syn-confirm-submit {
+    @apply h-12 rounded-lg px-4 py-2 text-sm font-medium text-white focus:ring-0 focus:ring-offset-0;
+}
+
+.syn-checkboxes,
+.syn-radio-buttons {
+    @apply px-6 py-2 sm:px-6 sm:py-2;
+}
+.syn-checkboxes-row,
+.syn-radio-buttons-row {
+    @apply flex flex-wrap items-center gap-8;
+}
+.syn-checkbox-label,
+.syn-radio-label {
+    @apply flex cursor-pointer items-center text-sm font-medium text-slate-900 select-none dark:text-neutral-200;
+}
+.syn-checkbox-box {
+    @apply mr-2 flex h-6 w-6 items-center justify-center rounded-md border-[0.0625rem] hover:border-brand-500;
+}
+.syn-radio-box {
+    @apply mr-2 flex h-6 w-6 items-center justify-center rounded-full border-[0.0625rem] hover:border-brand-500;
+}
+.syn-radio-dot {
+    @apply h-2 w-2 rounded-full;
+}
+
+.syn-password-toggle {
+    @apply z-1!;
+}
+
+.syn-password-icon {
+    @apply fill-slate-900 dark:fill-neutral-200;
+}
+
+.flatpickr-wrapper {
+    @apply w-full;
+}
+.flatpickr-calendar {
+    @apply mt-2 rounded-xl! border! border-slate-300! bg-white p-4! text-slate-900! shadow-sm! 2xsm:w-auto! dark:border-neutral-700! dark:bg-neutral-800! dark:text-neutral-200! dark:shadow-neutral-950;
+}
+
+.flatpickr-current-month {
+    @apply relative! left-auto! flex! h-auto! w-full! items-center justify-between pt-0! text-md! lg:text-xl!;
+
+    .flatpickr-monthDropdown-months {
+        @apply m-0! h-auto! p-0! font-normal! text-slate-900! hover:bg-transparent! dark:text-neutral-200!;
+
+        .flatpickr-monthDropdown-month {
+            @apply text-sm! lg:text-md!;
+        }
+    }
+
+    .numInputWrapper {
+        @apply w-20! hover:bg-transparent!;
+
+        input.cur-year {
+            @apply appearance-auto!;
+        }
+
+        span {
+            @apply hidden!;
+        }
+    }
+}
+
+.flatpickr-months {
+    @apply flex items-center justify-between gap-6;
+
+    .flatpickr-month {
+        @apply h-auto! overflow-x-visible!;
+    }
+}
+
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+    @apply relative! h-auto!;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+    @apply stroke-brand-500;
+}
+.flatpickr-calendar.arrowTop:before,
+.flatpickr-calendar.arrowTop:after {
+    @apply hidden;
+}
+
+.flatpickr-calendar.arrowBottom:before,
+.flatpickr-calendar.arrowBottom:after {
+    @apply hidden! dark:border-t-neutral-800!;
+}
+
+.flatpickr-current-month .cur-month,
+.flatpickr-current-month input.cur-year {
+    @apply h-auto! pt-0! text-lg! font-normal! text-gray-800! dark:text-white/90!;
+}
+.flatpickr-prev-month,
+.flatpickr-next-month {
+    @apply p-0!;
+}
+.flatpickr-weekdays {
+    @apply mt-6 mb-4 h-auto;
+}
+.flatpickr-weekday {
+    @apply font-normal! text-slate-400! dark:text-neutral-500!;
+}
+.flatpickr-day {
+    @apply flex! items-center! font-medium! text-gray-800! dark:text-white/90! dark:hover:border-gray-300! dark:hover:bg-gray-900!;
+}
+.flatpickr-day.nextMonthDay,
+.flatpickr-day.prevMonthDay {
+    @apply text-slate-400! dark:text-neutral-500!;
+}
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+    @apply top-0! dark:fill-white! dark:text-white!;
+}
+.flatpickr-months .flatpickr-prev-month.flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month.flatpickr-prev-month {
+    @apply left-0!;
+}
+.flatpickr-months .flatpickr-prev-month.flatpickr-next-month,
+.flatpickr-months .flatpickr-next-month.flatpickr-next-month {
+    @apply right-0!;
+}
+span.flatpickr-weekday,
+.flatpickr-months .flatpickr-month {
+    @apply dark:fill-neutral-500! dark:text-neutral-500!;
+}
+
+.flatpickr-day.today {
+    @apply border-brand-500!;
+}
+.flatpickr-day.inRange {
+    box-shadow:
+        -5px 0 0 #f9fafb,
+        5px 0 0 #f9fafb !important;
+    @apply dark:shadow-datepicker!;
+}
+.flatpickr-day.inRange,
+.flatpickr-day.prevMonthDay.inRange,
+.flatpickr-day.nextMonthDay.inRange,
+.flatpickr-day.today.inRange,
+.flatpickr-day.prevMonthDay.today.inRange,
+.flatpickr-day.nextMonthDay.today.inRange,
+.flatpickr-day:hover,
+.flatpickr-day.prevMonthDay:hover,
+.flatpickr-day.nextMonthDay:hover,
+.flatpickr-day:focus,
+.flatpickr-day.prevMonthDay:focus,
+.flatpickr-day.nextMonthDay:focus {
+    @apply bg-brand-50! text-brand-500! dark:border-none! dark:bg-brand-500/20!;
+}
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.selected,
+.flatpickr-day.endRange {
+    @apply text-white! dark:text-white!;
+}
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected.inRange,
+.flatpickr-day.startRange.inRange,
+.flatpickr-day.endRange.inRange,
+.flatpickr-day.selected:focus,
+.flatpickr-day.startRange:focus,
+.flatpickr-day.endRange:focus,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover,
+.flatpickr-day.selected.prevMonthDay,
+.flatpickr-day.startRange.prevMonthDay,
+.flatpickr-day.endRange.prevMonthDay,
+.flatpickr-day.selected.nextMonthDay,
+.flatpickr-day.startRange.nextMonthDay,
+.flatpickr-day.endRange.nextMonthDay {
+    background: #465fff;
+    @apply border-brand-500! bg-brand-500! hover:border-brand-500! hover:bg-brand-500!;
+}
+.flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n + 1)),
+.flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
+.flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n + 1)) {
+    box-shadow: -10px 0 0 #465fff;
+}
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg,
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+    @apply hover:fill-none!;
+}
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+    fill: none !important;
+}
+.flatpickr-calendar.static {
+    @apply right-0;
+}
+
+/* monthSelect plugin (<x-synapse-datepicker mode="month">) — the plugin ships its own
+   stylesheet, imported in synapse-components.js; these rules only match it to the day grid. */
+.flatpickr-monthSelect-month {
+    @apply rounded-lg! font-medium! text-gray-800! dark:text-white/90!;
+}
+.flatpickr-monthSelect-month:hover {
+    @apply border-gray-50! bg-gray-50! dark:bg-white/5!;
+}
+.flatpickr-monthSelect-month.selected {
+    @apply border-brand-500! bg-brand-500! text-white! hover:border-brand-500! hover:bg-brand-500! dark:text-white!;
+}
+
+.flatpickr-calendar.hasTime .flatpickr-time {
+    @apply border-slate-300! dark:border-neutral-700!;
+}
+
+.flatpickr-time input {
+    @apply text-slate-500! dark:text-neutral-500!;
+}
+
+.flatpickr-time input:hover,
+.flatpickr-time .flatpickr-am-pm:hover,
+.flatpickr-time input:focus,
+.flatpickr-time .flatpickr-am-pm:focus {
+    @apply bg-transparent!;
+}
+
+.numInputWrapper:hover {
+    @apply bg-transparent!;
+}
+
+.syn-kanban-card {
+    @apply text-slate-900 dark:text-neutral-200;
+}
+
+.syn-kanban-empty {
+    @apply border-slate-300 text-gray-500 dark:border-neutral-700 dark:text-neutral-500;
+}
+
+.syn-kanban-handle {
+    @apply text-gray-500 dark:text-neutral-500;
+}
+
+.syn-kanban-count {
+    @apply dark:bg-neutral-600 dark:text-neutral-100;
+}
+
+.syn-step:not(:last-child)::after {
+    @apply h-[0.0625rem] bg-slate-300;
+}
+
+.dark .syn-step:not(:last-child)::after {
+    @apply bg-neutral-700!;
+}
+
+.syn-step-marker {
+    @apply size-10 bg-slate-300 lg:size-14 dark:bg-neutral-700 dark:text-neutral-500;
+}
+
+.syn-calendar-weekday {
+    @apply bg-brand-100 p-4 text-sm text-brand-500! dark:bg-brand-500/30 dark:text-white;
+}
+
+.syn-calendar-day {
+    @apply border-slate-300 dark:border-neutral-700;
+}
+
+.syn-calendar-day-number {
+    @apply text-sm text-slate-900 dark:text-neutral-200;
+}
+
+.syn-panel-chevron {
+    @apply text-slate-900 dark:text-neutral-200;
+}
+
+/* 10. Secondary Neutral Text (.text-gray-500 & .dark:text-neutral-500) */
+.syn-multi-select-tag-remove,
+.syn-drag-drop-filesize,
+.syn-drag-drop-file-size,
+.syn-drag-drop-desc,
+.synapse-file-drop__hint,
+.syn-stat-tile-card-title,
+.syn-section-label,
+/* .syn-calendar-weekday, */
+.cursor-grab,
+.syn-calendar-agenda-date,
+.dark\:text-gray-400:where(.dark, .dark *):not(p),
+.dark .text-gray-500 {
+    @apply text-gray-500! dark:text-neutral-500!;
+}
+
+/* 11. Dark Neutral 800 Backgrounds (replacing dark:bg-gray-900) */
+.syn-multi-select-box,
+.syn-multi-select-dropdown,
+.adv-select-dropdown,
+.syn-form-action-bar,
+.syn-diff-pre,
+.syn-kanban-card {
+    @apply dark:border-neutral-700! dark:bg-neutral-800;
+}
+
+.dark\:border-gray-800:where(.dark, .dark *) {
+    @apply border-neutral-700;
+}
+
+.syn-drag-drop-zone,
+.synapse-file-drop__zone {
+    @apply rounded-xl border-slate-300 bg-slate-300/20 transition-none dark:border-neutral-700 dark:bg-neutral-900/20 dark:hover:border-neutral-600;
+}
+
+.synapse-file-drop__zone:hover {
+    @apply transform-none border-slate-300 bg-slate-300/20 shadow-none dark:bg-neutral-900/20 dark:hover:border-neutral-600;
+}
+
+.syn-drag-drop-empty-icon-circle,
+.synapse-file-drop__icon {
+    @apply flex h-16 w-16 items-center justify-center rounded-full bg-gray-200 dark:bg-neutral-600;
+}
+
+.synapse-file-drop__icon {
+    @apply transition-none;
+}
+
+.synapse-file-drop__zone:focus-within {
+    @apply border-brand-500 shadow-none outline-4 outline-brand-500/20;
+}
+
+.synapse-file-drop__zone:hover {
+    .synapse-file-drop__icon {
+        @apply transform-none bg-gray-200 dark:bg-neutral-600;
+    }
+}
+
+.syn-drag-drop-empty-icon,
+.synapse-file-drop__icon i {
+    @apply text-[20px]! text-slate-900 dark:text-neutral-200;
+}
+
+.syn-drag-drop-label,
+.synapse-file-drop__primary {
+    @apply text-sm font-medium text-slate-900! sm:text-lg dark:text-neutral-200!;
+}
+
+.synapse-file-drop__hint {
+    @apply text-sm font-normal;
+}
+
+.synapse-file-drop__counter {
+    @apply border-brand-500! bg-brand-500! text-white!;
+}
+
+.syn-drag-drop-browse {
+    @apply text-brand-500 hover:text-brand-600;
+}
+
+.syn-drag-drop-filename {
+    @apply text-slate-900 dark:text-neutral-200;
+}
+
+.syn-drag-drop-filesize {
+    @apply text-slate-500 dark:text-neutral-500;
+}
+
+/* .jodit-container:not(.jodit_inline) .jodit-workplace {
+    @apply dark:border-neutral-700! dark:bg-neutral-800!;
+}
+
+.jodit-container:not(.jodit_inline) {
+    @apply dark:border-neutral-700! dark:bg-neutral-800!;
+}
+
+.jodit-toolbar__box:not(:empty) {
+    @apply dark:bg-neutral-800!;
+}
+
+.jodit-toolbar__box:not(:empty) .jodit-toolbar-editor-collection::after {
+    @apply dark:bg-neutral-800!;
+}
+
+.jodit-icon,
+.jodit-icon_close {
+    @apply fill-neutral-200! stroke-neutral-200!;
+} */
+
+/* 12. Pagination Page Buttons */
+/* .paginator-page-pag1 button,
+.paginator-page-page2 button,
+.paginator-page-page3 button,
+[class*="paginator-page-"] button,
+.paginator-page button,
+[wire\:key*="paginator-"][wire\:key*="-page"] button,
+[wire\:key*="paginator-"][wire\:key*="-page"] [aria-current="page"] > span,
+nav[aria-label="Pagination Navigation"] span.relative.z-0 > span > button,
+nav[aria-label="Pagination Navigation"] span.relative.z-0 > span > span {
+    @apply inline-flex size-10 items-center justify-center p-0 dark:bg-neutral-600!;
+} */
+
+/* 13. Breadcrumbs */
+nav[aria-label="Breadcrumb"] ol,
+nav[aria-label*="Breadcrumb" i] ol {
+    @apply flex-wrap;
+
+    a {
+        @apply max-sm:text-xs;
+    }
+}

@@ -1,0 +1,1992 @@
+/**
+ * Synapse Component CSS — tokens and semantic classes the 19 Blade
+ * components in packages/synapse/resources/views/components/ depend on.
+ *
+ * Always loaded (imported from synapps.css, independent of active theme).
+ * Theme files (theme-base.css etc.) load AFTER this file and may override
+ * any .syn-* rule at equal specificity — that's the whole point.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --breakpoint-*: initial;
+    --breakpoint-2xsm: 375px;
+    --breakpoint-xsm: 425px;
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+    --breakpoint-2xl: 1536px;
+
+    --text-theme-xs: 12px;
+    --text-theme-xs--line-height: 18px;
+    --text-theme-sm: 14px;
+    --text-theme-sm--line-height: 20px;
+
+    --color-brand-25: #f2f7ff;
+    --color-brand-50: #ecf3ff;
+    --color-brand-100: #dde9ff;
+    --color-brand-200: #c2d6ff;
+    --color-brand-300: #9cb9ff;
+    --color-brand-400: #7592ff;
+    --color-brand-500: #465fff;
+    --color-brand-600: #3641f5;
+    --color-brand-700: #2a31d8;
+    --color-brand-800: #252dae;
+    --color-brand-900: #262e89;
+    --color-brand-950: #161950;
+
+    --color-gray-25: #fcfcfd;
+    --color-gray-50: #f9fafb;
+    --color-gray-100: #f2f4f7;
+    --color-gray-200: #e4e7ec;
+    --color-gray-300: #d0d5dd;
+    --color-gray-400: #98a2b3;
+    --color-gray-500: #667085;
+    --color-gray-600: #475467;
+    --color-gray-700: #344054;
+    --color-gray-800: #1d2939;
+    --color-gray-900: #101828;
+    --color-gray-950: #0c111d;
+    --color-gray-dark: #1a2231;
+
+    --color-error-25: #fffbfa;
+    --color-error-50: #fef3f2;
+    --color-error-100: #fee4e2;
+    --color-error-200: #fecdca;
+    --color-error-300: #fda29b;
+    --color-error-400: #f97066;
+    --color-error-500: #f04438;
+    --color-error-600: #d92d20;
+    --color-error-700: #b42318;
+    --color-error-800: #912018;
+    --color-error-900: #7a271a;
+    --color-error-950: #55160c;
+
+    --shadow-theme-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    --shadow-theme-sm: 0px 1px 3px 0px rgba(16, 24, 40, 0.1),
+        0px 1px 2px 0px rgba(16, 24, 40, 0.06);
+    --shadow-theme-md: 0px 4px 8px -2px rgba(16, 24, 40, 0.1),
+        0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+    --shadow-theme-xl: 0px 20px 24px -4px rgba(16, 24, 40, 0.08),
+        0px 8px 8px -4px rgba(16, 24, 40, 0.03);
+    --shadow-datepicker: -5px 0 0 #262d3c, 5px 0 0 #262d3c;
+    --shadow-focus-ring: 0px 0px 0px 4px rgba(70, 95, 255, 0.12);
+
+    --z-index-1: 1;
+    --z-index-9: 9;
+    --z-index-99: 99;
+    --z-index-999: 999;
+    --z-index-9999: 9999;
+    --z-index-99999: 99999;
+    --z-index-999999: 999999;
+
+    --radius-radius: var(--radius-lg);
+
+    /* toastr semantic aliases — light */
+    --color-surface: var(--color-white);
+    --color-surface-alt: var(--color-slate-100);
+    --color-on-surface: var(--color-slate-700);
+    --color-on-surface-strong: var(--color-black);
+    --color-primary: var(--color-blue-700);
+    --color-on-primary: var(--color-slate-100);
+    --color-outline: var(--color-slate-300);
+    --color-outline-strong: var(--color-slate-800);
+
+    /* toastr semantic aliases — dark */
+    --color-surface-dark: var(--color-slate-900);
+    --color-surface-dark-alt: var(--color-slate-800);
+    --color-on-surface-dark: var(--color-slate-300);
+    --color-on-surface-dark-strong: var(--color-white);
+    --color-primary-dark: var(--color-blue-600);
+    --color-on-primary-dark: var(--color-slate-100);
+    --color-outline-dark: var(--color-slate-700);
+    --color-outline-dark-strong: var(--color-slate-300);
+
+    /* toastr semantic aliases — shared */
+    --color-info: var(--color-sky-600);
+    --color-on-info: var(--color-white);
+    --color-success: var(--color-green-600);
+    --color-on-success: var(--color-white);
+    --color-warning: var(--color-amber-500);
+    --color-on-warning: var(--color-white);
+    --color-danger: var(--color-red-600);
+    --color-on-danger: var(--color-white);
+}
+
+/*
+ * Alpine x-cloak — MUST be always-loaded, not scoped to one component.
+ * (Previously only defined inside drag-n-drop.blade.php's inline <style>,
+ * which meant x-cloak silently didn't work on any page that didn't also
+ * render drag-n-drop. modal/confirm-dialog/multi-select/toastr/file-drop
+ * all use x-cloak and need this globally.)
+ */
+[x-cloak] {
+    display: none !important;
+}
+
+/* ========================================
+   SHARED FORM CLASSES
+   Used by: password, password-generator, select, multi-select, currency,
+   datepicker (via .form-input / .form-box / .input-group)
+   ======================================== */
+.form-box > label {
+    @apply mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400;
+}
+
+.form-box.required > label {
+    @apply after:ml-0.5 after:text-red-500 after:content-['*'];
+}
+
+.form-input {
+    @apply shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30;
+    &.has-error {
+        @apply border-error-300 focus:border-error-300 focus:ring-error-500/10 dark:border-error-700 dark:focus:border-error-800;
+        & + .error-icon {
+            @apply text-error-500 absolute top-1/2 right-3.5 -translate-y-1/2;
+        }
+    }
+}
+.form-input[type="file"] {
+    @apply p-0! focus:ring-brand-300 focus:file:ring-brand-300 overflow-hidden text-gray-500! transition-colors file:mr-5 file:border-collapse file:cursor-pointer file:rounded-l-lg file:border-0 file:border-r file:border-solid file:border-gray-200 file:bg-gray-50 file:py-3 file:pr-3 file:pl-3.5 file:text-sm file:text-gray-700 placeholder:text-gray-400! hover:file:bg-gray-100 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400 dark:file:border-gray-800 dark:file:bg-white/[0.03] dark:file:text-gray-400 dark:placeholder:text-gray-400!;
+}
+.form-input[type="color"] {
+    @apply w-14;
+}
+select.form-input {
+    @apply appearance-none bg-none pr-11;
+    & > option {
+        @apply text-gray-700 dark:bg-gray-900 dark:text-gray-400;
+    }
+}
+textarea.form-input {
+    @apply h-auto!;
+}
+
+.syn-password {
+    @apply relative;
+    & input.form-input {
+        @apply appearance-none bg-none pr-11 pl-4;
+    }
+}
+
+.input-group {
+    @apply relative;
+    & > .input-group-item {
+        @apply absolute inline-flex -translate-y-1/2 items-center gap-1 border-gray-200 py-3 pr-3 pl-3 text-sm font-medium text-gray-700 dark:border-gray-800 dark:text-gray-400;
+    }
+    & > .input-group-item.left {
+        @apply border-r top-1/2 left-0;
+    }
+    & > .input-group-item.right {
+        @apply top-1/2 right-0 border-l;
+    }
+    & > .input-group-item.btn {
+        @apply cursor-pointer rounded-none border-0;
+    }
+}
+
+.form-error-message {
+    @apply text-theme-xs text-error-500 mt-1.5;
+}
+
+/* ========================================
+   FLATPICKR OVERRIDES — used by datepicker.blade.php only
+   ======================================== */
+.flatpickr-wrapper {
+    @apply w-full;
+}
+.flatpickr-calendar {
+    @apply dark:bg-gray-dark! dark:shadow-theme-xl! 2xsm:w-auto! mt-2 rounded-xl! p-5! text-gray-500! dark:text-gray-400!;
+}
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+    @apply stroke-brand-500;
+}
+.flatpickr-calendar.arrowTop:before,
+.flatpickr-calendar.arrowTop:after {
+    @apply hidden;
+}
+.flatpickr-current-month .cur-month,
+.flatpickr-current-month input.cur-year {
+    @apply h-auto! pt-0! text-lg! font-medium! text-gray-800! dark:text-white/90!;
+}
+.flatpickr-prev-month,
+.flatpickr-next-month {
+    @apply p-0!;
+}
+.flatpickr-weekdays {
+    @apply h-auto mt-6 mb-4;
+}
+.flatpickr-weekday {
+    @apply text-theme-sm! font-medium! text-gray-500! dark:text-gray-400!;
+}
+.flatpickr-day {
+    @apply text-theme-sm! flex! items-center! font-medium! text-gray-800! dark:text-white/90! dark:hover:border-gray-300! dark:hover:bg-gray-900!;
+}
+.flatpickr-day.nextMonthDay,
+.flatpickr-day.prevMonthDay {
+    @apply text-gray-400!;
+}
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+    @apply top-7! dark:fill-white! dark:text-white!;
+}
+.flatpickr-months .flatpickr-prev-month.flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month.flatpickr-prev-month {
+    @apply left-7!;
+}
+.flatpickr-months .flatpickr-prev-month.flatpickr-next-month,
+.flatpickr-months .flatpickr-next-month.flatpickr-next-month {
+    @apply right-7!;
+}
+span.flatpickr-weekday,
+.flatpickr-months .flatpickr-month {
+    @apply dark:fill-white! dark:text-white!;
+}
+.flatpickr-day.inRange {
+    box-shadow: -5px 0 0 #f9fafb, 5px 0 0 #f9fafb !important;
+    @apply dark:shadow-datepicker!;
+}
+.flatpickr-day.inRange,
+.flatpickr-day.prevMonthDay.inRange,
+.flatpickr-day.nextMonthDay.inRange,
+.flatpickr-day.today.inRange,
+.flatpickr-day.prevMonthDay.today.inRange,
+.flatpickr-day.nextMonthDay.today.inRange,
+.flatpickr-day:hover,
+.flatpickr-day.prevMonthDay:hover,
+.flatpickr-day.nextMonthDay:hover,
+.flatpickr-day:focus,
+.flatpickr-day.prevMonthDay:focus,
+.flatpickr-day.nextMonthDay:focus {
+    @apply border-gray-50! bg-gray-50! dark:border-0! dark:border-white/5! dark:bg-white/5!;
+}
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.selected,
+.flatpickr-day.endRange {
+    @apply text-white! dark:text-white!;
+}
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected.inRange,
+.flatpickr-day.startRange.inRange,
+.flatpickr-day.endRange.inRange,
+.flatpickr-day.selected:focus,
+.flatpickr-day.startRange:focus,
+.flatpickr-day.endRange:focus,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover,
+.flatpickr-day.selected.prevMonthDay,
+.flatpickr-day.startRange.prevMonthDay,
+.flatpickr-day.endRange.prevMonthDay,
+.flatpickr-day.selected.nextMonthDay,
+.flatpickr-day.startRange.nextMonthDay,
+.flatpickr-day.endRange.nextMonthDay {
+    background: #465fff;
+    @apply border-brand-500! bg-brand-500! hover:border-brand-500! hover:bg-brand-500!;
+}
+.flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n + 1)),
+.flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
+.flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n + 1)) {
+    box-shadow: -10px 0 0 #465fff;
+}
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg,
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+    @apply hover:fill-none!;
+}
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+    fill: none !important;
+}
+.flatpickr-calendar.static {
+    @apply right-0;
+}
+
+/* monthSelect plugin (<x-synapse-datepicker mode="month">) — the plugin ships its own
+   stylesheet, imported in synapse-components.js; these rules only match it to the day grid. */
+.flatpickr-monthSelect-month {
+    @apply text-theme-sm! rounded-lg! font-medium! text-gray-800! dark:text-white/90!;
+}
+.flatpickr-monthSelect-month:hover {
+    @apply border-gray-50! bg-gray-50! dark:bg-white/5!;
+}
+.flatpickr-monthSelect-month.selected {
+    @apply border-brand-500! bg-brand-500! text-white! hover:border-brand-500! hover:bg-brand-500! dark:text-white!;
+}
+
+/* ========================================
+   COMPONENT CLASSES (.syn-*) — filled in by Tasks 4-21
+   ======================================== */
+.syn-alert {
+    @apply relative rounded-lg p-4;
+}
+.syn-alert-body {
+    @apply flex items-start gap-3;
+}
+.syn-alert-icon-wrap {
+    @apply mt-0.5 shrink-0;
+}
+.syn-alert-icon {
+    @apply text-lg;
+}
+.syn-alert-content {
+    @apply min-w-0 flex-1;
+}
+.syn-alert-title {
+    @apply mb-1 font-semibold;
+}
+.syn-alert-message {
+    @apply text-sm;
+}
+.syn-alert-close {
+    @apply inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.syn-alert.syn-success {
+    @apply bg-green-50 dark:bg-green-900/20;
+    & .syn-alert-title,
+    & .syn-alert-message,
+    & .syn-alert-content {
+        @apply text-green-800 dark:text-green-200;
+    }
+    & .syn-alert-icon {
+        @apply text-green-600 dark:text-green-400;
+    }
+    & .syn-alert-close {
+        @apply text-green-600 hover:text-green-800 dark:text-green-400 dark:hover:text-green-200 focus:ring-green-500;
+    }
+    &.syn-alert-bordered {
+        @apply border-l-4 border-green-500;
+    }
+    &.syn-alert-solid {
+        @apply bg-green-600;
+        & .syn-alert-title,
+        & .syn-alert-message,
+        & .syn-alert-content,
+        & .syn-alert-icon {
+            @apply text-white;
+        }
+        & .syn-alert-close {
+            @apply text-white hover:text-green-100;
+        }
+    }
+}
+
+.syn-alert.syn-warning {
+    @apply bg-yellow-50 dark:bg-yellow-900/20;
+    & .syn-alert-title,
+    & .syn-alert-message,
+    & .syn-alert-content {
+        @apply text-yellow-800 dark:text-yellow-200;
+    }
+    & .syn-alert-icon {
+        @apply text-yellow-600 dark:text-yellow-400;
+    }
+    & .syn-alert-close {
+        @apply text-yellow-600 hover:text-yellow-800 dark:text-yellow-400 dark:hover:text-yellow-200 focus:ring-yellow-500;
+    }
+    &.syn-alert-bordered {
+        @apply border-l-4 border-yellow-500;
+    }
+    &.syn-alert-solid {
+        @apply bg-yellow-600;
+        & .syn-alert-title,
+        & .syn-alert-message,
+        & .syn-alert-content,
+        & .syn-alert-icon {
+            @apply text-white;
+        }
+        & .syn-alert-close {
+            @apply text-white hover:text-yellow-100;
+        }
+    }
+}
+
+.syn-alert.syn-danger {
+    @apply bg-red-50 dark:bg-red-900/20;
+    & .syn-alert-title,
+    & .syn-alert-message,
+    & .syn-alert-content {
+        @apply text-red-800 dark:text-red-200;
+    }
+    & .syn-alert-icon {
+        @apply text-red-600 dark:text-red-400;
+    }
+    & .syn-alert-close {
+        @apply text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-200 focus:ring-red-500;
+    }
+    &.syn-alert-bordered {
+        @apply border-l-4 border-red-500;
+    }
+    &.syn-alert-solid {
+        @apply bg-red-600;
+        & .syn-alert-title,
+        & .syn-alert-message,
+        & .syn-alert-content,
+        & .syn-alert-icon {
+            @apply text-white;
+        }
+        & .syn-alert-close {
+            @apply text-white hover:text-red-100;
+        }
+    }
+}
+
+.syn-alert.syn-info {
+    @apply bg-blue-50 dark:bg-blue-900/20;
+    & .syn-alert-title,
+    & .syn-alert-message,
+    & .syn-alert-content {
+        @apply text-blue-800 dark:text-blue-200;
+    }
+    & .syn-alert-icon {
+        @apply text-blue-600 dark:text-blue-400;
+    }
+    & .syn-alert-close {
+        @apply text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200 focus:ring-blue-500;
+    }
+    &.syn-alert-bordered {
+        @apply border-l-4 border-blue-500;
+    }
+    &.syn-alert-solid {
+        @apply bg-blue-600;
+        & .syn-alert-title,
+        & .syn-alert-message,
+        & .syn-alert-content,
+        & .syn-alert-icon {
+            @apply text-white;
+        }
+        & .syn-alert-close {
+            @apply text-white hover:text-blue-100;
+        }
+    }
+}
+.syn-modal-backdrop {
+    @apply fixed inset-0 z-50 bg-gray-900/50 dark:bg-gray-900/80;
+}
+.syn-modal-container {
+    @apply fixed inset-0 z-[51] flex items-center justify-center p-4;
+}
+.syn-modal-panel {
+    @apply relative flex max-h-[calc(100vh-2rem)] w-full flex-col overflow-y-auto rounded-2xl bg-white shadow-xl dark:bg-gray-800;
+}
+.syn-drawer-backdrop {
+    @apply fixed top-0 left-0 z-39 h-screen w-full bg-gray-900/50;
+}
+.syn-drawer-panel {
+    @apply fixed top-0 right-0 z-40 flex h-screen w-80 flex-col bg-white transition-transform dark:bg-gray-800;
+    box-shadow: -4px 0px 4px 0px rgba(0, 0, 0, 0.1);
+}
+.syn-drawer-header {
+    @apply relative shrink-0 px-4 pt-4;
+}
+.syn-drawer-body {
+    @apply min-h-0 flex-1 overflow-y-auto px-4 pb-4;
+}
+.syn-drawer-footer {
+    @apply shrink-0 border-t border-gray-200 p-4 dark:border-gray-700;
+}
+.syn-drawer-title {
+    @apply mb-4 inline-flex items-center text-base font-semibold text-gray-500 dark:text-gray-400;
+}
+.syn-drawer-close {
+    @apply absolute top-2.5 end-2.5 flex h-8 w-8 items-center justify-center rounded-lg bg-transparent text-sm text-gray-400 hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-600 dark:hover:text-white;
+}
+.syn-toastr-container {
+    @apply z-999 pointer-events-none fixed inset-x-8 top-0 flex max-w-full flex-col gap-2 bg-transparent px-6 py-6 md:bottom-0 md:left-[unset] md:right-0 md:top-[unset] md:max-w-sm;
+}
+.syn-toastr {
+    @apply rounded-radius pointer-events-auto relative border;
+}
+.syn-toastr-body {
+    @apply rounded-radius flex w-full items-center gap-2.5 p-4 transition-all duration-300;
+}
+.syn-toastr-icon-wrap {
+    @apply rounded-full p-0.5;
+}
+.syn-toastr-text {
+    @apply flex flex-col gap-2;
+}
+.syn-toastr-title {
+    @apply text-sm font-semibold;
+}
+.syn-toastr-msg {
+    @apply text-pretty text-sm;
+}
+.syn-toastr-dismiss {
+    @apply ml-auto;
+}
+
+.syn-toastr-info {
+    @apply border-info bg-surface text-on-surface dark:bg-surface-dark dark:text-on-surface-dark;
+    & .syn-toastr-body { @apply bg-info/10; }
+    & .syn-toastr-icon-wrap { @apply bg-info/15 text-info; }
+    & .syn-toastr-title { @apply text-info; }
+}
+.syn-toastr-success {
+    @apply border-success bg-surface text-on-surface dark:bg-surface-dark dark:text-on-surface-dark;
+    & .syn-toastr-body { @apply bg-success/10; }
+    & .syn-toastr-icon-wrap { @apply bg-success/15 text-success; }
+    & .syn-toastr-title { @apply text-success; }
+}
+.syn-toastr-warning {
+    @apply border-warning bg-surface text-on-surface dark:bg-surface-dark dark:text-on-surface-dark;
+    & .syn-toastr-body { @apply bg-warning/10; }
+    & .syn-toastr-icon-wrap { @apply bg-warning/15 text-warning; }
+    & .syn-toastr-title { @apply text-warning; }
+}
+.syn-toastr-danger {
+    @apply border-danger bg-surface text-on-surface dark:bg-surface-dark dark:text-on-surface-dark;
+    & .syn-toastr-body { @apply bg-danger/10; }
+    & .syn-toastr-icon-wrap { @apply bg-danger/15 text-danger; }
+    & .syn-toastr-title { @apply text-danger; }
+}
+.syn-toastr-message {
+    @apply border-outline bg-surface text-on-surface dark:border-outline-dark dark:bg-surface-dark dark:text-on-surface-dark;
+    & .syn-toastr-body { @apply bg-surface-alt dark:bg-surface-dark-alt; }
+}
+
+.syn-toastr-message-body {
+    @apply flex w-full items-center gap-2.5;
+}
+.syn-toastr-avatar {
+    @apply mr-2 size-12 rounded-full;
+}
+.syn-toastr-sender {
+    @apply flex flex-col items-start gap-2;
+}
+.syn-toastr-sender-name {
+    @apply text-on-surface-strong dark:text-on-surface-dark-strong text-sm font-semibold;
+}
+.syn-toastr-actions {
+    @apply flex items-center gap-4;
+}
+.syn-toastr-action {
+    @apply text-on-surface dark:text-on-surface-dark whitespace-nowrap bg-transparent text-center text-sm font-bold tracking-wide transition hover:opacity-75 active:opacity-100;
+}
+.syn-toastr-action:not(.syn-toastr-action-secondary) {
+    @apply text-primary dark:text-primary-dark;
+}
+.syn-select-wrap {
+    @apply relative z-20 bg-transparent;
+}
+.syn-select-arrow {
+    @apply pointer-events-none absolute right-4 top-1/2 z-30 -translate-y-1/2 text-gray-500 dark:text-gray-400;
+}
+.syn-multi-select {
+    @apply flex flex-col items-center;
+}
+.syn-multi-select-box {
+    @apply shadow-theme-xs focus:border-brand-300 focus:shadow-focus-ring dark:focus:border-brand-300 mb-2 flex h-11 rounded-lg border border-gray-300 py-1.5 pr-3 pl-3 outline-hidden transition dark:border-gray-700 dark:bg-gray-900;
+}
+.syn-multi-select-tags {
+    @apply flex flex-auto flex-wrap gap-2;
+}
+.syn-multi-select-tag {
+    /* .group utility stays a literal class in the markup — @apply group
+       is a no-op in Tailwind v4 since it produces no declarations itself. */
+    @apply flex items-center justify-center rounded-full border-[0.7px] border-transparent bg-gray-100 py-1 pr-2 pl-2.5 text-sm text-gray-800 hover:border-gray-200 dark:bg-gray-800 dark:text-white/90 dark:hover:border-gray-800;
+}
+.syn-multi-select-tag-remove {
+    @apply cursor-pointer pl-2 text-gray-500 group-hover:text-gray-400 dark:text-gray-400;
+}
+.syn-multi-select-placeholder-wrap {
+    @apply flex-1;
+}
+.syn-multi-select-placeholder-input {
+    @apply h-full w-full appearance-none border-0 bg-transparent p-1 pr-2 text-sm outline-hidden placeholder:text-gray-800 focus:border-0 focus:ring-0 focus:outline-hidden dark:placeholder:text-white/90;
+}
+.syn-multi-select-toggle {
+    @apply h-5 w-5 cursor-pointer text-gray-700 outline-hidden focus:outline-hidden dark:text-gray-400;
+}
+.syn-multi-select-dropdown {
+    /* max-h-select was in the original inline class list but isn't a real
+       Tailwind utility — silently ignored there, dropped here since @apply
+       rejects unknown candidates outright. No behavior change either way. */
+    @apply absolute top-full left-0 z-40 w-full overflow-y-auto rounded-lg bg-white shadow-sm dark:bg-gray-900;
+}
+.syn-multi-select-option-row {
+    @apply hover:bg-primary/5 w-full cursor-pointer rounded-t border-b border-gray-200 dark:border-gray-800;
+}
+.syn-multi-select-option {
+    @apply relative flex w-full items-center border-l-2 border-transparent p-2 pl-2;
+}
+.syn-multi-select-option-label {
+    @apply mx-2 leading-6 text-gray-800 dark:text-white/90;
+}
+.syn-checkboxes,
+.syn-radio-buttons {
+    @apply px-5 py-2 sm:px-6 sm:py-3;
+}
+.syn-checkboxes-row,
+.syn-radio-buttons-row {
+    @apply flex flex-wrap items-center gap-8;
+}
+.syn-checkbox-label,
+.syn-radio-label {
+    @apply flex cursor-pointer items-center text-sm font-medium text-gray-700 select-none dark:text-gray-400;
+}
+.syn-checkbox-box {
+    @apply hover:border-brand-500 dark:hover:border-brand-500 mr-3 flex h-5 w-5 items-center justify-center rounded-md border-[1.25px];
+}
+.syn-radio-box {
+    @apply hover:border-brand-500 dark:hover:border-brand-500 mr-3 flex h-5 w-5 items-center justify-center rounded-full border-[1.25px];
+}
+.syn-radio-dot {
+    @apply h-2 w-2 rounded-full;
+}
+.syn-password-toggle {
+    @apply absolute top-1/2 right-4 z-30 -translate-y-1/2 cursor-pointer;
+}
+.syn-password-icon {
+    @apply fill-gray-500 dark:fill-gray-400;
+}
+.syn-password-generator {
+    @apply relative;
+}
+.syn-password-generator-actions {
+    @apply absolute right-2 top-1/2 z-30 flex -translate-y-1/2 items-center gap-1;
+}
+.syn-password-generator-btn {
+    @apply rounded p-2 transition-colors hover:bg-gray-100 dark:hover:bg-gray-700;
+}
+.syn-password-generator-icon {
+    @apply fill-gray-500 dark:fill-gray-400;
+}
+.syn-confirm-backdrop {
+    @apply fixed inset-0 z-50 bg-gray-900/50 dark:bg-gray-900/80;
+}
+.syn-confirm-container {
+    @apply fixed inset-0 z-[51] flex items-center justify-center overflow-y-auto p-4;
+}
+.syn-confirm-panel {
+    @apply relative w-full max-w-md rounded-lg bg-white shadow-xl dark:bg-gray-800;
+}
+.syn-confirm-header {
+    @apply flex items-start justify-between border-b border-gray-200 p-5 dark:border-gray-700;
+}
+.syn-confirm-header-left {
+    @apply flex items-center gap-3;
+}
+.syn-confirm-icon {
+    @apply flex h-10 w-10 items-center justify-center rounded-full;
+}
+.syn-confirm-icon.syn-confirm-danger {
+    @apply bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400;
+}
+.syn-confirm-icon.syn-confirm-warning {
+    @apply bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-400;
+}
+.syn-confirm-icon.syn-confirm-primary {
+    @apply bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400;
+}
+.syn-confirm-icon.syn-confirm-success {
+    @apply bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400;
+}
+.syn-confirm-title {
+    @apply text-lg font-semibold text-gray-900 dark:text-white;
+}
+.syn-confirm-close {
+    @apply text-gray-400 hover:text-gray-600 dark:hover:text-gray-300;
+}
+.syn-confirm-body {
+    @apply p-5;
+}
+.syn-confirm-message {
+    @apply text-sm text-gray-600 dark:text-gray-300;
+}
+.syn-confirm-footer {
+    @apply flex items-center justify-end gap-3 border-t border-gray-200 p-5 dark:border-gray-700;
+}
+.syn-confirm-cancel {
+    @apply rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600;
+}
+.syn-confirm-submit {
+    @apply rounded-lg px-4 py-2 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+.syn-confirm-submit.syn-confirm-danger {
+    @apply bg-red-600 hover:bg-red-700 focus:ring-red-500;
+}
+.syn-confirm-submit.syn-confirm-warning {
+    @apply bg-yellow-600 hover:bg-yellow-700 focus:ring-yellow-500;
+}
+.syn-confirm-submit.syn-confirm-primary {
+    @apply bg-blue-600 hover:bg-blue-700 focus:ring-blue-500;
+}
+.syn-confirm-submit.syn-confirm-success {
+    @apply bg-green-600 hover:bg-green-700 focus:ring-green-500;
+}
+/* adv-select — class names kept unprefixed (not renamed to syn-*): these
+   selectors are already depended on by packages/synapse/stubs/themes/
+   application/css/theme-base.css, a shipped alternate theme. */
+.adv-select-container {
+    @apply relative w-full;
+}
+.adv-select-input-box {
+    @apply shadow-theme-xs flex w-full flex-wrap items-center gap-1 rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 cursor-pointer dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30;
+}
+.adv-select-input-box.is-disabled {
+    @apply cursor-not-allowed opacity-50;
+}
+.adv-select-input-box.is-open {
+    @apply border-brand-300 ring-3 ring-brand-500/10 dark:border-brand-800;
+}
+.adv-select-item-multiple {
+    @apply flex items-center space-x-1 rounded-md bg-blue-100 px-2 py-1 text-blue-700;
+}
+.adv-select-item-remove {
+    @apply ml-1 text-sm;
+}
+.adv-select-item-single {
+    @apply min-w-0 flex-1 truncate text-gray-800 dark:text-white/90;
+}
+.adv-select-actions {
+    @apply ml-auto flex shrink-0 items-center gap-2;
+}
+.adv-select-placeholder {
+    @apply text-gray-400 dark:text-white/30;
+}
+.adv-select-input {
+    @apply w-full border-b border-gray-200 bg-transparent px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none dark:border-gray-700 dark:text-white/90 dark:placeholder:text-white/30;
+}
+.adv-select-clear {
+    @apply text-sm text-gray-400 hover:text-gray-700 dark:hover:text-gray-300;
+}
+.adv-select-arrow {
+    @apply shrink-0 text-xs text-gray-400 transition-transform duration-150;
+}
+.adv-select-arrow.is-open {
+    @apply rotate-180;
+}
+.adv-select-dropdown {
+    @apply absolute z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-md border bg-white shadow-md dark:border-gray-700 dark:bg-gray-900;
+}
+.adv-select-option {
+    @apply cursor-pointer p-2 hover:bg-blue-100 dark:hover:bg-gray-800;
+}
+.adv-select-option.is-active {
+    @apply bg-blue-100 dark:bg-gray-800;
+}
+.adv-select-option-create {
+    @apply cursor-pointer border-t border-gray-200 p-2 hover:bg-green-100 dark:border-gray-700 dark:hover:bg-green-900/20;
+}
+.adv-select-create-hint {
+    @apply text-green-600 dark:text-green-400;
+}
+/* file-drop — already-semantic CSS, relocated from file-drop.blade.php's inline <style> */
+.synapse-file-drop {
+    position: relative;
+    width: 100%;
+}
+.synapse-file-drop__zone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 28px 20px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    background: #fafbfc;
+    color: #475569;
+    cursor: pointer;
+    text-align: center;
+    transition:
+        border-color 150ms ease,
+        background 150ms ease,
+        color 150ms ease,
+        box-shadow 150ms ease,
+        transform 150ms ease;
+}
+.synapse-file-drop__zone:hover {
+    border-color: #00a2b9;
+    background: #e7f8fb;
+    color: #006b7a;
+    box-shadow: 0 4px 12px rgba(0, 162, 185, 0.12);
+    transform: translateY(-1px);
+}
+.synapse-file-drop__zone.is-dragging {
+    border-color: #00a2b9;
+    border-style: solid;
+    background: #cdeff4;
+    color: #006b7a;
+    box-shadow: 0 0 0 4px rgba(0, 162, 185, 0.18);
+}
+.synapse-file-drop__zone:focus-within {
+    outline: none;
+    border-color: #00a2b9;
+    box-shadow: 0 0 0 3px rgba(0, 162, 185, 0.2);
+}
+.synapse-file-drop__zone:active {
+    transform: translateY(0);
+}
+.synapse-file-drop__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: rgba(0, 162, 185, 0.1);
+    color: #00a2b9;
+    font-size: 1.125rem;
+    transition:
+        background 150ms ease,
+        transform 150ms ease;
+}
+.synapse-file-drop__zone:hover .synapse-file-drop__icon {
+    background: rgba(0, 162, 185, 0.18);
+    transform: scale(1.05);
+}
+.synapse-file-drop__primary {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.4;
+}
+.synapse-file-drop__zone:hover .synapse-file-drop__primary {
+    color: #003a43;
+}
+.synapse-file-drop__primary em {
+    font-style: normal;
+    color: #00a2b9;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+.synapse-file-drop__hint {
+    display: block;
+    font-size: 0.75rem;
+    color: #64748b;
+    line-height: 1.4;
+}
+.synapse-file-drop__counter {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 2px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+.synapse-file-drop__zone:hover .synapse-file-drop__counter {
+    border-color: #00a2b9;
+    color: #006b7a;
+}
+.synapse-file-drop__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 0;
+    color: transparent;
+}
+.synapse-file-drop__input::file-selector-button,
+.synapse-file-drop__input::-webkit-file-upload-button {
+    display: none;
+}
+.synapse-file-drop__full {
+    margin: 0;
+    padding: 16px;
+    font-size: 0.8125rem;
+    color: #64748b;
+    text-align: center;
+    background: #f1f5f9;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+}
+.synapse-file-drop__error {
+    margin: 6px 0 0;
+    font-size: 0.75rem;
+    color: #be123c;
+}
+.synapse-file-drop__uploading {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: #006b7a;
+    font-weight: 500;
+}
+.synapse-file-drop__uploading::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    border: 2px solid #00a2b9;
+    border-top-color: transparent;
+    animation: synapse-file-drop-spin 0.7s linear infinite;
+}
+@keyframes synapse-file-drop-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.syn-drag-drop {
+    @apply w-full;
+}
+.syn-drag-drop-zone {
+    @apply relative cursor-pointer rounded-lg border-2 border-dashed p-8 text-center transition-colors duration-200 hover:border-gray-400;
+}
+.syn-drag-drop-zone-active {
+    @apply border-blue-500 bg-blue-50;
+}
+.syn-drag-drop-zone-idle {
+    @apply border-gray-300 bg-white;
+}
+.syn-drag-drop-preview {
+    @apply mb-4;
+}
+.syn-drag-drop-preview-wrap {
+    @apply relative mx-auto inline-block;
+}
+.syn-drag-drop-preview-img {
+    @apply max-h-48 rounded-lg shadow-md;
+}
+.syn-drag-drop-remove-btn {
+    @apply absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-red-500 text-white shadow-lg hover:bg-red-600;
+}
+.syn-drag-drop-filename {
+    @apply mt-2 text-sm text-gray-600;
+}
+.syn-drag-drop-file-name {
+    @apply text-sm font-medium text-gray-700;
+}
+.syn-drag-drop-filesize,
+.syn-drag-drop-file-size {
+    @apply text-xs text-gray-500;
+}
+.syn-drag-drop-empty-icon-wrap {
+    @apply mb-6 flex justify-center;
+}
+.syn-drag-drop-empty-icon-circle {
+    @apply flex h-16 w-16 items-center justify-center rounded-full bg-gray-100;
+}
+.syn-drag-drop-empty-icon {
+    @apply h-8 w-8 text-gray-400;
+}
+.syn-drag-drop-label {
+    @apply mb-3 text-xl font-semibold text-gray-700;
+}
+.syn-drag-drop-desc {
+    @apply mx-auto mb-5 block max-w-sm text-sm text-gray-500;
+}
+.syn-drag-drop-browse {
+    @apply text-sm font-medium text-blue-600 underline hover:text-blue-700;
+}
+.syn-drag-drop-file-info {
+    @apply mt-4;
+}
+.syn-drag-drop-remove-link {
+    @apply mt-2 text-xs text-red-600 hover:text-red-700;
+}
+.syn-drag-drop-error {
+    @apply mt-2 text-sm text-red-600;
+}
+.syn-toggler-label,
+.syn-toggler-label-inline {
+    @apply flex cursor-pointer select-none items-center gap-3 text-sm font-medium text-gray-700 dark:text-gray-400;
+}
+.syn-toggler-label-inline {
+    @apply gap-2;
+}
+.syn-toggler-track {
+    @apply block h-6 w-11 rounded-full transition-colors;
+}
+.syn-toggler-off {
+    @apply bg-gray-300 dark:bg-gray-600;
+}
+.syn-toggler-green {
+    @apply bg-green-500 dark:bg-green-500;
+}
+.syn-toggler-blue {
+    @apply bg-blue-500 dark:bg-blue-500;
+}
+.syn-toggler-brand {
+    @apply bg-brand-500 dark:bg-brand-500;
+}
+.syn-toggler-red {
+    @apply bg-red-500 dark:bg-red-500;
+}
+.syn-toggler-yellow {
+    @apply bg-yellow-500 dark:bg-yellow-500;
+}
+.syn-toggler-purple {
+    @apply bg-purple-500 dark:bg-purple-500;
+}
+.syn-toggler-thumb {
+    @apply absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-300 ease-in-out;
+}
+.syn-per-page-selector {
+    @apply flex gap-2 p-3;
+}
+.syn-per-page-select {
+    @apply shadow-theme-sm rounded-sm p-1;
+}
+
+/* Pagination links: Laravel's and Livewire's stock Tailwind views. From sm up they put
+   "Showing x to y of z" and every page link on one row, and Laravel lists every page up
+   to 13 before abbreviating, so a list with ~8+ pages overflowed narrow containers
+   (tablets, side columns); below sm the Previous / Next row overflowed small phones too.
+   Let both rows and the page links wrap instead. */
+nav[aria-label="Pagination Navigation"] > div {
+    @apply flex-wrap gap-3;
+}
+nav[aria-label="Pagination Navigation"] > div:last-child > div:last-child > span {
+    @apply flex-wrap gap-y-2;
+}
+
+/* Badge */
+.syn-badge {
+    @apply inline-flex items-center gap-1 rounded-full font-medium;
+}
+.syn-badge-md {
+    @apply px-2.5 py-0.5 text-xs;
+}
+.syn-badge-sm {
+    @apply px-2 py-0.5 text-xs;
+}
+.syn-badge-icon {
+    @apply text-[0.9em];
+}
+.syn-badge-gray {
+    @apply bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-300;
+}
+.syn-badge-brand {
+    @apply bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300;
+}
+.syn-badge-success {
+    @apply bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300;
+}
+.syn-badge-warning {
+    @apply bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300;
+}
+.syn-badge-danger {
+    @apply bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300;
+}
+.syn-badge-info {
+    @apply bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Panel */
+.syn-panel {
+    @apply dark:bg-white/3 rounded-2xl border border-gray-200 bg-white dark:border-gray-800;
+}
+.syn-panel-header {
+    @apply flex flex-col justify-between sm:flex-row sm:items-center;
+}
+.syn-panel-title-wrap {
+    @apply flex items-center px-5 py-4 sm:px-6 sm:py-5;
+}
+.syn-panel-title {
+    @apply text-base font-medium text-gray-800 dark:text-white/90;
+}
+.syn-panel-toolbar {
+    @apply my-auto flex flex-wrap items-center gap-3 px-5 pb-4 sm:pb-0;
+}
+.syn-panel-header:has(.syn-panel-chevron) {
+    @apply cursor-pointer select-none;
+}
+.syn-panel-chevron {
+    @apply ml-2 text-sm text-gray-400 transition-transform duration-200 dark:text-gray-500;
+}
+.syn-panel-chevron-open {
+    @apply rotate-180;
+}
+
+/* Search Box */
+.syn-search-box {
+    @apply relative flex items-center;
+
+    /* Specificity must beat theme-base.css's `input[type="text"]` (0,1,1) —
+       plain `.syn-search-box-input` (0,1,0) loses to it and falls back to
+       that rule's px-4, breaking the icon/text layout. Nest under the
+       parent class like .syn-password does for the same reason. */
+    & .syn-search-box-input {
+        @apply shadow-theme-xs focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 dark:focus:border-brand-800 h-11 w-full rounded-lg border border-gray-300 bg-transparent py-2.5 pr-4 pl-9 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30;
+    }
+    & .syn-search-box-has-trailing {
+        @apply pr-11;
+    }
+}
+.syn-search-box-icon {
+    @apply pointer-events-none absolute left-3 text-gray-400 dark:text-gray-500;
+}
+.syn-search-box-trailing {
+    @apply absolute top-1/2 right-2 flex -translate-y-1/2 items-center;
+}
+
+/* Stat Tile */
+.syn-stat-tile {
+    @apply flex items-center gap-4 p-4;
+}
+.syn-stat-tile-bordered {
+    @apply dark:bg-white/3 rounded-xl border border-gray-200 bg-white dark:border-gray-800;
+}
+.syn-stat-tile-flat {
+    @apply rounded-lg bg-gray-50 dark:bg-gray-800;
+}
+.syn-stat-tile-icon {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-xl;
+}
+.syn-stat-tile-icon-gray {
+    @apply bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300;
+}
+.syn-stat-tile-icon-blue {
+    @apply bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400;
+}
+.syn-stat-tile-icon-indigo {
+    @apply bg-indigo-100 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400;
+}
+.syn-stat-tile-icon-purple {
+    @apply bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400;
+}
+.syn-stat-tile-icon-red {
+    @apply bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400;
+}
+.syn-stat-tile-icon-orange {
+    @apply bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400;
+}
+.syn-stat-tile-icon-green {
+    @apply bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400;
+}
+.syn-stat-tile-body {
+    @apply min-w-0 flex-1;
+}
+.syn-stat-tile-label {
+    @apply text-sm font-medium text-gray-600 dark:text-gray-400;
+}
+.syn-stat-tile-value {
+    @apply mt-1 text-lg font-semibold text-gray-800 dark:text-white/90;
+}
+.syn-stat-tile-value-red {
+    @apply text-red-600 dark:text-red-400;
+}
+.syn-stat-tile-value-orange {
+    @apply text-orange-600 dark:text-orange-400;
+}
+.syn-stat-tile-value-green {
+    @apply text-green-600 dark:text-green-400;
+}
+.syn-stat-tile-value-blue {
+    @apply text-blue-600 dark:text-blue-400;
+}
+.syn-stat-tile-value-indigo {
+    @apply text-indigo-600 dark:text-indigo-400;
+}
+.syn-stat-tile-value-purple {
+    @apply text-purple-600 dark:text-purple-400;
+}
+.syn-stat-tile-icon-bare {
+    @apply h-auto! w-auto! rounded-none! bg-transparent! p-0! text-xl dark:bg-transparent!;
+}
+
+/* Stat Tile — card variant */
+.syn-stat-tile-card {
+    @apply dark:bg-white/3 relative flex flex-col gap-1 overflow-hidden rounded-xl border border-gray-200 bg-white p-4 transition-shadow dark:border-gray-800;
+}
+.syn-stat-tile-card-clickable {
+    @apply cursor-pointer hover:shadow-md;
+}
+.syn-stat-tile-card-row {
+    @apply flex items-center gap-4;
+}
+.syn-stat-tile-card-body {
+    @apply min-w-0 flex-1;
+}
+.syn-stat-tile-card-header {
+    @apply flex items-start justify-between gap-2;
+}
+.syn-stat-tile-card-title {
+    @apply text-xs font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400;
+}
+.syn-stat-tile-card-value {
+    @apply mt-1 text-2xl font-bold text-gray-900 dark:text-white;
+}
+.syn-stat-tile-card-sublabel {
+    @apply mt-1 text-xs text-gray-500 dark:text-gray-400;
+}
+.syn-stat-tile-card-icon-title {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-base;
+}
+.syn-stat-tile-card-icon-bg {
+    @apply pointer-events-none absolute -right-3 -bottom-3 text-7xl opacity-10;
+}
+
+/* Tinted card backgrounds/borders */
+.syn-stat-tile-card-tinted-gray {
+    @apply bg-gray-50 dark:bg-gray-800/40 dark:border-gray-700;
+}
+.syn-stat-tile-card-tinted-blue {
+    @apply border-blue-200 bg-blue-50 dark:border-blue-900/40 dark:bg-blue-900/10;
+}
+.syn-stat-tile-card-tinted-indigo {
+    @apply border-indigo-200 bg-indigo-50 dark:border-indigo-900/40 dark:bg-indigo-900/10;
+}
+.syn-stat-tile-card-tinted-purple {
+    @apply border-purple-200 bg-purple-50 dark:border-purple-900/40 dark:bg-purple-900/10;
+}
+.syn-stat-tile-card-tinted-red {
+    @apply border-red-200 bg-red-50 dark:border-red-900/40 dark:bg-red-900/10;
+}
+.syn-stat-tile-card-tinted-orange {
+    @apply border-orange-200 bg-orange-50 dark:border-orange-900/40 dark:bg-orange-900/10;
+}
+.syn-stat-tile-card-tinted-green {
+    @apply border-green-200 bg-green-50 dark:border-green-900/40 dark:bg-green-900/10;
+}
+
+/* Tinted card title/value text colors */
+.syn-stat-tile-card-tinted-blue .syn-stat-tile-card-title,
+.syn-stat-tile-card-tinted-blue .syn-stat-tile-card-value {
+    @apply text-blue-700 dark:text-blue-300;
+}
+.syn-stat-tile-card-tinted-indigo .syn-stat-tile-card-title,
+.syn-stat-tile-card-tinted-indigo .syn-stat-tile-card-value {
+    @apply text-indigo-700 dark:text-indigo-300;
+}
+.syn-stat-tile-card-tinted-purple .syn-stat-tile-card-title,
+.syn-stat-tile-card-tinted-purple .syn-stat-tile-card-value {
+    @apply text-purple-700 dark:text-purple-300;
+}
+.syn-stat-tile-card-tinted-red .syn-stat-tile-card-title,
+.syn-stat-tile-card-tinted-red .syn-stat-tile-card-value {
+    @apply text-red-700 dark:text-red-300;
+}
+.syn-stat-tile-card-tinted-orange .syn-stat-tile-card-title,
+.syn-stat-tile-card-tinted-orange .syn-stat-tile-card-value {
+    @apply text-orange-700 dark:text-orange-300;
+}
+.syn-stat-tile-card-tinted-green .syn-stat-tile-card-title,
+.syn-stat-tile-card-tinted-green .syn-stat-tile-card-value {
+    @apply text-green-700 dark:text-green-300;
+}
+
+/* Notifications (synotif) */
+.synotif-bell {
+    @apply relative inline-flex;
+}
+.synotif-bell-trigger {
+    @apply text-on-surface dark:text-on-surface-dark relative inline-flex items-center justify-center bg-transparent;
+}
+.synotif-badge {
+    @apply bg-danger text-on-danger absolute -right-1 -top-1 min-w-[1.1rem] rounded-full px-1 text-center text-[0.65rem] leading-[1.1rem];
+}
+.synotif-dropdown {
+    @apply bg-surface dark:bg-surface-dark border-outline dark:border-outline-dark absolute right-0 top-full z-40 w-[22rem] max-w-[90vw] rounded-lg border shadow-xl;
+}
+.synotif-dropdown-header,
+.synotif-dropdown-footer {
+    @apply border-outline dark:border-outline-dark flex items-center justify-between border-b px-4 py-3;
+}
+.synotif-dropdown-footer {
+    @apply border-b-0 border-t justify-center;
+}
+.synotif-mark-all,
+.synotif-view-all {
+    @apply text-primary dark:text-primary-dark bg-transparent text-sm;
+}
+.synotif-item-list {
+    @apply m-0 max-h-96 list-none overflow-y-auto p-0;
+}
+.synotif-item {
+    @apply border-outline dark:border-outline-dark flex items-start gap-2 border-b px-4 py-3;
+}
+.synotif-item-unread {
+    @apply bg-primary/5;
+}
+.synotif-item-empty {
+    @apply text-on-surface/70 dark:text-on-surface-dark/70 px-4 py-6 text-center;
+}
+.synotif-read-marker {
+    @apply bg-outline dark:bg-outline-dark mt-1.5 size-2.5 flex-none rounded-full border-0;
+}
+.synotif-item-unread .synotif-read-marker {
+    @apply bg-primary dark:bg-primary-dark;
+}
+.synotif-item-body {
+    @apply text-on-surface dark:text-on-surface-dark flex flex-1 flex-col gap-0.5 no-underline;
+}
+.synotif-item-icon {
+    @apply mr-1.5;
+}
+.synotif-item-title {
+    @apply font-semibold;
+}
+.synotif-item-message {
+    @apply text-on-surface/70 dark:text-on-surface-dark/70 text-sm;
+}
+.synotif-modal-list .synotif-item-list {
+    @apply max-h-none;
+}
+.synotif-modal-pagination {
+    @apply px-4 py-3;
+}
+
+/* Global search palette (synsearch) */
+.synsearch-trigger {
+    @apply text-on-surface dark:text-on-surface-dark border-outline dark:border-outline-dark inline-flex items-center gap-2 rounded-md border bg-transparent px-2 py-1;
+}
+.synsearch-kbd {
+    @apply text-on-surface/60 dark:text-on-surface-dark/60 hidden text-xs sm:inline;
+}
+.synsearch-panel {
+    @apply flex max-h-[70vh] flex-col;
+}
+.synsearch-input-wrap {
+    @apply border-outline dark:border-outline-dark flex items-center gap-2 border-b px-4 py-3;
+
+    /* Nested for specificity: theme-base.css's `input[type="text"]` (0,1,1)
+       beats a bare `.synsearch-input` (0,1,0) — same trap as .syn-search-box. */
+    & .synsearch-input {
+        @apply text-on-surface dark:text-on-surface-dark h-auto w-full flex-1 rounded-none border-0 bg-transparent p-0 shadow-none dark:bg-transparent focus:outline-none focus:ring-0;
+    }
+}
+.synsearch-input-icon {
+    @apply text-on-surface/60 dark:text-on-surface-dark/60;
+}
+.synsearch-loading {
+    @apply text-on-surface/60 dark:text-on-surface-dark/60 text-xs;
+}
+.synsearch-empty {
+    @apply text-on-surface/70 dark:text-on-surface-dark/70 px-4 py-6 text-center text-sm;
+}
+.synsearch-list {
+    @apply overflow-y-auto py-2;
+}
+.synsearch-item {
+    @apply text-on-surface dark:text-on-surface-dark flex items-start gap-3 px-4 py-2 no-underline;
+}
+.synsearch-item-active {
+    @apply bg-primary/10;
+}
+.synsearch-item-icon {
+    @apply mt-0.5 text-lg;
+}
+.synsearch-item-body {
+    @apply flex min-w-0 flex-1 flex-col;
+}
+.synsearch-item-title {
+    @apply truncate font-medium;
+}
+.synsearch-item-description {
+    @apply text-on-surface/70 dark:text-on-surface-dark/70 truncate text-sm;
+}
+
+/* Spin utility — pairs with ph-spinner-gap; Phosphor ships no built-in
+   spin animation, unlike FontAwesome's fa-spin. */
+@keyframes syn-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.syn-spin {
+    animation: syn-spin 1s linear infinite;
+}
+
+/* ========================================
+   DATA TABLE
+   ======================================== */
+.datatable {
+    @apply min-w-full;
+
+    & > thead > tr {
+        @apply border-b border-gray-100 dark:border-gray-800;
+
+        & > th {
+            @apply px-5 py-3 sm:px-6;
+
+            & p {
+                @apply font-medium text-sm text-gray-800 dark:text-gray-400;
+            }
+        }
+
+        & > th.sortable > div {
+            @apply flex justify-between gap-2 items-center;
+
+            & > a {
+                @apply flex-none;
+            }
+        }
+    }
+}
+
+.datatable > tbody {
+    @apply divide-y divide-gray-100 dark:divide-gray-800;
+
+    & > tr {
+        @apply hover:bg-gray-100 dark:hover:bg-gray-800;
+
+        & > td {
+            @apply px-5 py-4 sm:px-6;
+
+            & p {
+                @apply text-sm text-gray-500 dark:text-gray-400;
+            }
+        }
+    }
+}
+
+.datatable > tfoot td {
+    @apply px-5 py-4 sm:px-6;
+}
+
+/* Variants — composable, mix on the <table class="datatable ..."> */
+.datatable-sm > thead > tr > th,
+.datatable-sm > tbody > tr > td {
+    @apply px-3 py-2;
+}
+.datatable-sm > thead > tr > th p,
+.datatable-sm > tbody > tr > td p {
+    @apply text-xs;
+}
+
+.datatable-striped > tbody > tr:nth-child(even) {
+    @apply bg-gray-50 dark:bg-white/[0.02];
+}
+
+.datatable-bordered {
+    @apply border border-gray-100 dark:border-gray-800;
+}
+.datatable-bordered > thead > tr > th,
+.datatable-bordered > tbody > tr > td {
+    @apply border border-gray-100 dark:border-gray-800;
+}
+
+.datatable-borderless > thead > tr {
+    @apply border-b-0;
+}
+.datatable-borderless > tbody {
+    @apply divide-y-0;
+}
+
+.datatable-no-hover > tbody > tr {
+    @apply hover:bg-transparent dark:hover:bg-transparent;
+}
+
+/* Mobile card view — default at < 640px, opt out with .datatable-scroll.
+   Labels come from data-label, set at runtime by initDatatableLabels() in
+   synapps.js (cloned from each column's <th> text — no Blade edits needed). */
+.datatable:not(.datatable-scroll) {
+    @apply max-sm:block max-sm:min-w-0;
+}
+.datatable:not(.datatable-scroll) > thead {
+    @apply max-sm:hidden;
+}
+.datatable:not(.datatable-scroll) > tbody {
+    @apply max-sm:block max-sm:space-y-3 max-sm:divide-y-0;
+}
+.datatable:not(.datatable-scroll) > tbody > tr {
+    @apply max-sm:dark:bg-white/3 max-sm:block max-sm:rounded-xl max-sm:border max-sm:border-gray-200 max-sm:bg-white max-sm:p-3 max-sm:dark:border-gray-800;
+}
+.datatable:not(.datatable-scroll) > tbody > tr > td {
+    @apply max-sm:flex max-sm:flex-col max-sm:gap-0.5 max-sm:border-0 max-sm:px-0 max-sm:py-1.5;
+}
+.datatable:not(.datatable-scroll) > tbody > tr > td.datatable-col-checkbox {
+    @apply max-sm:order-first max-sm:flex-row max-sm:justify-end max-sm:pb-2;
+}
+
+/* The action cell wraps its 44px buttons onto separate lines otherwise, which
+   pushes table rows from 73px to 121px. :has() avoids touching 93 view files.
+   :not(.flex) leaves module-authored layouts alone — synapps-auth stacks its
+   row actions with `flex flex-col`, and this rule is unlayered, so it would
+   otherwise override that view's own Tailwind alignment utilities. */
+.datatable td > div:not(.flex):has(> .btn-icon) {
+    @apply flex items-center justify-center gap-1;
+}
+
+.datatable:not(.datatable-scroll) > tbody > tr > td.datatable-col-actions {
+    @apply max-sm:order-last max-sm:flex-row max-sm:justify-end max-sm:gap-2 max-sm:border-t max-sm:border-gray-100 max-sm:pt-2 max-sm:dark:border-gray-800;
+}
+
+/* content: attr() isn't a Tailwind utility — plain CSS, same 640px cutoff
+   as the max-sm: rules above (Tailwind v4 default sm breakpoint). */
+@media (max-width: 39.9975rem) {
+    .datatable:not(.datatable-scroll) > tbody > tr > td[data-label]::before {
+        content: attr(data-label);
+        @apply text-xs font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500;
+    }
+    .datatable:not(.datatable-scroll) > tbody > tr > td.datatable-col-checkbox::before,
+    .datatable:not(.datatable-scroll) > tbody > tr > td.datatable-col-actions::before {
+        content: none;
+    }
+}
+
+/* Simple underline tab nav (e.g. settings pages). Add/remove .syn-tab-active
+   on click — it does not manage state itself. */
+.syn-tabs {
+    @apply flex border-b border-gray-200 dark:border-gray-800;
+}
+.syn-tab {
+    @apply px-6 py-4 text-sm font-medium text-gray-600 transition-colors hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200;
+}
+.syn-tab-active {
+    @apply border-b-2 border-blue-500 text-blue-600 dark:text-blue-400;
+}
+
+/* .syn-panel's default slot is intentionally unstyled (caller keeps its own
+   padding) — these two helpers cover the recurring divider-under-header and
+   divider-above-footer-actions shapes seen inside that slot. */
+.syn-panel-body {
+    @apply border-t border-gray-100 dark:border-gray-800;
+}
+.syn-panel-footer {
+    @apply border-t border-gray-100 px-5 py-4 dark:border-gray-800 sm:px-6 sm:py-5;
+}
+
+/* Circular icon badge used beside a modal/notice heading (e.g. "Ban User",
+   "Token Generated"). Recurs across user-list.blade.php's ban modal and
+   api-user-form.blade.php's two token-reveal modals. */
+.syn-icon-badge {
+    @apply flex h-12 w-12 items-center justify-center rounded-full;
+}
+.syn-icon-badge-warning {
+    @apply bg-warning/10 text-warning;
+}
+.syn-icon-badge-success {
+    @apply bg-success/10 text-success;
+}
+.syn-icon-badge-danger {
+    @apply bg-danger/10 text-danger;
+}
+.syn-icon-badge-primary {
+    @apply bg-primary/10 text-primary;
+}
+
+/* One-time secret/token reveal box: monospace value + a copy button pinned
+   top-right. Recurs across api-user-form.blade.php's token and
+   signing-secret display modals. */
+.syn-secret-reveal {
+    @apply relative rounded-lg bg-gray-100 p-4 pr-12 dark:bg-gray-800;
+}
+.syn-secret-reveal-copy {
+    @apply absolute right-2 top-2;
+}
+
+/* Label/status + action row on a muted background — recurs across
+   security.blade.php's 2FA and TOTP status panels. */
+.syn-status-row {
+    @apply flex items-center justify-between rounded-lg bg-gray-50 p-4;
+}
+
+/* Bulk-action bar shown above a datatable when rows are selected — label +
+   action buttons on a muted background. Recurs identically in
+   pending-job-list.blade.php and failed-job-list.blade.php. */
+.syn-selection-bar {
+    @apply flex items-center gap-3 border-t border-gray-100 bg-gray-50 px-5 py-3 dark:border-gray-800 dark:bg-white/5;
+}
+
+/* synmod-cms (and no other module) applies these classes directly on
+   elements instead of via a .form-box wrapper — .form-box>label /
+   .form-box.required>label / .form-error-message already exist for the
+   wrapper-based convention; these give the flat convention the same
+   real styling instead of leaving it undefined. */
+.form-label {
+    @apply mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400;
+}
+.form-label.required::after {
+    @apply ml-0.5 text-red-500 content-['*'];
+}
+.form-error {
+    @apply text-theme-xs text-error-500 mt-1.5;
+}
+
+/* Save/cancel bar pinned to the bottom of a long form (used by synmod-cms's
+   <x-cms::form-layout>). Sticky, not fixed, so it stays inside the content
+   column instead of sliding under the admin sidebar. */
+.syn-form-action-bar {
+    @apply sticky bottom-0 z-9 mt-6 flex items-center justify-between rounded-t-2xl border border-b-0 border-gray-200 bg-white px-5 py-3 dark:border-gray-800 dark:bg-gray-900;
+}
+
+/* Full-screen image preview (<x-synapse-lightbox>). */
+.syn-lightbox {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-black/80;
+}
+.syn-lightbox-frame {
+    @apply relative max-h-[90vh] max-w-[90vw];
+}
+.syn-lightbox-close {
+    @apply absolute -right-3 -top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white text-sm text-gray-800 shadow-lg hover:bg-gray-100;
+}
+.syn-lightbox-img {
+    @apply max-h-[85vh] max-w-[85vw] rounded-lg object-contain shadow-2xl;
+}
+
+/* Modal content helpers for <x-synapse-modal>'s unstyled slot. */
+.syn-modal-header {
+    @apply sticky top-0 z-10 flex items-center justify-between border-b border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800;
+}
+.syn-modal-title {
+    @apply text-lg font-semibold text-gray-900 dark:text-white;
+}
+.syn-modal-close {
+    @apply -m-2 rounded-lg p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300;
+}
+.syn-modal-body {
+    @apply p-6;
+}
+.syn-modal-footer {
+    @apply sticky bottom-0 z-10 flex justify-end gap-3 border-t border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800;
+}
+
+/* Field / Before / After change table (e.g. activity metadata). */
+.syn-diff-table {
+    @apply w-full table-fixed border-collapse text-sm;
+}
+.syn-diff-table th {
+    @apply border-b border-gray-200 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:border-gray-700 dark:text-gray-400;
+}
+.syn-diff-table td {
+    @apply border-b border-gray-100 px-3 py-2 align-top text-gray-800 dark:border-gray-800 dark:text-gray-200;
+}
+.syn-diff-table .syn-diff-key {
+    @apply w-40 break-all font-mono text-xs text-gray-500 dark:text-gray-400;
+}
+.syn-diff-table .syn-diff-changed td {
+    @apply bg-amber-50 dark:bg-amber-500/10;
+}
+.syn-diff-empty {
+    @apply text-gray-400 dark:text-gray-500;
+}
+.syn-diff-pre {
+    @apply max-h-72 overflow-auto whitespace-pre-wrap break-all rounded-md bg-gray-50 p-2 font-mono text-xs dark:bg-gray-900;
+}
+
+.form-help {
+    @apply mt-1 text-xs text-gray-500 dark:text-gray-400;
+}
+
+/* Path breadcrumb inside a toolbar (file browsers). */
+.syn-breadcrumb-link {
+    @apply rounded px-2 py-1 text-brand-600 hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-brand-900/20;
+}
+.syn-breadcrumb-sep {
+    @apply text-gray-400;
+}
+
+/* Small uppercase section heading ("Folders"). */
+.syn-section-label {
+    @apply text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400;
+}
+
+.syn-empty-state {
+    @apply flex flex-col items-center justify-center py-16 text-gray-500 dark:text-gray-400;
+}
+.syn-empty-state-icon {
+    @apply mb-3 text-4xl;
+}
+.syn-empty-state-text {
+    @apply text-sm;
+}
+
+/* Standalone brand-tinted bulk-action bar (vs .syn-selection-bar, which
+   is a strip inside a panel). */
+.syn-selection-bar-card {
+    @apply flex flex-wrap items-center gap-3 rounded-2xl border border-brand-200 bg-brand-50 p-3 dark:border-brand-800 dark:bg-brand-900/20;
+}
+.syn-selection-bar-count {
+    @apply text-sm font-medium text-brand-700 dark:text-brand-300;
+}
+
+.syn-row-selected {
+    @apply bg-brand-50 dark:bg-brand-900/10;
+}
+
+.syn-sort-header {
+    @apply flex items-center gap-1 font-semibold hover:text-brand-600;
+}
+
+/* ------------------------------------------------------------------
+   synmod-pm semantic CSS pass (Phase 1)
+   ------------------------------------------------------------------ */
+
+/* Inline-add / sub-row in an editable datatable (pm masters). Keeps the
+   !important of the original utilities: it must beat the datatable mobile
+   card background (max-sm:bg-white) and row hover. */
+.syn-row-muted {
+    @apply !bg-gray-50/50 dark:!bg-white/[0.02];
+}
+
+/* Tiny uppercase caption above a value in a dense table cell. */
+.syn-field-caption {
+    @apply block text-[10px] font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500;
+}
+
+/* Media card: image/logo header + body + action row (issuer, signature,
+   bank-account masters). Image height stays inline (h-24 / h-32). */
+.syn-media-card {
+    @apply overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:shadow-lg dark:border-gray-700 dark:bg-gray-800;
+}
+.syn-media-card-img {
+    @apply overflow-hidden bg-gray-100 dark:bg-gray-700;
+}
+.syn-media-card-placeholder {
+    @apply flex h-full w-full items-center justify-center text-4xl text-gray-400;
+}
+.syn-media-card-body {
+    @apply p-4;
+}
+.syn-media-card-title {
+    @apply mb-2 text-lg font-semibold text-gray-900 dark:text-white;
+}
+.syn-media-card-actions {
+    @apply mt-4 flex gap-2 border-t border-gray-200 pt-4 dark:border-gray-700;
+}
+
+/* Row-action overflow menu, teleported to <body> and positioned via inline
+   top/left. Restores member4vm lta.css .icon-dropdown(-item), never ported.
+   Item selector is (0,3,0) to beat theme-base's
+   button[type="button"]:not(.btn-icon) reset (0,2,1). */
+.syn-icon-dropdown {
+    @apply shadow-lg fixed z-[9999] w-48 rounded-lg border border-gray-200 bg-white py-1 dark:border-gray-700 dark:bg-gray-800;
+}
+.syn-icon-dropdown .syn-icon-dropdown-item:not(.btn-icon) {
+    @apply flex w-full items-center justify-start gap-2 rounded-none px-4 py-2 text-left text-sm font-normal text-gray-700 shadow-none hover:bg-gray-100 hover:shadow-none dark:text-gray-300 dark:hover:bg-gray-700;
+}
+
+/* Color Picker */
+.syn-color-picker {
+    @apply flex flex-wrap items-center gap-3;
+}
+.syn-color-picker-native {
+    @apply h-10 w-12 cursor-pointer rounded-lg border border-gray-300 bg-transparent p-1 dark:border-gray-700;
+}
+.syn-color-picker-hex {
+    @apply w-28 font-mono uppercase;
+}
+.syn-color-picker-swatches {
+    @apply flex flex-wrap gap-2;
+}
+.syn-color-swatch {
+    @apply h-7 w-7 cursor-pointer rounded-md border-2 border-white shadow-sm ring-1 ring-gray-300 transition dark:border-gray-900 dark:ring-gray-600;
+}
+.syn-color-swatch-selected {
+    @apply ring-2 ring-brand-500;
+}
+
+/* Steps */
+.syn-steps {
+    @apply flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-0;
+}
+.syn-step {
+    @apply flex items-center sm:flex-1;
+}
+.syn-step:last-child {
+    @apply sm:flex-none;
+}
+.syn-step:not(:last-child)::after {
+    content: '';
+    @apply mx-3 hidden h-0.5 flex-1 bg-gray-200 sm:block dark:bg-gray-700;
+}
+.syn-step-complete:not(:last-child)::after {
+    @apply bg-green-500 dark:bg-green-500;
+}
+.syn-step-trigger {
+    @apply flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400;
+}
+button.syn-step-trigger {
+    @apply cursor-pointer hover:text-gray-800 dark:hover:text-white;
+}
+.syn-step-marker {
+    @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-semibold text-gray-500 dark:bg-gray-800 dark:text-gray-400;
+}
+.syn-step-complete .syn-step-marker {
+    @apply bg-green-500 text-white dark:bg-green-500 dark:text-white;
+}
+.syn-step-current .syn-step-marker {
+    @apply bg-brand-500 text-white dark:bg-brand-500 dark:text-white;
+}
+.syn-step-current .syn-step-trigger {
+    @apply text-gray-900 dark:text-white;
+}
+
+/* Split Pane */
+.syn-split-pane {
+    @apply flex flex-col gap-4 lg:grid lg:gap-0;
+    grid-template-columns: var(--syn-split-aside, 20rem) minmax(0, 1fr);
+}
+.syn-split-pane-resizable {
+    grid-template-columns: var(--syn-split-aside, 20rem) 0.5rem minmax(0, 1fr);
+}
+.syn-split-pane-toggle {
+    @apply self-start;
+}
+/* (0,3,0) so it beats the theme's `button[type="button"]:not(.btn-icon)` display (0,2,1), which loads later. */
+.syn-split-pane > .syn-split-pane-toggle[type="button"] {
+    @apply lg:hidden;
+}
+.syn-split-pane-aside {
+    @apply hidden min-w-0 lg:block;
+}
+.syn-split-pane-aside-open {
+    @apply block;
+}
+.syn-split-pane-handle {
+    @apply hidden cursor-col-resize bg-gray-100 transition-colors hover:bg-brand-200 lg:block dark:bg-white/5 dark:hover:bg-brand-500/30;
+}
+.syn-split-pane-main {
+    @apply min-w-0;
+}
+
+/* Kanban */
+.syn-kanban {
+    @apply flex items-start gap-4 overflow-x-auto pb-2;
+}
+.syn-kanban-column {
+    @apply flex w-72 shrink-0 flex-col rounded-2xl bg-gray-100 p-3 dark:bg-white/5;
+}
+.syn-kanban-column-header {
+    @apply mb-3 flex items-center gap-2;
+}
+.syn-kanban-column-title {
+    @apply text-sm font-semibold text-gray-800 dark:text-white/90;
+}
+.syn-kanban-count {
+    @apply ml-auto rounded-full bg-white px-2 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400;
+}
+.syn-kanban-dot {
+    @apply h-2.5 w-2.5 rounded-full;
+}
+.syn-kanban-dot-gray { @apply bg-gray-400; }
+.syn-kanban-dot-brand { @apply bg-brand-500; }
+.syn-kanban-dot-success { @apply bg-green-500; }
+.syn-kanban-dot-warning { @apply bg-yellow-500; }
+.syn-kanban-dot-danger { @apply bg-red-500; }
+.syn-kanban-dot-info { @apply bg-blue-500; }
+.syn-kanban-list {
+    @apply flex min-h-24 flex-1 flex-col gap-2;
+}
+.syn-kanban-card {
+    @apply flex gap-2 rounded-xl border border-gray-200 bg-white p-3 text-sm text-gray-700 shadow-xs dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300;
+}
+.syn-kanban-handle {
+    @apply cursor-grab text-gray-400 active:cursor-grabbing;
+}
+.syn-kanban-card-body {
+    @apply min-w-0 flex-1;
+}
+.syn-kanban-empty {
+    @apply rounded-xl border border-dashed border-gray-300 p-4 text-center text-xs text-gray-400 dark:border-gray-700;
+}
+
+/* Calendar */
+.syn-calendar-header {
+    @apply mb-4 flex items-center justify-between gap-3;
+}
+.syn-calendar-title {
+    @apply text-lg font-semibold text-gray-800 dark:text-white/90;
+}
+.syn-calendar-nav {
+    @apply flex items-center gap-2;
+}
+.syn-calendar-grid {
+    @apply hidden grid-cols-7 overflow-hidden rounded-xl border-l border-t border-gray-200 md:grid dark:border-gray-800;
+}
+.syn-calendar-weekday {
+    @apply border-b border-r border-gray-200 bg-gray-50 py-2 text-center text-xs font-medium text-gray-500 dark:border-gray-800 dark:bg-white/3 dark:text-gray-400;
+}
+.syn-calendar-day {
+    @apply flex min-h-28 min-w-0 flex-col gap-1 border-b border-r border-gray-200 p-1.5 dark:border-gray-800;
+}
+.syn-calendar-day-outside {
+    @apply bg-gray-50/60 text-gray-400 dark:bg-white/2;
+}
+.syn-calendar-day-today {
+    @apply bg-brand-25 dark:bg-brand-500/10;
+}
+.syn-calendar-day-number {
+    @apply self-start rounded-md px-1.5 text-xs font-medium text-gray-700 dark:text-gray-300;
+}
+button.syn-calendar-day-number {
+    @apply cursor-pointer hover:bg-gray-100 dark:hover:bg-white/5;
+}
+.syn-calendar-day-today .syn-calendar-day-number {
+    @apply bg-brand-500 text-white dark:text-white;
+}
+.syn-calendar-event {
+    @apply block w-full truncate rounded px-1.5 py-0.5 text-left text-xs font-medium text-white;
+}
+button.syn-calendar-event {
+    @apply cursor-pointer hover:opacity-90;
+}
+.syn-calendar-event-gray { @apply bg-gray-500; }
+.syn-calendar-event-brand { @apply bg-brand-500; }
+.syn-calendar-event-success { @apply bg-green-600; }
+.syn-calendar-event-warning { @apply bg-yellow-500; }
+.syn-calendar-event-danger { @apply bg-red-500; }
+.syn-calendar-event-info { @apply bg-blue-500; }
+.syn-calendar-more {
+    @apply px-1.5 text-left text-xs font-medium text-brand-600 dark:text-brand-400;
+}
+.syn-calendar-agenda {
+    @apply flex flex-col gap-3 md:hidden;
+}
+.syn-calendar-agenda-day {
+    @apply flex flex-col gap-1;
+}
+.syn-calendar-agenda-date {
+    @apply text-xs font-semibold uppercase text-gray-500 dark:text-gray-400;
+}
+.syn-calendar-agenda-empty {
+    @apply text-sm text-gray-500 dark:text-gray-400;
+}
+
+/* Copy Button */
+.syn-copy-button.syn-copy-button[type='button'] {
+    @apply inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md bg-transparent px-1.5 py-1 text-xs font-medium text-gray-500 shadow-none transition-colors hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white;
+}
+.syn-copy-button.syn-copy-button-copied[type='button'] {
+    @apply text-green-600 dark:text-green-400;
+}
+.syn-copy-button.syn-copy-button-failed[type='button'] {
+    @apply text-red-600 dark:text-red-400;
+}
+
+/*
+ * Image placeholder, CSS only. A grey box with an image icon sits behind every
+ * <img> while it loads (the loaded picture covers it) and stays when it breaks:
+ * browsers render ::after on an <img> only when it failed (Chrome, Edge, Firefox;
+ * Safari keeps its own icon). SVG/PNG and .no-img-placeholder are skipped behind
+ * the image because they may be transparent (logos, icons); they still get the
+ * broken state. In @layer base so utilities like `absolute` beat position: relative.
+ * The inline SVG needs CSP img-src data: (allowed).
+ */
+@layer base {
+    img {
+        position: relative;
+    }
+    img:not([src$=".svg" i], [src*=".svg?" i], [src$=".png" i], [src*=".png?" i], .no-img-placeholder),
+    img::after {
+        @apply bg-gray-100;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' width='48' height='48' fill='%2394a3b8'%3E%3Cpath d='M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16Zm0 16v102.75l-26.07-26.06a16 16 0 0 0-22.63 0l-20 20-44-44a16 16 0 0 0-22.62 0L40 149.37V56Zm-60 52a12 12 0 1 1 12 12 12 12 0 0 1-12-12Z'/%3E%3C/svg%3E");
+        background-position: center;
+        background-size: 48px;
+        background-repeat: no-repeat;
+    }
+    img::after {
+        content: '';
+        @apply absolute inset-0;
+        border-radius: inherit;
+    }
+    .dark img:not([src$=".svg" i], [src*=".svg?" i], [src$=".png" i], [src*=".png?" i], .no-img-placeholder),
+    .dark img::after {
+        background-color: var(--color-neutral-800);
+    }
+}

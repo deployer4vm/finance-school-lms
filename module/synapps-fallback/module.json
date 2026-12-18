@@ -1,0 +1,46 @@
+{
+    "id": "fallback",
+    "id_case": {
+        "snake": "fallback",
+        "pascal": "Fallback",
+        "slug": "fallback",
+        "studly": "Fallback"
+    },
+    "name": "Synapse Fallback Routes",
+    "description": "Database-driven dynamic fallback route registry for Synapse modules.",
+    "version": "2.1.0",
+    "author": "Adods",
+    "email": "theadods@gmail.com",
+    "url_prefix": "fallback",
+    "load_priority": 99,
+    "is_package": true,
+    "dependencies": {
+        "npm": {
+            "main": {},
+            "dev": {}
+        },
+        "composer": {
+            "main": {},
+            "dev": {}
+        }
+    },
+    "nav": {
+        "backend": {
+            "name": "__fallback::menu.be.parent",
+            "position": 1000,
+            "route": "fallback.index",
+            "class": "",
+            "icon": "ph ph-path",
+            "acl": "fallback.any"
+        }
+    },
+    "acl": {
+        "routes": {
+            "label": "__fallback::acl.routes",
+            "create": 1,
+            "read": 1,
+            "update": 1,
+            "delete": 1
+        }
+    }
+}

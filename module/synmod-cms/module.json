@@ -1,0 +1,330 @@
+{
+    "id": "cms",
+    "id_case": {
+        "snake": "cms",
+        "pascal": "Cms",
+        "slug": "cms",
+        "studly": "Cms"
+    },
+    "name": "CMS",
+    "description": "Content Management System — static pages, dynamic articles, gallery, and frontend menu management",
+    "version": "2.5.0",
+    "author": "Adods",
+    "email": "theadods@gmail.com",
+    "url_prefix": "cms",
+    "load_priority": 60,
+    "is_package": true,
+    "primary_locale": null,
+    "language_names": {},
+    "language_icons": {},
+    "sitemap": {
+        "static_paths": ["/"]
+    },
+    "search": {
+        "engine": "database",
+        "scout_content_limit": 5000,
+        "slug": "search",
+        "per_page": 10,
+        "rate_limit": 30,
+        "suggest_rate_limit": 120,
+        "popular_min_hits": 3,
+        "popular_limit": 8
+    },
+    "analytics": {
+        "fake": false
+    },
+    "dependencies": {
+        "npm": {
+            "main": {
+                "jodit": "^4.15",
+                "tinymce": "^7.0",
+                "sortablejs": "^1.15"
+            },
+            "dev": {}
+        },
+        "composer": {
+            "main": {
+                "vm-engine/synapps-fallback": "*",
+                "vm-engine/synmod-fm": "*",
+                "mews/purifier": "^3.4"
+            },
+            "dev": {}
+        }
+    },
+    "nav": {
+        "backend": {
+            "name": "__cms::menu.be.parent",
+            "position": 5,
+            "class": "",
+            "icon": "ph ph-newspaper",
+            "acl": "cms.any",
+            "sub": {
+                "page": {
+                    "id": "page",
+                    "name": "__cms::menu.be.page",
+                    "class": "",
+                    "route": "cms.page.index",
+                    "icon": "ph ph-file-text",
+                    "acl": "cms.page.read"
+                },
+                "builder": {
+                    "id": "builder",
+                    "name": "__cms::menu.be.builder",
+                    "class": "",
+                    "route": "cms.builder.index",
+                    "icon": "ph ph-layout",
+                    "acl": "cms.builder.read"
+                },
+                "section": {
+                    "id": "section",
+                    "name": "__cms::menu.be.section",
+                    "class": "",
+                    "route": "cms.section.index",
+                    "icon": "ph ph-stack",
+                    "acl": "cms.article.section.read"
+                },
+                "gallery": {
+                    "id": "gallery",
+                    "name": "__cms::menu.be.gallery",
+                    "class": "",
+                    "route": "cms.album.index",
+                    "icon": "ph ph-images",
+                    "acl": "cms.gallery.any"
+                },
+                "menu": {
+                    "id": "menu",
+                    "name": "__cms::menu.be.menu",
+                    "class": "",
+                    "route": "cms.menu.index",
+                    "icon": "ph ph-list",
+                    "acl": "cms.menu.read"
+                },
+                "download": {
+                    "id": "download",
+                    "name": "__cms::menu.be.download",
+                    "class": "",
+                    "route": "cms.download.index",
+                    "icon": "ph ph-download-simple",
+                    "acl": "cms.download.any"
+                },
+                "tag": {
+                    "id": "tag",
+                    "name": "__cms::menu.be.tag",
+                    "class": "",
+                    "route": "cms.tag.index",
+                    "icon": "ph ph-tag",
+                    "acl": "cms.tag.read"
+                },
+                "search_term": {
+                    "id": "search_term",
+                    "name": "__cms::menu.be.search_term",
+                    "class": "",
+                    "route": "cms.search-term.index",
+                    "icon": "ph ph-magnifying-glass",
+                    "acl": "cms.search_term.read"
+                },
+                "analytics": {
+                    "id": "analytics",
+                    "name": "__cms::menu.be.analytics",
+                    "class": "",
+                    "route": "cms.analytics",
+                    "icon": "ph ph-chart-line",
+                    "acl": "cms.analytics.read"
+                },
+                "settings": {
+                    "id": "settings",
+                    "name": "__cms::menu.be.settings",
+                    "class": "",
+                    "route": "cms.settings",
+                    "icon": "ph ph-gear",
+                    "acl": "cms.settings.read"
+                }
+            }
+        }
+    },
+    "searchables": {
+        "create_page": {
+            "name": "__cms::search.create_page",
+            "description": "__cms::search.create_page_desc",
+            "route": "cms.page.form",
+            "icon": "ph ph-file-plus",
+            "acl": "cms.page.create",
+            "keywords": "__cms::search.create_page_keywords"
+        },
+        "create_section": {
+            "name": "__cms::search.create_section",
+            "description": "__cms::search.create_section_desc",
+            "route": "cms.section.form",
+            "icon": "ph ph-folder-plus",
+            "acl": "cms.article.section.create",
+            "keywords": "__cms::search.create_section_keywords"
+        },
+        "create_album": {
+            "name": "__cms::search.create_album",
+            "description": "__cms::search.create_album_desc",
+            "route": "cms.album.form",
+            "icon": "ph ph-images",
+            "acl": "cms.gallery.album.create",
+            "keywords": "__cms::search.create_album_keywords"
+        }
+    },
+    "acl": {
+        "page": {
+            "label": "__cms::acl.page",
+            "create": 1,
+            "read": 1,
+            "update": 1,
+            "delete": 1,
+            "sub": {
+                "publish": {
+                    "label": "__cms::acl.page_publish",
+                    "create": 0,
+                    "read": 1,
+                    "update": 1,
+                    "delete": 0
+                }
+            }
+        },
+        "builder": {
+            "label": "__cms::acl.builder",
+            "create": 1,
+            "read": 1,
+            "update": 1,
+            "delete": 1,
+            "sub": {
+                "publish": {
+                    "label": "__cms::acl.builder_publish",
+                    "create": 0,
+                    "read": 1,
+                    "update": 1,
+                    "delete": 0
+                }
+            }
+        },
+        "article": {
+            "label": "__cms::acl.article",
+            "create": 1,
+            "read": 1,
+            "update": 1,
+            "delete": 1,
+            "sub": {
+                "publish": {
+                    "label": "__cms::acl.article_publish",
+                    "create": 0,
+                    "read": 1,
+                    "update": 1,
+                    "delete": 0
+                },
+                "section": {
+                    "label": "__cms::acl.section",
+                    "create": 1,
+                    "read": 1,
+                    "update": 1,
+                    "delete": 1
+                },
+                "category": {
+                    "label": "__cms::acl.article_category",
+                    "create": 1,
+                    "read": 1,
+                    "update": 1,
+                    "delete": 1
+                }
+            }
+        },
+        "gallery": {
+            "label": "__cms::acl.gallery",
+            "create": 0,
+            "read": 0,
+            "update": 0,
+            "delete": 0,
+            "sub": {
+                "album": {
+                    "label": "__cms::acl.gallery_album",
+                    "create": 1,
+                    "read": 1,
+                    "update": 1,
+                    "delete": 1
+                },
+                "banner": {
+                    "label": "__cms::acl.gallery_banner",
+                    "create": 1,
+                    "read": 1,
+                    "update": 1,
+                    "delete": 1
+                },
+                "image": {
+                    "label": "__cms::acl.gallery_image",
+                    "create": 1,
+                    "read": 1,
+                    "update": 1,
+                    "delete": 1
+                }
+            }
+        },
+        "menu": {
+            "label": "__cms::acl.menu",
+            "create": 1,
+            "read": 1,
+            "update": 1,
+            "delete": 1
+        },
+        "tag": {
+            "label": "__cms::acl.tag",
+            "create": 1,
+            "read": 1,
+            "update": 1,
+            "delete": 1
+        },
+        "download": {
+            "label": "__cms::acl.download",
+            "create": 0,
+            "read": 0,
+            "update": 0,
+            "delete": 0,
+            "sub": {
+                "category": {
+                    "label": "__cms::acl.download_category",
+                    "create": 1,
+                    "read": 1,
+                    "update": 1,
+                    "delete": 1
+                },
+                "file": {
+                    "label": "__cms::acl.download_file",
+                    "create": 1,
+                    "read": 1,
+                    "update": 1,
+                    "delete": 1
+                }
+            }
+        },
+        "analytics": {
+            "label": "__cms::acl.analytics",
+            "create": 0,
+            "read": 1,
+            "update": 1,
+            "delete": 0
+        },
+        "settings": {
+            "label": "__cms::acl.settings",
+            "create": 0,
+            "read": 1,
+            "update": 1,
+            "delete": 0
+        },
+        "search_term": {
+            "label": "__cms::acl.search_term",
+            "create": 0,
+            "read": 1,
+            "update": 1,
+            "delete": 1
+        },
+        "access": {
+            "label": "__cms::acl.access",
+            "create": 0,
+            "read": 0,
+            "update": 1,
+            "delete": 0
+        }
+    }
+}

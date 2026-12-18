@@ -1,0 +1,91 @@
+.fs-recovery-page,
+.fs-recovery-panel {
+    --fs-recovery-surface: #ffffff;
+    --fs-recovery-ink: #122d24;
+    --fs-recovery-muted: #39574a;
+    --fs-recovery-border: #dce5df;
+    --fs-recovery-primary: #11624f;
+    --fs-recovery-hover: #0d4b3c;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.fs-recovery-page {
+    display: grid;
+    min-height: 100vh;
+    margin: 0;
+    place-items: center;
+    padding: 16px;
+    box-sizing: border-box;
+    background: #f8f6ef;
+}
+
+.fs-recovery-panel {
+    box-sizing: border-box;
+    width: min(100%, 440px);
+    padding: clamp(20px, 5vw, 32px);
+    border: 1px solid var(--fs-recovery-border);
+    border-radius: 16px;
+    background: var(--fs-recovery-surface);
+    color: var(--fs-recovery-ink);
+}
+
+dialog.fs-recovery-panel {
+    width: min(calc(100% - 32px), 440px);
+    margin: auto;
+}
+
+dialog.fs-recovery-panel::backdrop {
+    background: #102f2799;
+}
+
+.fs-recovery-panel h1,
+.fs-recovery-panel h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.fs-recovery-panel p {
+    margin: 12px 0 0;
+    color: var(--fs-recovery-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.fs-recovery-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.fs-recovery-actions form { margin: 0; }
+
+.fs-recovery-actions button,
+.fs-recovery-actions a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 14px;
+    border: 1px solid var(--fs-recovery-border);
+    border-radius: 8px;
+    background: var(--fs-recovery-surface);
+    color: var(--fs-recovery-ink);
+    font: 600 .9rem/1.25 Inter, system-ui, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.fs-recovery-actions .fs-recovery-primary {
+    border-color: transparent;
+    background: var(--fs-recovery-primary);
+    color: #ffffff;
+}
+
+.fs-recovery-actions .fs-recovery-primary:hover { background: var(--fs-recovery-hover); }
+.fs-recovery-actions button:not(.fs-recovery-primary):hover { background: #e7f0e9; }
+.fs-recovery-actions :focus-visible {
+    outline: 2px solid #287d65;
+    outline-offset: 3px;
+}

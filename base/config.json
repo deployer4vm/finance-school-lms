@@ -1,0 +1,9 @@
+{
+    "protected_module_keys": [
+        "id",
+        "namespaces",
+        "git",
+        "load_priority",
+        "is_package"
+    ]
+}

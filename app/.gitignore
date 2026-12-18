@@ -1,0 +1,51 @@
+/.phpunit.cache
+/node_modules
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+/.trash
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/auth.json
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+
+.superpowers/
+
+# Module packages are separate git repos (composer path repositories) — clone them into packages/
+/packages/
+
+# Local environment files and backups
+.env.testing
+*.bak
+
+# Agent / tooling session state
+/.claude/plans/
+/.claude/settings.local.json
+/.claude/scheduled_tasks.lock
+/.playwright-mcp/
+/SESSION_HANDOFF.md
+/synsearch-results.png
+/synapps/config/compiled/
+
+# Tooling state and generated caches
+/.serena/
+/storage/fonts/
+
+# Isolated local pilot credentials and runtime
+.env.pilot
+/storage/pilot-runtime/

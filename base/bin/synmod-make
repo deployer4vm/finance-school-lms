@@ -1,0 +1,334 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Synapse Module Generator Binary
+ * For package developers working on synmod-* packages
+ */
+
+// Display usage information
+function showHelp() {
+    echo "Synapse Module Generator\n\n";
+    echo "Usage: synmod-make <command> [arguments]\n\n";
+    echo "Available commands:\n\n";
+
+    echo "Core Components:\n";
+    echo "  model <name>              Create a new model\n";
+    echo "  controller <name>         Create a new controller\n";
+    echo "  migration <name>          Create a new migration\n";
+    echo "  factory <name>            Create a new factory\n";
+    echo "  seeder <name>             Create a new seeder\n";
+    echo "  livewire <name>           Create a new Livewire component\n";
+    echo "  component <name>          Create a new Blade component\n";
+    echo "  view <name>               Create a new view\n\n";
+
+    echo "Request & Validation:\n";
+    echo "  request <name>            Create a new form request\n";
+    echo "  rule <name>               Create a new validation rule\n\n";
+
+    echo "Events & Jobs:\n";
+    echo "  event <name>              Create a new event\n";
+    echo "  listener <name>           Create a new listener\n";
+    echo "  job <name>                Create a new job\n";
+    echo "  job-middleware <name>     Create a new job middleware\n\n";
+
+    echo "API & Resources:\n";
+    echo "  resource <name>           Create a new API resource\n";
+    echo "  mail <name>               Create a new mailable\n";
+    echo "  notification <name>       Create a new notification\n";
+    echo "  channel <name>            Create a new channel\n\n";
+
+    echo "Advanced:\n";
+    echo "  middleware <name>         Create a new middleware\n";
+    echo "  provider <name>           Create a new service provider\n";
+    echo "  policy <name>             Create a new policy\n";
+    echo "  observer <name>           Create a new observer\n";
+    echo "  scope <name>              Create a new scope\n";
+    echo "  cast <name>               Create a new cast\n";
+    echo "  command <name>            Create a new artisan command\n\n";
+
+    echo "Utilities:\n";
+    echo "  enum <name>               Create a new enum\n";
+    echo "  interface <name>          Create a new interface\n";
+    echo "  trait <name>              Create a new trait\n";
+    echo "  config <name>             Create a new config file\n";
+    echo "  test <name>               Create a new test\n\n";
+
+    echo "Data (requires spatie/laravel-data):\n";
+    echo "  data <name>               Create a new Spatie Data class\n\n";
+
+    echo "Examples:\n";
+    echo "  synmod-make model Post\n";
+    echo "  synmod-make livewire PostList\n";
+    echo "  synmod-make controller PostController --resource\n";
+    echo "  synmod-make migration create_posts_table --create=posts\n";
+    echo "  synmod-make resource PostResource --collection\n\n";
+}
+
+// Parse command line arguments
+$command = $argv[1] ?? 'help';
+$name = $argv[2] ?? null;
+
+if ($command === 'help' || $command === '--help' || $command === '-h') {
+    showHelp();
+    exit(0);
+}
+
+if (!$name) {
+    echo "Error: Component name is required.\n\n";
+    showHelp();
+    exit(1);
+}
+
+// Map commands to artisan commands
+$commandMap = [
+    // Core Components
+    'model' => 'synapps:make-model',
+    'controller' => 'synapps:make-controller',
+    'migration' => 'synapps:make-migration',
+    'factory' => 'synapps:make-factory',
+    'seeder' => 'synapps:make-seeder',
+    'livewire' => 'synapps:make-livewire',
+    'component' => 'synapps:make-component',
+    'view' => 'synapps:make-view',
+
+    // Request & Validation
+    'request' => 'synapps:make-request',
+    'rule' => 'synapps:make-rule',
+
+    // Events & Jobs
+    'event' => 'synapps:make-event',
+    'listener' => 'synapps:make-listener',
+    'job' => 'synapps:make-job',
+    'job-middleware' => 'synapps:make-job-middleware',
+
+    // API & Resources
+    'resource' => 'synapps:make-resource',
+    'mail' => 'synapps:make-mail',
+    'notification' => 'synapps:make-notification',
+    'channel' => 'synapps:make-channel',
+
+    // Advanced
+    'middleware' => 'synapps:make-middleware',
+    'provider' => 'synapps:make-provider',
+    'policy' => 'synapps:make-policy',
+    'observer' => 'synapps:make-observer',
+    'scope' => 'synapps:make-scope',
+    'cast' => 'synapps:make-cast',
+    'command' => 'synapps:make-command',
+
+    // Utilities
+    'enum' => 'synapps:make-enum',
+    'interface' => 'synapps:make-interface',
+    'trait' => 'synapps:make-trait',
+    'config' => 'synapps:make-config',
+    'test' => 'synapps:make-test',
+
+    // Data (requires spatie/laravel-data)
+    'data' => 'synapps:make-data',
+];
+
+if (!isset($commandMap[$command])) {
+    echo "Error: Unknown command '{$command}'.\n\n";
+    showHelp();
+    exit(1);
+}
+
+// Detect module name from composer.json
+$composerPath = getcwd() . '/composer.json';
+if (!file_exists($composerPath)) {
+    echo "Error: composer.json not found in current directory.\n";
+    echo "Please run this command from the root of your package.\n";
+    exit(1);
+}
+
+$composer = json_decode(file_get_contents($composerPath), true);
+$packageName = $composer['name'] ?? null;
+
+if (!$packageName) {
+    echo "Error: Package name not found in composer.json.\n";
+    exit(1);
+}
+
+// Extract module name from package name (e.g., vm-engine/synmod-blog => blog)
+$parts = explode('/', $packageName);
+$moduleSlug = $parts[1] ?? 'module';
+$moduleSlug = preg_replace('/^(synmod-|synmodule-|synapps-)/', '', $moduleSlug);
+$moduleName = str_replace('-', '_', $moduleSlug);
+
+// Build artisan command
+$artisanCommand = $commandMap[$command];
+$basePath = getcwd();
+
+// Collect additional arguments
+$additionalArgs = array_slice($argv, 3);
+$options = implode(' ', $additionalArgs);
+
+// Check if Synapse package is installed
+$synapsePath = $basePath . '/vendor/vm-engine/synapse';
+if (!file_exists($synapsePath)) {
+    echo "Error: Synapse package not found.\n";
+    echo "Please ensure vm-engine/synapse is installed: composer require vm-engine/synapse\n";
+    exit(1);
+}
+
+// Bootstrap Synapse autoloader
+$autoloadPath = $basePath . '/vendor/autoload.php';
+if (!file_exists($autoloadPath)) {
+    echo "Error: Composer autoload not found.\n";
+    echo "Please run: composer install\n";
+    exit(1);
+}
+
+require $autoloadPath;
+
+// Import required classes
+use VmEngine\Synapse\Services\ModuleGenerator\ModuleGeneratorService;
+use VmEngine\Synapse\Services\ModuleGenerator\NamespaceResolver;
+use VmEngine\Synapse\Services\ModuleGenerator\StubRenderer;
+
+/**
+ * Resolve the Livewire emoji setting without a full Laravel bootstrap.
+ *
+ * Config files can call Laravel helpers like resource_path(), so we parse
+ * the raw source with a regex instead of require()-ing them.
+ *
+ * Priority:
+ *   1. Published config/livewire.php in the package root
+ *   2. Vendor livewire/livewire config (default)
+ *   3. Falls back to true (Livewire default)
+ */
+function resolveLivewireEmoji(string $basePath): bool
+{
+    $candidates = [
+        $basePath . '/config/livewire.php',
+        $basePath . '/vendor/livewire/livewire/config/livewire.php',
+    ];
+
+    foreach ($candidates as $file) {
+        if (!file_exists($file)) {
+            continue;
+        }
+
+        $source = file_get_contents($file);
+
+        // Match: 'emoji' => true|false
+        if (preg_match("/'emoji'\s*=>\s*(true|false)/i", $source, $m)) {
+            return strtolower($m[1]) === 'true';
+        }
+    }
+
+    return true; // Livewire default
+}
+
+// Check spatie/laravel-data requirement for data command
+if ($command === 'data' && !class_exists(\Spatie\LaravelData\Data::class)) {
+    echo "Error: spatie/laravel-data is not installed.\n";
+    echo "Install it with: composer require spatie/laravel-data\n";
+    exit(1);
+}
+
+echo "Creating {$command}: {$name}\n";
+echo "Module: {$moduleName}\n";
+echo "Path: {$basePath}\n\n";
+
+try {
+    // Initialize generator service
+    $namespaceResolver = new NamespaceResolver();
+    $stubRenderer = new StubRenderer();
+    $generator = new ModuleGeneratorService($namespaceResolver, $stubRenderer);
+
+    // Set base path to current package directory
+    $generator->setBasePath($basePath);
+
+    // Detect vendor from composer.json
+    $vendor = explode('/', $packageName)[0] ?? 'VmEngine';
+    $vendor = str_replace('-', '', ucwords($vendor, '-'));
+    $generator->setVendor($vendor);
+
+    // Parse options from additional arguments
+    $parsedOptions = ['module' => $moduleName];
+    foreach ($additionalArgs as $arg) {
+        if (strpos($arg, '--') === 0) {
+            $optName = ltrim($arg, '-');
+            if (strpos($optName, '=') !== false) {
+                list($key, $value) = explode('=', $optName, 2);
+                $parsedOptions[$key] = $value;
+            } else {
+                $parsedOptions[$optName] = true;
+            }
+        }
+    }
+
+    // Handle Livewire SFC/MFC generation
+    if ($command === 'livewire' && (($parsedOptions['sfc'] ?? false) || ($parsedOptions['mfc'] ?? false))) {
+        $isMfc = $parsedOptions['mfc'] ?? false;
+        $kebabName = strtolower(preg_replace('/([a-z])([A-Z])/', '$1-$2', $name));
+
+        // Resolve emoji setting from livewire config (published or vendor default).
+        $useEmoji = resolveLivewireEmoji($basePath);
+        $emoji = $useEmoji ? "\u{26A1}" : '';
+
+        if ($isMfc) {
+            // Split name by / or \ to support nested paths (e.g., Forms/ContactForm)
+            $segments = preg_split('/[\/\\\\]/', $name);
+            $segments = array_map(function ($seg) {
+                return strtolower(preg_replace('/([a-z])([A-Z])/', '$1-$2', $seg));
+            }, $segments);
+
+            // Last segment is the component name (gets emoji prefix on directory)
+            $leafName = array_pop($segments);
+
+            // Build the MFC directory path with optional subdirectories
+            $mfcDir = $basePath . '/resources/views/components';
+
+            if (count($segments) > 0) {
+                $mfcDir .= '/' . implode('/', $segments);
+            }
+
+            // MFC directory: resources/views/components/[subdir/][⚡]{component-name}/
+            $mfcDir .= '/' . $emoji . $leafName;
+
+            if (!is_dir($mfcDir)) {
+                mkdir($mfcDir, 0755, true);
+            }
+
+            $studlyLeaf = str_replace('-', '', ucwords($leafName, '-'));
+            $phpContent = $stubRenderer->render('livewire/component.mfc', ['class' => $studlyLeaf, 'moduleSlug' => $moduleSlug]);
+            $bladeContent = $stubRenderer->render('livewire/component.mfc.blade', ['class' => $studlyLeaf, 'moduleSlug' => $moduleSlug]);
+
+            file_put_contents($mfcDir . '/' . $leafName . '.php', $phpContent);
+            file_put_contents($mfcDir . '/' . $leafName . '.blade.php', $bladeContent);
+
+            $relativePath = (count($segments) > 0 ? implode('/', $segments) . '/' : '') . $emoji . $leafName;
+            echo "\n✓ MFC livewire component created successfully!\n";
+            echo "Location: resources/views/components/{$relativePath}/\n";
+        } else {
+            // SFC: emoji on the file name.
+            $componentsDir = $basePath . '/resources/views/components';
+            if (!is_dir($componentsDir)) {
+                mkdir($componentsDir, 0755, true);
+            }
+
+            $sfcContent = $stubRenderer->render('livewire/component.sfc', ['class' => $name, 'moduleSlug' => $moduleSlug]);
+            file_put_contents($componentsDir . '/' . $emoji . $kebabName . '.blade.php', $sfcContent);
+
+            echo "\n✓ SFC livewire component created successfully!\n";
+            echo "Location: resources/views/components/{$emoji}{$kebabName}.blade.php\n";
+        }
+
+        exit(0);
+    }
+
+    // Execute component generation
+    $componentPath = $generator->generateComponent($command, $name, $parsedOptions);
+
+    echo "\n✓ {$command} created successfully!\n";
+    echo "Location: " . str_replace($basePath . '/', '', $componentPath) . "\n";
+
+    exit(0);
+} catch (\Exception $e) {
+    echo "\n✗ Error: " . $e->getMessage() . "\n";
+    echo "Trace: " . $e->getTraceAsString() . "\n";
+    exit(1);
+}

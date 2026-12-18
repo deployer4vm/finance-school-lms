@@ -1,0 +1,154 @@
+.fs-public, .fs-admin, .fs-guest {
+    --fs-sans: Inter, system-ui, sans-serif;
+    --fs-serif: "Playfair Display", Georgia, serif;
+    --fs-ink: #122d24;
+    --fs-body: #39574a;
+    --fs-muted: #53695f;
+    --fs-primary: #11624f;
+    --fs-accent: #11624f;
+    --fs-surface: #fff;
+    --fs-soft: #e7f0e9;
+    --fs-line: #dce5df;
+    --fs-focus: #287d65;
+    --fs-control-size: 36px;
+    --fs-control-radius: 7px;
+    --fs-header-height: 58px;
+    --fs-text-size: 14px;
+    --fs-label-size: 13px;
+    --color-brand-25: #f5faf6;
+    --color-brand-50: #edf5ef;
+    --color-brand-100: #dcece1;
+    --color-brand-200: #c1ddcd;
+    --color-brand-300: #8fc3aa;
+    --color-brand-400: #52a085;
+    --color-brand-500: #11624f;
+    --color-brand-600: #0d4b3c;
+    --color-brand-700: #113e32;
+    --color-brand-800: #12352b;
+    --color-brand-900: #122d24;
+    --color-brand-950: #0a2019;
+    accent-color: var(--fs-primary);
+}
+
+.fs-public.dark, .fs-admin.dark, .fs-guest.dark {
+    --fs-canvas: #14231d;
+    --fs-ink: #f0f7f1;
+    --fs-body: #cedfd4;
+    --fs-muted: #acc2b5;
+    --fs-accent: #a4e0c5;
+    --fs-surface: #1d3027;
+    --fs-soft: #294337;
+    --fs-line: #3b5547;
+    --fs-focus: #99d8bb;
+}
+
+.fs-public :focus-visible, .fs-admin :focus-visible, .fs-guest :focus-visible {
+    outline: 2px solid var(--fs-focus);
+    outline-offset: 3px;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+    :is(.fs-public, .fs-admin, .fs-guest) { --fs-control-size: 44px; }
+}
+
+:is(.fs-public, .fs-admin, .fs-guest) :is(.form-label, .form-box label, .academy-field) {
+    color: var(--fs-body);
+    font-size: var(--fs-label-size);
+}
+
+/* The bundled Synapse theme declares important heights for native controls. */
+:is(.fs-public, .fs-admin, .fs-guest) :is(select, .syn-search-box-input,
+    input:not([type]), input[type="text"], input[type="email"], input[type="password"], input[type="search"],
+    input[type="number"], input[type="url"], input[type="tel"], input[type="date"], input[type="datetime-local"], input[type="time"]
+):not(.fs-search input, .jodit-container input, .adv-select-input) {
+    height: var(--fs-control-size) !important;
+    min-width: 0;
+    padding-block: 6px;
+    font-size: var(--fs-text-size);
+    line-height: 1.35;
+}
+
+:is(.fs-public, .fs-admin, .fs-guest) :is(textarea, select, .syn-search-box-input,
+    input:not([type]), input[type="text"], input[type="email"], input[type="password"], input[type="search"],
+    input[type="number"], input[type="url"], input[type="tel"], input[type="date"], input[type="datetime-local"], input[type="time"], .adv-select-input-box
+):not(.fs-search input, .jodit-container :is(input, textarea, select), .adv-select-input, .has-error, [aria-invalid="true"], :disabled) {
+    border-color: var(--fs-line);
+    border-radius: var(--fs-control-radius);
+    background: var(--fs-surface);
+    color: var(--fs-ink);
+    box-shadow: none;
+}
+
+:is(.fs-public, .fs-admin, .fs-guest) textarea:not(.jodit-container textarea) {
+    height: auto !important;
+    min-height: 68px;
+    padding: 8px 11px;
+    font-size: var(--fs-text-size);
+    line-height: 1.45;
+    resize: vertical;
+}
+
+:is(.fs-public, .fs-admin, .fs-guest) .adv-select-input-box {
+    min-height: var(--fs-control-size);
+    padding: 6px 10px;
+    font-size: var(--fs-text-size);
+}
+
+:is(.fs-public, .fs-admin, .fs-guest) :is(input, select, textarea, .adv-select-input-box):is(:focus, :focus-within) {
+    border-color: var(--fs-focus);
+}
+
+:is(.fs-public, .fs-admin, .fs-guest) :is(.has-error, [aria-invalid="true"]) { border-color: var(--color-danger-500, #b53036); }
+:is(.fs-public, .fs-admin, .fs-guest) :is(input, textarea)::placeholder,
+:is(.fs-public, .fs-admin, .fs-guest) .adv-select-placeholder { color: var(--fs-muted); }
+
+:is(.fs-public, .fs-admin, .fs-guest) :is(a, button).btn:not(.xs, .sm, .btn-icon) {
+    min-height: var(--fs-control-size);
+    height: auto;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: var(--fs-control-radius);
+    font-size: var(--fs-label-size);
+    line-height: 1.25;
+}
+
+:is(.fs-public, .fs-admin, .fs-guest) :is(a, button).btn.primary { background: var(--fs-primary); color: #fff; box-shadow: none; }
+:is(.fs-public, .fs-admin, .fs-guest) :is(a, button).btn.primary:hover { background: var(--color-brand-600); }
+:is(.fs-public, .fs-admin, .fs-guest) :is(a, button).btn.secondary { border: 1px solid var(--fs-line); background: var(--fs-surface); color: var(--fs-body); }
+:is(.fs-public, .fs-admin, .fs-guest) :is(a, button).btn.secondary:hover { background: var(--fs-soft); color: var(--fs-accent); }
+
+.fs-brand { align-items: center; display: inline-flex; gap: 10px; white-space: nowrap; font-weight: 700; }
+.fs-brand-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #11624f; color: #fff; font-size: 1.28rem; flex-shrink: 0; }
+.fs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.fs-button { display: inline-flex; justify-content: center; align-items: center; gap: 6px; min-height: var(--fs-control-size); padding: 6px 11px; border-radius: var(--fs-control-radius); border: 1px solid transparent; font-size: var(--fs-label-size); font-weight: 650; text-align: center; line-height: 1.25; cursor: pointer; }
+.fs-button:disabled { cursor: default; opacity: .68; }
+.fs-button-primary { background: var(--fs-primary); color: white; }
+.fs-button-primary:hover:not(:disabled) { background: #0d4b3c; }
+.fs-button-light { background: #dfeee4; color: #122d24; }
+.fs-button-light:hover { background: #c9e6d4; }
+.fs-button-outline { color: var(--fs-ink); border-color: var(--fs-line); }
+.fs-button-outline:hover { background: var(--fs-soft); }
+.fs-text-link { display: inline-flex; gap: 6px; align-items: center; color: var(--fs-accent); font-size: var(--fs-label-size); font-weight: 650; }
+.fs-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.fs-kicker { color: var(--fs-accent); font-size: .77rem; font-weight: 700; }
+.fs-panel { background: var(--fs-surface); border: 1px solid var(--fs-line); border-radius: 15px; }
+.fs-empty { grid-column: 1 / -1; background: var(--fs-surface); border: 1px solid var(--fs-line); border-radius: 15px; padding: clamp(18px, 3vw, 30px); display: grid; justify-items: start; gap: 7px; }
+.fs-empty h2, .fs-empty h3 { font-weight: 700; }
+.fs-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; }
+.fs-search { min-width: min(100%, 220px); max-width: 360px; min-height: var(--fs-control-size); flex: 1; display: flex; align-items: center; gap: 8px; padding-inline: 10px; background: var(--fs-surface); border: 1px solid var(--fs-line); border-radius: var(--fs-control-radius); color: var(--fs-muted); }
+.fs-search:focus-within { outline: 2px solid var(--fs-focus); outline-offset: 1px; }
+.fs-search input { appearance: none; width: 100%; min-width: 0; height: calc(var(--fs-control-size) - 2px) !important; padding: 5px 0; border: 0; background: transparent; color: var(--fs-ink); font-size: var(--fs-text-size); box-shadow: none; }
+.fs-search input:focus-visible { outline: none; }
+.fs-search input::placeholder { color: var(--fs-muted); }
+
+.fs-formatted { display: flow-root; color: var(--fs-ink); max-width: 74ch; overflow-wrap: anywhere; font-size: 15px; line-height: 1.7; }
+.fs-formatted > * + * { margin-block-start: .8em; }
+.fs-formatted :is(h2, h3, h4) { font-weight: 700; line-height: 1.3; }
+.fs-formatted h2 { font-size: 1.4em; }
+.fs-formatted h3 { font-size: 1.2em; }
+.fs-formatted h4 { font-size: 1.05em; }
+.fs-formatted :is(ul, ol) { padding-inline-start: 1.5em; }
+.fs-formatted ul { list-style: disc; }
+.fs-formatted ol { list-style: decimal; }
+.fs-formatted blockquote { padding-inline-start: .9em; border-inline-start: 3px solid var(--fs-line); color: var(--fs-muted); }
+.fs-formatted a { color: var(--fs-accent); text-decoration: underline; text-underline-offset: 3px; }

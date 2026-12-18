@@ -1,0 +1,73 @@
+{
+  "id": "default",
+  "name": "Synapse",
+  "version": "3.0.0",
+  "author": "VM Engine",
+  "description": "Synapse default theme: navy primary with orange gradient accents, Rubik + Oswald typography, admin (app), auth (guest) and public website (frontend) layouts with dark mode",
+  "framework": "tailwind",
+  "tailwind_version": "4.x",
+  "alpine_version": "3.x",
+  "layouts": [
+    "app",
+    "guest",
+    "frontend"
+  ],
+  "features": [
+    "Responsive sidebar with collapse",
+    "Dark mode support",
+    "White sidebar with solid-navy active menu rows",
+    "Orange gradient accents on active icons and gradient cards",
+    "Comprehensive component library",
+    "Alpine.js interactive components",
+    "Smooth animations and transitions",
+    "Accessibility-first design",
+    "Mobile-optimized layouts"
+  ],
+  "color_scheme": {
+    "primary": "Navy (#30498e), declared as --color-brand-* in css/theme-base.css",
+    "accent": "Orange gradient (linear-gradient(135deg,#ffbc99,#fd8953,#ff5246)), exposed as --color-gradient",
+    "dark_mode": "Supported via .dark class toggle (Alpine darkMode, persisted); surfaces come from the remapped --color-gray-700/800/900 tokens (#353848 / #292b3c / #222433)"
+  },
+  "css": {
+    "all": [],
+    "app": [],
+    "guest": [],
+    "frontend": []
+  },
+  "js": {
+    "all": [],
+    "app": [],
+    "guest": [],
+    "frontend": []
+  },
+  "headers": {
+    "all": [
+      "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">",
+      "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
+      "<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Oswald:wght@300..600&family=Playfair+Display:wght@500..700&family=Rubik:wght@300..700&display=swap\" rel=\"stylesheet\">"
+    ],
+    "app": [],
+    "guest": [],
+    "frontend": []
+  },
+  "components": {
+    "sidebar": "Collapsible white (light) / #222433 (dark) sidebar on the #f5f8fd page, solid-navy active rows with gradient-clipped icons and grouped submenu blocks",
+    "header": "Sticky header with search and user menu, soft blue-grey shadow instead of a hard border",
+    "cards": "Borderless 10px cards with soft blue-grey shadows, plus a .bg-gradient variant",
+    "buttons": "Uppercase 10px buttons; navy primary, plus secondary, success, danger, warning and info variants",
+    "forms": "Inputs on the #f5f8fd tint with 8px radius and validation states",
+    "tables": "Datatable with navy-tinted uppercase heads and hover states",
+    "badges": "4px status badges with tinted color variants",
+    "modals": "Alpine.js powered modals",
+    "notifications": "Toast notification system",
+    "tooltips": "Hover tooltips",
+    "dropdowns": "Click-away dropdowns"
+  },
+  "customization": {
+    "colors": "Edit @theme section in css/theme-base.css",
+    "spacing": "Modify CSS variables in @theme block",
+    "typography": "Adjust font sizes and weights in @theme",
+    "components": "Admin styles in css/theme-app.css, public site styles in css/theme-frontend.css",
+    "javascript": "Shared Alpine components in js/theme-base.js, per-layout ones in js/theme-{app,guest,frontend}.js"
+  }
+}
